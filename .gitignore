@@ -1,0 +1,13 @@
+# Data and weights stay local
+datasets/
+CitriDistill/data/
+CitriDistill/models/
+*.zip
+*.h5
+*.keras
+*.npy
+*.npz
+# Python / Jupyter clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
