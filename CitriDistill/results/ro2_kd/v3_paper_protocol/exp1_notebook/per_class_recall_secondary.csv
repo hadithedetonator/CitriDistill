@@ -1,0 +1,5 @@
+,0-teacher control,3-teacher student,InceptionV3,MobileNetV2,VGG16,student - control,test images
+blackspot,0.877,0.883,0.963,0.926,0.963,0.006,54
+canker,0.758,0.882,0.922,0.882,0.902,0.124,51
+greening,0.956,0.952,0.964,0.988,0.976,-0.004,84
+healthy,0.976,1.0,0.971,1.0,0.986,0.024,70

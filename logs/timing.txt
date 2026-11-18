@@ -1,0 +1,80 @@
+2026-11-17 11:45	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	primary	none (baseline)	seed=7	epochs=2	sec=18.9	sec_per_epoch=9.44
+2026-11-17 11:46	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	primary	InceptionV3	seed=7	epochs=2	sec=14.8	sec_per_epoch=7.38
+2026-11-17 11:46	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	primary	MobileNetV2	seed=7	epochs=2	sec=14.8	sec_per_epoch=7.40
+2026-11-17 11:46	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	primary	VGG16	seed=7	epochs=2	sec=15.0	sec_per_epoch=7.52
+2026-11-17 11:46	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	primary	InceptionV3+MobileNetV2	seed=7	epochs=2	sec=15.0	sec_per_epoch=7.50
+2026-11-17 11:47	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	primary	InceptionV3+VGG16	seed=7	epochs=2	sec=14.9	sec_per_epoch=7.46
+2026-11-17 11:47	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	primary	MobileNetV2+VGG16	seed=7	epochs=2	sec=15.0	sec_per_epoch=7.49
+2026-11-17 11:47	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	primary	InceptionV3+MobileNetV2+VGG16	seed=7	epochs=2	sec=15.1	sec_per_epoch=7.53
+2026-11-17 11:51	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	secondary	none (baseline)	seed=7	epochs=2	sec=24.4	sec_per_epoch=12.19
+2026-11-17 11:52	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	secondary	InceptionV3	seed=7	epochs=2	sec=22.8	sec_per_epoch=11.39
+2026-11-17 11:52	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	secondary	MobileNetV2	seed=7	epochs=2	sec=22.4	sec_per_epoch=11.20
+2026-11-17 11:53	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	secondary	VGG16	seed=7	epochs=2	sec=22.2	sec_per_epoch=11.09
+2026-11-17 11:53	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	secondary	InceptionV3+MobileNetV2	seed=7	epochs=2	sec=22.5	sec_per_epoch=11.23
+2026-11-17 11:54	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	secondary	InceptionV3+VGG16	seed=7	epochs=2	sec=22.4	sec_per_epoch=11.18
+2026-11-17 11:54	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	secondary	MobileNetV2+VGG16	seed=7	epochs=2	sec=22.2	sec_per_epoch=11.12
+2026-11-17 11:54	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_dryrun	quick=True	secondary	InceptionV3+MobileNetV2+VGG16	seed=7	epochs=2	sec=22.4	sec_per_epoch=11.19
+2026-11-17 12:09	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	none (baseline)	seed=7	epochs=150	sec=491.6	sec_per_epoch=3.28
+2026-11-17 12:17	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	none (baseline)	seed=21	epochs=150	sec=487.0	sec_per_epoch=3.25
+2026-11-17 12:45	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	none (baseline)	seed=99	epochs=139	sec=456.6	sec_per_epoch=3.28
+2026-11-17 12:54	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3	seed=7	epochs=150	sec=498.1	sec_per_epoch=3.32
+2026-11-17 13:02	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3	seed=21	epochs=150	sec=498.6	sec_per_epoch=3.32
+2026-11-17 13:10	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3	seed=99	epochs=150	sec=498.7	sec_per_epoch=3.32
+2026-11-17 13:19	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	MobileNetV2	seed=7	epochs=150	sec=499.4	sec_per_epoch=3.33
+2026-11-17 13:27	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	MobileNetV2	seed=21	epochs=150	sec=498.1	sec_per_epoch=3.32
+2026-11-17 13:34	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	MobileNetV2	seed=99	epochs=118	sec=394.2	sec_per_epoch=3.34
+2026-11-17 13:42	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	VGG16	seed=7	epochs=150	sec=499.3	sec_per_epoch=3.33
+2026-11-17 13:50	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	VGG16	seed=21	epochs=150	sec=498.6	sec_per_epoch=3.32
+2026-11-17 13:58	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	VGG16	seed=99	epochs=140	sec=465.8	sec_per_epoch=3.33
+2026-11-17 14:06	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+MobileNetV2	seed=7	epochs=150	sec=499.9	sec_per_epoch=3.33
+2026-11-17 14:13	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+MobileNetV2	seed=21	epochs=111	sec=372.1	sec_per_epoch=3.35
+2026-11-17 14:15	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+MobileNetV2	seed=99	epochs=48	sec=165.1	sec_per_epoch=3.44
+2026-11-17 14:24	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+VGG16	seed=7	epochs=150	sec=500.1	sec_per_epoch=3.33
+2026-11-17 14:32	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+VGG16	seed=21	epochs=150	sec=499.0	sec_per_epoch=3.33
+2026-11-17 14:40	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+VGG16	seed=99	epochs=150	sec=499.1	sec_per_epoch=3.33
+2026-11-17 14:49	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	MobileNetV2+VGG16	seed=7	epochs=150	sec=499.8	sec_per_epoch=3.33
+2026-11-17 14:55	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	MobileNetV2+VGG16	seed=21	epochs=123	sec=410.0	sec_per_epoch=3.33
+2026-11-17 15:02	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	MobileNetV2+VGG16	seed=99	epochs=120	sec=400.6	sec_per_epoch=3.34
+2026-11-17 15:09	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+MobileNetV2+VGG16	seed=7	epochs=128	sec=427.7	sec_per_epoch=3.34
+2026-11-17 15:18	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+MobileNetV2+VGG16	seed=21	epochs=150	sec=500.1	sec_per_epoch=3.33
+2026-11-17 15:20	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	primary	InceptionV3+MobileNetV2+VGG16	seed=99	epochs=48	sec=165.3	sec_per_epoch=3.44
+2026-11-17 15:40	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	none (baseline)	seed=7	epochs=64	sec=440.5	sec_per_epoch=6.88
+2026-11-17 15:49	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	none (baseline)	seed=21	epochs=80	sec=544.9	sec_per_epoch=6.81
+2026-11-17 15:58	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	none (baseline)	seed=99	epochs=76	sec=517.5	sec_per_epoch=6.81
+2026-11-17 16:04	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3	seed=7	epochs=52	sec=364.8	sec_per_epoch=7.02
+2026-11-17 16:20	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3	seed=21	epochs=140	sec=967.1	sec_per_epoch=6.91
+2026-11-17 16:31	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3	seed=99	epochs=91	sec=632.0	sec_per_epoch=6.94
+2026-11-17 16:44	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	MobileNetV2	seed=7	epochs=113	sec=782.9	sec_per_epoch=6.93
+2026-11-17 16:58	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	MobileNetV2	seed=21	epochs=124	sec=857.2	sec_per_epoch=6.91
+2026-11-17 17:13	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	MobileNetV2	seed=99	epochs=133	sec=919.7	sec_per_epoch=6.92
+2026-11-17 17:31	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	VGG16	seed=7	epochs=150	sec=1035.5	sec_per_epoch=6.90
+2026-11-17 17:43	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	VGG16	seed=21	epochs=112	sec=775.1	sec_per_epoch=6.92
+2026-11-17 18:01	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	VGG16	seed=99	epochs=150	sec=1034.9	sec_per_epoch=6.90
+2026-11-17 18:18	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+MobileNetV2	seed=7	epochs=150	sec=1037.7	sec_per_epoch=6.92
+2026-11-17 18:32	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+MobileNetV2	seed=21	epochs=120	sec=832.8	sec_per_epoch=6.94
+2026-11-17 18:49	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+MobileNetV2	seed=99	epochs=150	sec=1037.8	sec_per_epoch=6.92
+2026-11-17 19:07	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+VGG16	seed=7	epochs=150	sec=1037.0	sec_per_epoch=6.91
+2026-11-17 19:23	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+VGG16	seed=21	epochs=143	sec=989.3	sec_per_epoch=6.92
+2026-11-17 19:35	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+VGG16	seed=99	epochs=106	sec=736.2	sec_per_epoch=6.95
+2026-11-17 19:49	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	MobileNetV2+VGG16	seed=7	epochs=113	sec=784.5	sec_per_epoch=6.94
+2026-11-17 20:01	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	MobileNetV2+VGG16	seed=21	epochs=112	sec=776.6	sec_per_epoch=6.93
+2026-11-17 20:14	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	MobileNetV2+VGG16	seed=99	epochs=109	sec=756.8	sec_per_epoch=6.94
+2026-11-17 20:31	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+MobileNetV2+VGG16	seed=7	epochs=150	sec=1039.4	sec_per_epoch=6.93
+2026-11-17 20:44	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+MobileNetV2+VGG16	seed=21	epochs=112	sec=777.7	sec_per_epoch=6.94
+2026-11-17 20:57	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v3_paper_protocol	quick=False	secondary	InceptionV3+MobileNetV2+VGG16	seed=99	epochs=109	sec=758.2	sec_per_epoch=6.96
+2026-11-18 11:08	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	primary	none (baseline)	seed=7	epochs=2	sec=18.2	sec_per_epoch=9.11
+2026-11-18 11:08	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	primary	InceptionV3	seed=7	epochs=2	sec=14.5	sec_per_epoch=7.26
+2026-11-18 11:09	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	primary	MobileNetV2	seed=7	epochs=2	sec=14.5	sec_per_epoch=7.25
+2026-11-18 11:09	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	primary	VGG16	seed=7	epochs=2	sec=14.6	sec_per_epoch=7.28
+2026-11-18 11:09	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	primary	InceptionV3+MobileNetV2	seed=7	epochs=2	sec=14.5	sec_per_epoch=7.27
+2026-11-18 11:09	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	primary	InceptionV3+VGG16	seed=7	epochs=2	sec=14.5	sec_per_epoch=7.26
+2026-11-18 11:10	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	primary	MobileNetV2+VGG16	seed=7	epochs=2	sec=14.5	sec_per_epoch=7.25
+2026-11-18 11:10	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	primary	InceptionV3+MobileNetV2+VGG16	seed=7	epochs=2	sec=14.5	sec_per_epoch=7.23
+2026-11-18 11:14	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	secondary	none (baseline)	seed=7	epochs=2	sec=24.3	sec_per_epoch=12.16
+2026-11-18 11:15	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	secondary	InceptionV3	seed=7	epochs=2	sec=22.5	sec_per_epoch=11.26
+2026-11-18 11:15	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	secondary	MobileNetV2	seed=7	epochs=2	sec=22.6	sec_per_epoch=11.29
+2026-11-18 11:15	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	secondary	VGG16	seed=7	epochs=2	sec=22.6	sec_per_epoch=11.31
+2026-11-18 11:16	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	secondary	InceptionV3+MobileNetV2	seed=7	epochs=2	sec=22.4	sec_per_epoch=11.18
+2026-11-18 11:16	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	secondary	InceptionV3+VGG16	seed=7	epochs=2	sec=22.2	sec_per_epoch=11.10
+2026-11-18 11:17	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	secondary	MobileNetV2+VGG16	seed=7	epochs=2	sec=22.5	sec_per_epoch=11.23
+2026-11-18 11:17	gpu-lab-Precision-3680	NVIDIA RTX 4000 Ada Generation	tag=v4_dryrun	quick=True	secondary	InceptionV3+MobileNetV2+VGG16	seed=7	epochs=2	sec=22.1	sec_per_epoch=11.06

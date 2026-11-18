@@ -1,0 +1,11 @@
+source,model,test acc %,macro-F1 %,params
+primary,"0-teacher control (AgriVision-L5, labels only)",78.89 ± 8.39,78.67 ± 10.20,206372
+primary,3-teacher KD student,81.11 ± 6.94,83.46 ± 7.62,206372
+primary,Teacher InceptionV3,93.33,92.04,21810980
+primary,Teacher MobileNetV2,76.67,75.35,2263108
+primary,Teacher VGG16,86.67,84.94,14716740
+secondary,"0-teacher control (AgriVision-L5, labels only)",90.60 ± 0.45,89.43 ± 0.52,206372
+secondary,3-teacher KD student,93.69 ± 0.59,93.17 ± 0.76,206372
+secondary,Teacher InceptionV3,95.75,95.43,21810980
+secondary,Teacher MobileNetV2,95.75,95.24,2263108
+secondary,Teacher VGG16,96.14,95.68,14716740

@@ -1,0 +1,6 @@
+source,model,test accuracy,macro-F1
+secondary,Baseline AgriVision-L5 (CE only),0.9060 ± 0.0036,0.8943
+secondary,KD student (3 teachers),0.9369 ± 0.0048,0.9317
+secondary,Teacher InceptionV3,0.9575,0.9543
+secondary,Teacher MobileNetV2,0.9575,0.9524
+secondary,Teacher VGG16,0.9614,0.9568
