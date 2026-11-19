@@ -1,0 +1,780 @@
+"""Experiment 3 (v5): weighted teacher fusion for RO2 multi-teacher knowledge distillation.
+
+Built from notebooks/ro2_run_v4.py (Experiment 2). Everything is unchanged (loss, temperature, alpha, gamma, learning
+rate, batch size, 150 epochs with no early stopping, the three checkpoints, augmentation, split, Experiment 1 teachers
+loaded read-only). The only change is HOW the three teachers are combined into the student's targets.
+
+Setups (all on the same seeds: field 7, 21, 99, 123, 456; public 7, 21, 99):
+  control          0 teachers, true labels only
+  equal            3 teachers, equal weights (exactly the Experiment 2 targets)
+  val_global       3 teachers, one weight per teacher from validation data:
+                   w_t proportional to exp(mean over validation images of log p_t(true class)),
+                   i.e. the teacher's geometric-mean probability of the correct class on validation images
+  conf_per_image   3 teachers, one weight per teacher per training image:
+                   w_t(x) proportional to p_t(true class | x)
+Probabilities p_t use temperature 1. Weights sum to 1 per image. Soft target = sum_t w_t * softmax(z_t / T).
+Feature target = concat_t(sqrt(w_t) * unit feature_t), still of unit length; equal weights give exactly the
+Experiment 2 targets. Neither weighting has a setting to tune. Test data are never used to set weights.
+
+Decision rule (fixed before any Experiment 3 result was seen): a weighted student (val_global or conf_per_image) counts
+as better than the equal-weight student only if its mean test gain over the equal-weight student is larger than the
+larger of the two seed standard deviations (sample sd), on BOTH datasets, under BOTH the best-val-loss and the
+best-val-acc checkpoint. Each setup is also compared with the control (Experiment 2 rule). Two weighted variants are
+tested, so a single pass is reported as such. Canker and Dieback recall are reported separately.
+
+Usage (from the project root, inside ~/citri_env):
+  python notebooks/ro2_run_v5.py --selftest
+  python notebooks/ro2_run_v5.py --quick --tag v5_dryrun
+  python notebooks/ro2_run_v5.py                                # real run, tag v5_weighted_fusion
+"""
+import os, json, time, math, itertools, argparse, platform
+from pathlib import Path
+
+os.environ.setdefault("TF_FORCE_GPU_ALLOW_GROWTH", "true")
+os.environ.setdefault("MPLBACKEND", "Agg")
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--quick", action="store_true", help="v3 QUICK_RUN: 2 epochs, 1 seed, 1+1 teacher epochs")
+ap.add_argument("--tag", default="v5_weighted_fusion", help="RUN_TAG (output sub-folder)")
+ap.add_argument("--sources", default="primary,secondary", help="comma list: primary,secondary")
+ap.add_argument("--selftest", action="store_true", help="run the notebook's self-tests only, then exit")
+args = ap.parse_args()
+
+REAL_TAG = "v5_weighted_fusion"
+if args.quick and args.tag in (REAL_TAG, "v3_paper_protocol", "v4_same_checkpoint"):
+    raise SystemExit(f"Refusing: --quick with tag '{REAL_TAG}' would overwrite real cached files. Use --tag v3_dryrun.")
+
+import numpy as np
+import cv2
+import pandas as pd
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+from PIL import Image
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, f1_score, precision_recall_fscore_support, confusion_matrix
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DRIVE_ROOT = Path(os.environ.get("CITRI_ROOT", PROJECT_ROOT / "CitriDistill"))
+LOG_DIR = PROJECT_ROOT / "logs"
+DATA_DIR = DRIVE_ROOT / "data"
+PRIMARY_DIR = DATA_DIR / "primary"
+SECONDARY_DIR = DATA_DIR / "secondary"
+
+RUN_TAG = args.tag
+
+# ---------------- configuration (v3, unchanged) ----------------
+QUICK_RUN = args.quick
+
+CLASSES = ["blackspot", "canker", "dieback", "greening", "healthy"]   # per source, only folders that exist are used
+TARGET_SIZE = (256, 256)
+SPLIT_SEED = 7
+
+EPOCHS = 2 if QUICK_RUN else 150
+BATCH_SIZE = 15
+LR = 1e-3
+PADDING = "valid"
+L5_FILTERS = [64, 128, 64, 64, 32]
+L5_DROPS = [0.2, 0.2, 0.2, 0.2, 0.3]
+HEAD_DROP = 0.3
+
+AUG_MULT = {"primary": 9, "secondary": 2}
+
+np.random.seed(SPLIT_SEED)
+tf.random.set_seed(SPLIT_SEED)
+GPUS = tf.config.list_physical_devices("GPU")
+print("TF", tf.__version__, "| Keras", keras.__version__, "| GPU:", GPUS)
+print("RUN_TAG", RUN_TAG, "| QUICK_RUN", QUICK_RUN, "| data", DATA_DIR)
+
+IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+
+
+# ======================= data (notebook section 1) =======================
+def load_source(source_dir, classes, size=TARGET_SIZE):
+    present = [c for c in classes
+               if (source_dir / c).is_dir()
+               and any(p.suffix.lower() in IMG_EXT for p in (source_dir / c).iterdir())]
+    X, y, paths = [], [], []
+    for label, cls in enumerate(present):
+        for f in sorted((source_dir / cls).iterdir()):          # sorted -> reproducible split
+            if f.suffix.lower() not in IMG_EXT or f.name.startswith("."):
+                continue
+            img = Image.open(f).convert("RGB").resize(size, Image.BILINEAR)
+            X.append(np.asarray(img, dtype=np.uint8)); y.append(label); paths.append(str(f))
+    return np.stack(X), np.array(y), present, np.array(paths)
+
+
+PAPER_SPLIT_COUNTS = {   # Table 5 of the base paper
+    "val":  {"blackspot": 9,  "canker": 10, "dieback": 4, "healthy": 4},
+    "test": {"blackspot": 10, "canker": 11, "dieback": 5, "healthy": 4},
+}
+
+
+def split_by_counts(y, class_names, val_counts, test_counts, seed):
+    rng = np.random.default_rng(seed)
+    tr, va, te = [], [], []
+    for i, c in enumerate(class_names):
+        idx = rng.permutation(np.where(y == i)[0])
+        nv, nt = val_counts[c], test_counts[c]
+        assert len(idx) > nv + nt, f"class {c}: only {len(idx)} images for {nv} val + {nt} test"
+        va += idx[:nv].tolist(); te += idx[nv:nv + nt].tolist(); tr += idx[nv + nt:].tolist()
+    return np.array(sorted(tr)), np.array(sorted(va)), np.array(sorted(te))
+
+
+def split_stratified(y, seed):
+    idx = np.arange(len(y))
+    tr, tmp = train_test_split(idx, test_size=0.30, stratify=y, random_state=seed)
+    va, te = train_test_split(tmp, test_size=0.50, stratify=y[tmp], random_state=seed)
+    return np.sort(tr), np.sort(va), np.sort(te)
+
+
+# ======================= near-duplicate check (section 2, report only) =======================
+NEAR_DUP_HAMMING = 4
+
+
+def dhash(img_u8, size=8):
+    g = cv2.cvtColor(img_u8, cv2.COLOR_RGB2GRAY)
+    g = cv2.resize(g, (size + 1, size), interpolation=cv2.INTER_AREA)
+    return np.packbits((g[:, 1:] > g[:, :-1]).flatten())
+
+
+def hamming_matrix(A, B):
+    return np.unpackbits(np.bitwise_xor(A[:, None, :], B[None, :, :]), axis=2).sum(axis=2)
+
+
+# ======================= augmentation (section 4) =======================
+def paper_augment(img_u8, rng, rotation=40, shift=0.2, shear=0.2, zoom=0.2, hflip=True):
+    h, w = img_u8.shape[:2]
+    th = np.deg2rad(rng.uniform(-rotation, rotation))
+    tx, ty = rng.uniform(-shift, shift) * w, rng.uniform(-shift, shift) * h
+    sh = np.deg2rad(rng.uniform(-shear, shear))
+    zx, zy = rng.uniform(1 - zoom, 1 + zoom, 2)
+    R = np.array([[np.cos(th), -np.sin(th), 0], [np.sin(th), np.cos(th), 0], [0, 0, 1]])
+    T = np.array([[1, 0, tx], [0, 1, ty], [0, 0, 1]])
+    S = np.array([[1, -np.sin(sh), 0], [0, np.cos(sh), 0], [0, 0, 1]])
+    Z = np.array([[zx, 0, 0], [0, zy, 0], [0, 0, 1]])
+    cx, cy = (w - 1) / 2, (h - 1) / 2
+    C, Ci = np.array([[1, 0, cx], [0, 1, cy], [0, 0, 1]]), np.array([[1, 0, -cx], [0, 1, -cy], [0, 0, 1]])
+    M = C @ T @ R @ S @ Z @ Ci
+    out = cv2.warpAffine(img_u8, M[:2], (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                         borderMode=cv2.BORDER_REPLICATE)
+    if hflip and rng.random() < 0.5:
+        out = out[:, ::-1]
+    return np.ascontiguousarray(out)
+
+
+def augment_offline(X, y, mult, seed):
+    """Originals first, then (mult-1) augmented copies of every image. uint8 in, uint8 out."""
+    rng = np.random.default_rng(seed)
+    n = len(X)
+    Xo = np.empty((n * mult, *X.shape[1:]), dtype=np.uint8)
+    yo = np.empty(n * mult, dtype=y.dtype)
+    src = np.empty(n * mult, dtype=np.int64)
+    Xo[:n], yo[:n], src[:n] = X, y, np.arange(n)
+    k = n
+    for _ in range(mult - 1):
+        for i in range(n):
+            Xo[k], yo[k], src[k] = paper_augment(X[i], rng), y[i], i
+            k += 1
+    return Xo, yo, src
+
+
+# ======================= batch feeder =======================
+_BaseSeq = getattr(keras.utils, "PyDataset", keras.utils.Sequence)
+
+
+class Feeder(_BaseSeq):
+    """Batches from in-memory uint8 arrays. y may be None, an array, or a dict of arrays."""
+    def __init__(self, X, y=None, batch_size=BATCH_SIZE, shuffle=False, seed=0):
+        super().__init__()
+        self.X, self.y, self.bs, self.shuffle = X, y, batch_size, shuffle
+        self.rng = np.random.default_rng(seed)
+        self.order = self.rng.permutation(len(X)) if shuffle else np.arange(len(X))
+
+    def __len__(self):
+        return math.ceil(len(self.X) / self.bs)
+
+    def __getitem__(self, i):
+        idx = self.order[i * self.bs:(i + 1) * self.bs]
+        xb = self.X[idx].astype(np.float32)
+        if self.y is None:
+            return xb
+        yb = {k: v[idx] for k, v in self.y.items()} if isinstance(self.y, dict) else self.y[idx]
+        return xb, yb
+
+    def on_epoch_end(self):
+        if self.shuffle:
+            self.order = self.rng.permutation(len(self.X))
+
+
+def predict_probs(model, X, batch=32):
+    return model.predict(Feeder(X, None, batch), verbose=0)
+
+
+# ======================= architecture + efficiency (section 5) =======================
+from tensorflow.python.framework.convert_to_constants import convert_variables_to_constants_v2
+
+
+def conv_trunk(inputs, filters=L5_FILTERS, drops=L5_DROPS, padding=PADDING):
+    x = layers.Rescaling(1.0 / 255, name="rescale")(inputs)
+    for i, (f, d) in enumerate(zip(filters, drops), start=1):
+        x = layers.Conv2D(f, 3, padding=padding, name=f"conv{i}")(x)
+        x = layers.BatchNormalization(name=f"bn{i}")(x)
+        x = layers.ReLU(name=f"relu{i}")(x)
+        x = layers.MaxPooling2D(2, name=f"pool{i}")(x)
+        x = layers.Dropout(d, name=f"drop{i}")(x)
+    return layers.GlobalAveragePooling2D(name="gap")(x)
+
+
+def build_agrivision_l5(input_shape=(256, 256, 3), num_classes=4, padding=PADDING):
+    inp = keras.Input(shape=input_shape)
+    gap = conv_trunk(inp, padding=padding)
+    x = layers.Dropout(HEAD_DROP, name="drop_head")(gap)
+    out = layers.Dense(num_classes, activation="softmax", name="output")(x)
+    return keras.Model(inp, out, name="AgriVision_L5")
+
+
+def trainable_kb(model):
+    return sum(int(np.prod(w.shape)) for w in model.trainable_weights) * 4 / 1024
+
+
+def count_flops(model, input_shape):
+    try:
+        fn = tf.function(lambda x: model(x, training=False))
+        cf = fn.get_concrete_function(tf.TensorSpec([1, *input_shape], tf.float32))
+        frozen = convert_variables_to_constants_v2(cf)
+        with tf.Graph().as_default() as g:
+            tf.graph_util.import_graph_def(frozen.graph.as_graph_def(), name="")
+            opts = tf.compat.v1.profiler.ProfileOptionBuilder.float_operation()
+            opts["output"] = "none"
+            return int(tf.compat.v1.profiler.profile(g, options=opts).total_float_ops)
+    except Exception as e:
+        print("  FLOPs unavailable:", type(e).__name__, e)
+        return None
+
+
+# ======================= RO2 (sections 11-13) =======================
+from tensorflow.keras.applications import InceptionV3, MobileNetV2, VGG16
+from tensorflow.keras.applications import inception_v3, mobilenet_v2, vgg16
+
+RO2_MODELS_DIR = DRIVE_ROOT / "models" / "ro2_kd" / RUN_TAG
+RO2_RESULTS_DIR = DRIVE_ROOT / "results" / "ro2_kd" / RUN_TAG
+TEACHER_DIR = RO2_MODELS_DIR / "teachers"
+EXP1_TEACHER_DIR = DRIVE_ROOT / "models" / "ro2_kd" / "v3_paper_protocol" / "teachers"   # read only
+
+TEACHER_SPECS = {
+    "InceptionV3": (InceptionV3, inception_v3.preprocess_input),
+    "MobileNetV2": (MobileNetV2, mobilenet_v2.preprocess_input),
+    "VGG16":       (VGG16,       vgg16.preprocess_input),
+}
+TEACHER_NAMES = list(TEACHER_SPECS)
+TEACHER_WEIGHTS = "imagenet"
+
+TEMP = 4.0
+ALPHA = 0.5
+GAMMA = 1.0
+KD_SEEDS = {"primary": [7], "secondary": [7]} if QUICK_RUN else \
+           {"primary": [7, 21, 99, 123, 456], "secondary": [7, 21, 99]}
+RO2_EPOCHS = EPOCHS
+CKPTS = ("best_val_loss", "best_val_acc", "final")
+
+T_EPOCHS_HEAD, T_EPOCHS_FT, T_BATCH, T_PATIENCE = (1, 1, 16, 1) if QUICK_RUN else (8, 12, 16, 5)
+
+SUBSETS = [c for k in range(len(TEACHER_NAMES) + 1) for c in itertools.combinations(TEACHER_NAMES, k)]
+
+
+def build_teacher(name, num_classes, input_shape=(256, 256, 3), weights=None):
+    ctor, prep = TEACHER_SPECS[name]
+    base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+    inp = keras.Input(shape=input_shape)
+    x = layers.Lambda(prep, name="preprocess")(inp)
+    x = base(x, training=False)
+    feat = layers.GlobalAveragePooling2D(name="gap")(x)
+    x = layers.Dropout(0.3)(feat)
+    logits = layers.Dense(num_classes, name="logits")(x)
+    return keras.Model(inp, logits, name=f"teacher_{name}"), base
+
+
+def compile_teacher(model, lr):
+    model.compile(optimizer=keras.optimizers.Adam(lr),
+                  loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True), metrics=["accuracy"])
+
+
+def train_teacher(name, s, src_name):
+    weights_path = TEACHER_DIR / f"{name}_{src_name}.weights.h5"
+    model, base = build_teacher(name, len(s["class_names"]), input_shape=s["X_train"].shape[1:])
+    exp1_path = EXP1_TEACHER_DIR / f"{name}_{src_name}.weights.h5"
+    if exp1_path.exists() and not QUICK_RUN:
+        model.load_weights(exp1_path); print(f"  {name}: loaded Experiment 1 teacher weights (read only)"); return model, None
+    if weights_path.exists() and not QUICK_RUN:
+        model.load_weights(weights_path); print(f"  {name}: loaded cached weights"); return model, None
+    t0 = time.time()
+    stop = lambda: keras.callbacks.EarlyStopping(monitor="val_loss", patience=T_PATIENCE, restore_best_weights=True)
+    tr = Feeder(s["X_train_aug"], s["y_train_aug"], T_BATCH, shuffle=True, seed=0)
+    va = Feeder(s["X_val"], s["y_val"], 32)
+    base.trainable = False
+    compile_teacher(model, 1e-3)
+    model.fit(tr, validation_data=va, epochs=T_EPOCHS_HEAD, callbacks=[stop()], verbose=0)
+    base.trainable = True
+    compile_teacher(model, 1e-5)
+    h = model.fit(tr, validation_data=va, epochs=T_EPOCHS_FT, callbacks=[stop()], verbose=0)
+    print(f"  {name}: fine-tuned, best val_acc={max(h.history['val_accuracy']):.3f}  [{(time.time() - t0) / 60:.1f} min]")
+    model.save_weights(weights_path)
+    return model, time.time() - t0
+
+
+def teacher_outputs(model, X, batch=32):
+    ext = keras.Model(model.input, [model.get_layer("logits").output, model.get_layer("gap").output])
+    logits, feat = ext.predict(Feeder(X, None, batch), verbose=0)
+    return {"logits": logits.astype(np.float32), "feat": feat.astype(np.float32)}
+
+
+def cpu_latency_ms(model, input_shape, warmup=5, runs=30):
+    x = tf.random.uniform([1, *input_shape], 0, 255)
+    with tf.device("/CPU:0"):
+        for _ in range(warmup):
+            model(x, training=False)
+        ts = []
+        for _ in range(runs):
+            t0 = time.perf_counter(); model(x, training=False); ts.append(time.perf_counter() - t0)
+    return float(np.median(ts) * 1000)
+
+
+def efficiency(model, input_shape=(256, 256, 3)):
+    n = model.count_params()
+    return {"params": n, "size_kb": n * 4 / 1024, "trainable_kb": trainable_kb(model),
+            "flops": count_flops(model, input_shape), "cpu_ms": cpu_latency_ms(model, input_shape)}
+
+
+def build_kd_student(input_shape, num_classes, feat_dim=None, temp=TEMP):
+    """AgriVision-L5 (same trunk as RO1) + training-only aux heads.
+    Returns (train_model, deploy_model); deploy_model shares weights and has no aux heads."""
+    inputs = keras.Input(shape=input_shape)
+    gap = conv_trunk(inputs)
+    h = layers.Dropout(HEAD_DROP, name="drop_head")(gap)
+    logits = layers.Dense(num_classes, name="logits")(h)
+    cls = layers.Softmax(name="cls")(logits)
+    deploy = keras.Model(inputs, cls, name="AgriVision_L5_student")
+    if feat_dim is None:
+        return deploy, deploy
+    kd = layers.Softmax(name="kd")(layers.Rescaling(1.0 / temp)(logits))
+    feat = layers.UnitNormalization(name="feat")(layers.Dense(feat_dim, name="feat_proj")(gap))
+    train = keras.Model(inputs, {"cls": cls, "kd": kd, "feat": feat}, name="AgriVision_L5_kd_train")
+    return train, deploy
+
+
+def fuse_teacher_targets(outs, names, temp=TEMP):
+    softs = []
+    for n in names:
+        z = outs[n]["logits"] / temp
+        z = z - z.max(axis=1, keepdims=True)
+        p = np.exp(z); softs.append(p / p.sum(axis=1, keepdims=True))
+    soft = np.mean(softs, axis=0).astype(np.float32)
+    feats = [outs[n]["feat"] / (np.linalg.norm(outs[n]["feat"], axis=1, keepdims=True) + 1e-8) for n in names]
+    fused = np.concatenate(feats, axis=1) / np.sqrt(len(names))
+    return soft, fused.astype(np.float32)
+
+
+# ---------------- Experiment 3: weighted teacher fusion ----------------
+FUSIONS = ("equal", "val_global", "conf_per_image")
+SETUPS = [("control", ())] + [(f, None) for f in FUSIONS]        # None = all three teachers
+
+
+def softmax_np(z):
+    z = z - z.max(axis=1, keepdims=True); p = np.exp(z)
+    return p / p.sum(axis=1, keepdims=True)
+
+
+def true_class_prob(outs, names, y):
+    """(n_images, n_teachers) probability each teacher gives to the true class (temperature 1)."""
+    return np.stack([softmax_np(outs[n]["logits"])[np.arange(len(y)), y] for n in names], axis=1)
+
+
+def global_val_weights(outs_val, names, y_val):
+    """One weight per teacher: proportional to exp(mean log p_t(true class)) over the validation images."""
+    ll = np.log(np.clip(true_class_prob(outs_val, names, y_val), 1e-12, 1.0)).mean(axis=0)
+    w = np.exp(ll - ll.max())
+    return w / w.sum()
+
+
+def teacher_weights(fusion, outs, names, y, w_global=None):
+    """(n_images, n_teachers) weights, rows sum to 1."""
+    n, k = len(y), len(names)
+    if fusion == "equal":
+        return np.full((n, k), 1.0 / k)
+    if fusion == "val_global":
+        return np.tile(np.asarray(w_global, float), (n, 1))
+    if fusion == "conf_per_image":
+        p = np.clip(true_class_prob(outs, names, y), 1e-12, None)
+        return p / p.sum(axis=1, keepdims=True)
+    raise ValueError(fusion)
+
+
+def fuse_weighted(outs, names, w, temp=TEMP):
+    """Soft target = sum_t w_t softmax(z_t/T); feature target = concat_t sqrt(w_t) * unit feature_t."""
+    soft = sum(w[:, [i]] * softmax_np(outs[n]["logits"] / temp) for i, n in enumerate(names))
+    feats = [np.sqrt(w[:, [i]]) * outs[n]["feat"] / (np.linalg.norm(outs[n]["feat"], axis=1, keepdims=True) + 1e-8)
+             for i, n in enumerate(names)]
+    return soft.astype(np.float32), np.concatenate(feats, axis=1).astype(np.float32)
+
+
+class CheckpointTracker(keras.callbacks.Callback):
+    """Keeps in memory the weights of the epoch with the lowest validation classification loss and of the epoch
+    with the highest validation accuracy (strict improvement, so the first best epoch wins, as Keras
+    ModelCheckpoint(save_best_only=True) does in RO1). No early stopping."""
+    def __init__(self, loss_key, acc_key):
+        super().__init__()
+        self.loss_key, self.acc_key = loss_key, acc_key
+        self.best = {"best_val_loss": (np.inf, None, None), "best_val_acc": (-np.inf, None, None)}
+
+    def on_epoch_end(self, epoch, logs=None):
+        l, a = float(logs[self.loss_key]), float(logs[self.acc_key])
+        if l < self.best["best_val_loss"][0]:
+            self.best["best_val_loss"] = (l, epoch + 1, self.model.get_weights())
+        if a > self.best["best_val_acc"][0]:
+            self.best["best_val_acc"] = (a, epoch + 1, self.model.get_weights())
+
+
+def run_student(s, t_outs_train, t_outs_val, teachers, seed, input_shape=(256, 256, 3),
+                epochs=None, batch=BATCH_SIZE, fusion="equal", w_global=None):
+    """Trains for the full number of epochs. Returns (train_model, deploy_model, history, checkpoints) where
+    checkpoints maps 'best_val_loss' / 'best_val_acc' / 'final' -> (epoch, weights of train_model).
+    `fusion` selects how the teachers are combined (Experiment 3); training targets use the training labels,
+    validation targets the validation labels (they only enter the KD/feature validation losses, not the checkpoints)."""
+    epochs = RO2_EPOCHS if epochs is None else epochs
+    keras.utils.set_random_seed(seed)
+    nc = len(s["class_names"])
+    y_tr, y_va = s["y_train_aug"], s["y_val"]
+    if not teachers:
+        train_m, deploy = build_kd_student(input_shape, nc)
+        train_m.compile(optimizer=keras.optimizers.Adam(LR), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+        y_fit, y_val, loss_key, acc_key = y_tr, y_va, "val_loss", "val_accuracy"
+    else:
+        w_tr = teacher_weights(fusion, t_outs_train, teachers, y_tr, w_global)
+        w_va = teacher_weights(fusion, t_outs_val, teachers, y_va, w_global)
+        soft_tr, feat_tr = fuse_weighted(t_outs_train, teachers, w_tr)
+        soft_va, feat_va = fuse_weighted(t_outs_val, teachers, w_va)
+        train_m, deploy = build_kd_student(input_shape, nc, feat_dim=feat_tr.shape[1])
+        train_m.compile(
+            optimizer=keras.optimizers.Adam(LR),
+            loss={"cls": "sparse_categorical_crossentropy", "kd": keras.losses.KLDivergence(),
+                  "feat": keras.losses.MeanSquaredError()},
+            loss_weights={"cls": 1 - ALPHA, "kd": ALPHA * TEMP ** 2, "feat": GAMMA},
+            metrics={"cls": "accuracy"})
+        y_fit = {"cls": y_tr, "kd": soft_tr, "feat": feat_tr}
+        y_val = {"cls": y_va, "kd": soft_va, "feat": feat_va}
+        loss_key, acc_key = "val_cls_loss", "val_cls_accuracy"
+    tracker = CheckpointTracker(loss_key, acc_key)
+    hist = train_m.fit(Feeder(s["X_train_aug"], y_fit, batch, shuffle=True, seed=seed),
+                       validation_data=Feeder(s["X_val"], y_val, 32),
+                       epochs=epochs, callbacks=[tracker], verbose=0)
+    ckpts = {k: (ep, w) for k, (_, ep, w) in tracker.best.items()}
+    ckpts["final"] = (len(hist.history["loss"]), train_m.get_weights())
+    curves = {"train_acc": hist.history.get("accuracy", hist.history.get("cls_accuracy")),
+              "val_acc": hist.history[acc_key], "val_cls_loss": hist.history[loss_key]}
+    curves = {k: [round(float(v), 5) for v in vals] for k, vals in curves.items() if vals is not None}
+    return train_m, deploy, curves, ckpts
+
+
+def score(model, X, y, class_names):
+    pred = predict_probs(model, X).argmax(axis=1)
+    rec = precision_recall_fscore_support(y, pred, labels=range(len(class_names)), zero_division=0)[1]
+    return {"acc": accuracy_score(y, pred),
+            "macro_f1": f1_score(y, pred, average="macro", zero_division=0),
+            "recall": dict(zip(class_names, rec.tolist())),
+            "cm": confusion_matrix(y, pred, labels=range(len(class_names))),
+            "pred": pred.astype(int).tolist()}
+
+
+def jsonable(sc):
+    return {**sc, "cm": np.asarray(sc["cm"]).tolist()}
+
+
+def sd1(x):
+    x = np.asarray(x, float)
+    return float(x.std(ddof=1)) if len(x) > 1 else float("nan")
+
+
+# ======================= self-tests (from the notebook) =======================
+def self_tests():
+    rng = np.random.default_rng(0)
+    m_test = build_agrivision_l5(input_shape=(256, 256, 3), num_classes=4)
+    assert m_test.count_params() == 206_372, m_test.count_params()
+    assert abs(trainable_kb(m_test) - 803.39) < 0.01
+    assert [m_test.get_layer(f"pool{i}").output.shape[1] for i in range(1, 6)] == [127, 62, 30, 14, 6]
+    print("TEST arch: 206,372 params, 803.39 KB, valid padding sizes -> PASS")
+    img = rng.integers(0, 256, (256, 256, 3), dtype=np.uint8)
+    a1 = paper_augment(img, np.random.default_rng(5)); a2 = paper_augment(img, np.random.default_rng(5))
+    assert a1.shape == img.shape and a1.dtype == np.uint8 and np.array_equal(a1, a2) and not np.array_equal(a1, img)
+    print("TEST augment -> PASS")
+    cn_t = ["blackspot", "canker", "dieback", "healthy"]
+    y_t = np.array([0] * 61 + [1] * 69 + [2] * 31 + [3] * 24)
+    tr, va, te = split_by_counts(y_t, cn_t, PAPER_SPLIT_COUNTS["val"], PAPER_SPLIT_COUNTS["test"], 7)
+    assert [int((y_t[va] == i).sum()) for i in range(4)] == [9, 10, 4, 4]
+    assert [int((y_t[te] == i).sum()) for i in range(4)] == [10, 11, 5, 4]
+    print("TEST Table-5 split -> PASS")
+    Xf = np.arange(37, dtype=np.uint8).reshape(37, 1, 1, 1) * np.ones((1, 2, 2, 3), np.uint8)
+    yf = np.arange(37)
+    fd = Feeder(Xf, {"a": yf, "b": yf * 2}, batch_size=8, shuffle=True, seed=3)
+    for i in range(len(fd)):
+        xb, yb = fd[i]
+        assert np.array_equal(xb[:, 0, 0, 0].astype(int), yb["a"]) and np.array_equal(yb["b"], 2 * yb["a"])
+    print("TEST feeder -> PASS")
+    keras.backend.clear_session()
+
+    rng = np.random.default_rng(1)
+    base_n = build_agrivision_l5(input_shape=(256, 256, 3), num_classes=4).count_params()
+    _, dep = build_kd_student((256, 256, 3), 4, feat_dim=3840)
+    assert dep.count_params() == base_n, (dep.count_params(), base_n)
+    print(f"RO2 TEST 1: student deploy params {dep.count_params():,} == baseline -> PASS")
+    fake = {n: {"logits": rng.normal(size=(10, 4)).astype(np.float32), "feat": rng.normal(size=(10, d)).astype(np.float32)}
+            for n, d in [("InceptionV3", 20), ("MobileNetV2", 12), ("VGG16", 8)]}
+    soft, fused = fuse_teacher_targets(fake, TEACHER_NAMES)
+    assert np.allclose(soft.sum(axis=1), 1, atol=1e-5) and (soft >= 0).all()
+    assert fused.shape == (10, 40) and np.allclose(np.linalg.norm(fused, axis=1), 1, atol=1e-5)
+    print("RO2 TEST 2: fused targets -> PASS")
+    lg = {"A": {"logits": np.array([[4.0, 1.0, 0.0, -1.0]], np.float32), "feat": np.ones((1, 3), np.float32)}}
+    ent = lambda p: float(-(p * np.log(p + 1e-12)).sum())
+    assert ent(fuse_teacher_targets(lg, ["A"], temp=8.0)[0]) > ent(fuse_teacher_targets(lg, ["A"], temp=1.0)[0])
+    print("RO2 TEST 3: temperature -> PASS")
+    assert [sum(1 for c in SUBSETS if len(c) == k) for k in range(4)] == [1, 3, 3, 1]
+    print("RO2 TEST 4: 1+3+3+1 subsets -> PASS")
+    n, nc = 24, 4
+    s_t = {"class_names": ["a", "b", "c", "d"],
+           "X_train_aug": rng.integers(0, 256, (n, 96, 96, 3), dtype=np.uint8), "y_train_aug": rng.integers(0, nc, n),
+           "X_val": rng.integers(0, 256, (8, 96, 96, 3), dtype=np.uint8), "y_val": rng.integers(0, nc, 8)}
+    mk = lambda m: {t: {"logits": rng.normal(size=(m, nc)).astype(np.float32), "feat": rng.normal(size=(m, d)).astype(np.float32)}
+                    for t, d in [("InceptionV3", 20), ("MobileNetV2", 12), ("VGG16", 8)]}
+    for tch in (tuple(TEACHER_NAMES), ()):
+        tm_, m_, cv_, ck_ = run_student(s_t, mk(n), mk(8), tch, seed=0, input_shape=(96, 96, 3), epochs=3, batch=8)
+        assert predict_probs(m_, s_t["X_val"]).shape == (8, nc)
+        assert set(ck_) == set(CKPTS) and ck_["final"][0] == 3, ck_.keys()
+        assert all(1 <= ck_[k][0] <= 3 for k in CKPTS) and len(cv_["val_acc"]) == 3
+        tm_.set_weights(ck_["best_val_acc"][1])          # restoring a checkpoint changes the deploy model too
+        assert np.allclose(m_.get_layer("logits").get_weights()[0], tm_.get_layer("logits").get_weights()[0])
+    keras.backend.clear_session()
+    print("RO2 TEST 5: KD step end to end, 3 epochs, three checkpoints tracked -> PASS")
+    tr_ = CheckpointTracker("vl", "va"); tr_.set_model(m_)
+    for e, (l, a) in enumerate([(1.0, .5), (0.8, .7), (0.9, .7), (0.7, .6)]):
+        tr_.on_epoch_end(e, {"vl": l, "va": a})
+    assert tr_.best["best_val_loss"][1] == 4 and tr_.best["best_val_acc"][1] == 2
+    print("RO2 TEST 6: checkpoint rule (lowest loss; first highest acc) -> PASS")
+
+    # ---- Experiment 3: weighted fusion ----
+    rng = np.random.default_rng(3)
+    o = {t: {"logits": rng.normal(size=(12, 4)).astype(np.float32), "feat": rng.normal(size=(12, d)).astype(np.float32)}
+         for t, d in [("InceptionV3", 20), ("MobileNetV2", 12), ("VGG16", 8)]}
+    yy = rng.integers(0, 4, 12)
+    s_eq, f_eq = fuse_weighted(o, TEACHER_NAMES, teacher_weights("equal", o, TEACHER_NAMES, yy))
+    s_old, f_old = fuse_teacher_targets(o, TEACHER_NAMES)
+    assert np.allclose(s_eq, s_old, atol=1e-6) and np.allclose(f_eq, f_old, atol=1e-6)
+    print("EXP3 TEST 7: equal weights reproduce the Experiment 2 targets exactly -> PASS")
+    for fu in FUSIONS:
+        w = teacher_weights(fu, o, TEACHER_NAMES, yy, global_val_weights(o, TEACHER_NAMES, yy))
+        assert w.shape == (12, 3) and np.allclose(w.sum(axis=1), 1) and (w >= 0).all()
+        sw, fw = fuse_weighted(o, TEACHER_NAMES, w)
+        assert np.allclose(sw.sum(axis=1), 1, atol=1e-5) and np.allclose(np.linalg.norm(fw, axis=1), 1, atol=1e-5)
+    print("EXP3 TEST 8: weights sum to 1; soft targets are probabilities; features stay unit length -> PASS")
+    good = {"logits": np.eye(4, dtype=np.float32)[yy] * 6, "feat": np.ones((12, 3), np.float32)}   # confident & right
+    bad = {"logits": np.zeros((12, 4), np.float32), "feat": np.ones((12, 3), np.float32)}           # uniform
+    ob = {"A": good, "B": bad}
+    wg = global_val_weights(ob, ["A", "B"], yy)
+    wc = teacher_weights("conf_per_image", ob, ["A", "B"], yy)
+    assert wg[0] > wg[1] and (wc[:, 0] > wc[:, 1]).all()
+    print("EXP3 TEST 9: the better / more confident teacher gets the larger weight -> PASS")
+    for fu in FUSIONS:
+        wgl = global_val_weights(mk(8), TEACHER_NAMES, s_t["y_val"])
+        tm_, m_, cv_, ck_ = run_student(s_t, mk(n), mk(8), tuple(TEACHER_NAMES), seed=0, input_shape=(96, 96, 3),
+                                        epochs=1, batch=8, fusion=fu, w_global=wgl)
+        assert predict_probs(m_, s_t["X_val"]).shape == (8, nc)
+    keras.backend.clear_session()
+    print("EXP3 TEST 10: one training epoch with each fusion -> PASS")
+    print("ALL SELF-TESTS PASSED")
+
+
+if args.selftest:
+    self_tests()
+    raise SystemExit(0)
+
+
+# ======================= main =======================
+def main():
+    for d in (RO2_MODELS_DIR, RO2_RESULTS_DIR, TEACHER_DIR, LOG_DIR):
+        d.mkdir(parents=True, exist_ok=True)
+    print(f"setups: {[x for x, _ in SETUPS]}; seeds per source: {KD_SEEDS}; full {RO2_EPOCHS} epochs, no early stopping")
+    print("Models  ->", RO2_MODELS_DIR)
+    print("Results ->", RO2_RESULTS_DIR)
+
+    wanted = [x.strip() for x in args.sources.split(",") if x.strip()]
+    sources = {}
+    for name, dir_ in [("primary", PRIMARY_DIR), ("secondary", SECONDARY_DIR)]:
+        if name not in wanted:
+            continue
+        if not dir_.exists():
+            print(f"{name}: {dir_} not found -> skipped"); continue
+        X, y, class_names, paths = load_source(dir_, CLASSES)
+        if name == "primary" and set(class_names) == set(PAPER_SPLIT_COUNTS["val"]):
+            tr, va, te = split_by_counts(y, class_names, PAPER_SPLIT_COUNTS["val"], PAPER_SPLIT_COUNTS["test"], SPLIT_SEED)
+            how = "exact Table-5 counts"
+        else:
+            tr, va, te = split_stratified(y, SPLIT_SEED); how = "stratified 70/15/15"
+        assert not (set(tr) & set(va) or set(tr) & set(te) or set(va) & set(te)), "split overlap"
+        sources[name] = {"class_names": class_names,
+                         "X_train": X[tr], "y_train": y[tr], "p_train": paths[tr],
+                         "X_val": X[va], "y_val": y[va], "p_val": paths[va],
+                         "X_test": X[te], "y_test": y[te], "p_test": paths[te]}
+        del X
+        cnt = lambda yy: {c: int((yy == i).sum()) for i, c in enumerate(class_names)}
+        print(f"{name} ({how}): {len(y)} images, classes={class_names}")
+        for sp in ["train", "val", "test"]:
+            print(f"   {sp:5s} {len(sources[name]['y_' + sp]):4d}  {cnt(sources[name]['y_' + sp])}")
+
+    for name, s in sources.items():
+        H = {sp: np.stack([dhash(im) for im in s["X_" + sp]]) for sp in ["train", "val", "test"]}
+        for sp in ["val", "test"]:
+            D = hamming_matrix(H[sp], H["train"])
+            hits = np.where(D.min(axis=1) <= NEAR_DUP_HAMMING)[0]
+            print(f"{name}: {len(hits)}/{len(s['y_' + sp])} {sp} images have a near-duplicate in train")
+
+    for name, s in sources.items():
+        s["X_train_aug"], s["y_train_aug"], s["src_train_aug"] = augment_offline(
+            s["X_train"], s["y_train"], AUG_MULT[name], seed=SPLIT_SEED)
+        print(f"{name}: x{AUG_MULT[name]}  {len(s['y_train'])} -> {len(s['y_train_aug'])}"
+              f"  RAM={s['X_train_aug'].nbytes / 2**20:.0f} MB")
+
+    gpu_name = "none"
+    if GPUS:
+        try:
+            gpu_name = tf.config.experimental.get_device_details(GPUS[0]).get("device_name", "GPU")
+        except Exception:
+            gpu_name = "GPU"
+
+    ro2 = {}
+    for name, s in sources.items():
+        print(f"\n=== RO2 on {name} ===")
+        input_shape = s["X_train"].shape[1:]
+        rec = {"teacher_scores": {}, "teacher_eff": {}, "runs": []}
+        outs_tr, outs_va = {}, {}
+        t_saved = {}
+        for tname in TEACHER_NAMES:
+            tm, t_sec = train_teacher(tname, s, name)
+            rec["teacher_scores"][tname] = score(tm, s["X_test"], s["y_test"], s["class_names"])
+            val_sc = score(tm, s["X_val"], s["y_val"], s["class_names"])
+            rec["teacher_eff"][tname] = efficiency(tm, input_shape)
+            outs_tr[tname] = teacher_outputs(tm, s["X_train_aug"])
+            outs_va[tname] = teacher_outputs(tm, s["X_val"])
+            t_saved[tname] = {"test": jsonable(rec["teacher_scores"][tname]), "val": jsonable(val_sc),
+                              "train_sec": t_sec, "eff": rec["teacher_eff"][tname]}
+            print(f"  {tname}: val acc={val_sc['acc']:.4f}  test acc={rec['teacher_scores'][tname]['acc']:.4f}  "
+                  f"params={rec['teacher_eff'][tname]['params']:,}")
+            del tm; keras.backend.clear_session()
+        (RO2_RESULTS_DIR / f"teacher_scores_{name}.json").write_text(json.dumps(
+            {"source": name, "class_names": s["class_names"], "n_val": len(s["y_val"]), "n_test": len(s["y_test"]),
+             "gpu": gpu_name, "quick_run": QUICK_RUN, "teachers": t_saved}, indent=1))
+
+        rec["student_eff"] = efficiency(build_agrivision_l5(input_shape, len(s["class_names"])), input_shape)
+        keras.backend.clear_session()
+
+        # test labels and file names once per source, so per-image predictions can be paired across runs
+        (RO2_RESULTS_DIR / f"test_labels_{name}.json").write_text(json.dumps(
+            {"class_names": s["class_names"], "y_test": s["y_test"].astype(int).tolist(),
+             "files": [str(Path(p).relative_to(DATA_DIR)) for p in s["p_test"]]}))
+
+        runs_file = RO2_RESULTS_DIR / f"runs_{name}.json"
+        done = [] if (QUICK_RUN or not runs_file.exists()) else json.loads(runs_file.read_text())
+        rec["runs"] = done
+        all3 = tuple(TEACHER_NAMES)
+        w_glob = global_val_weights(outs_va, all3, s["y_val"])
+        w_info = {"val_global": dict(zip(all3, w_glob.round(4).tolist()))}
+        w_img = teacher_weights("conf_per_image", outs_tr, all3, s["y_train_aug"])
+        w_info["conf_per_image_mean_by_class"] = {
+            c: dict(zip(all3, w_img[s["y_train_aug"] == i].mean(axis=0).round(4).tolist()))
+            for i, c in enumerate(s["class_names"])}
+        (RO2_RESULTS_DIR / f"teacher_weights_{name}.json").write_text(json.dumps(w_info, indent=1))
+        print("  validation-based teacher weights:", w_info["val_global"])
+        for c, v in w_info["conf_per_image_mean_by_class"].items():
+            print(f"  per-image confidence weights, mean over '{c}' training images: {v}")
+
+        best_paths = {c: RO2_MODELS_DIR / f"citridistill_student_{name}_{c}_{{}}.keras" for c in CKPTS[:2]}
+        best_val = {(c, f): max([r["ckpt"][c]["val_acc"] for r in done if r["setup"] == f] or [-1])
+                    for c in CKPTS[:2] for f in FUSIONS}
+
+        for setup, teachers in SETUPS:
+            teachers = all3 if teachers is None else teachers
+            for seed in KD_SEEDS[name]:
+                if any(r["setup"] == setup and r["seed"] == seed for r in rec["runs"]):
+                    continue
+                t0 = time.time()
+                train_m, student, curves, ckpts = run_student(s, outs_tr, outs_va, teachers, seed, input_shape,
+                                                              fusion=setup if teachers else "equal", w_global=w_glob)
+                train_sec = time.time() - t0
+                res = {}
+                for c in CKPTS:
+                    ep, w = ckpts[c]
+                    train_m.set_weights(w)                   # deploy model shares these weights
+                    te = jsonable(score(student, s["X_test"], s["y_test"], s["class_names"]))
+                    va = score(student, s["X_val"], s["y_val"], s["class_names"])
+                    res[c] = {"epoch": ep, "val_acc": va["acc"], "test_acc": te["acc"],
+                              "test_macro_f1": te["macro_f1"], "test_recall": te["recall"],
+                              "cm": te["cm"], "test_pred": te["pred"]}
+                    if c in best_paths and teachers and va["acc"] > best_val[(c, setup)]:
+                        best_val[(c, setup)] = va["acc"]; student.save(str(best_paths[c]).format(setup))
+                rec["runs"].append({"setup": setup, "teachers": "+".join(teachers) or "none", "k": len(teachers),
+                                    "seed": seed, "epochs_run": ckpts["final"][0], "train_sec": train_sec,
+                                    "ckpt": res, "curves": curves})
+                msg = " ".join(f"{c}: ep{res[c]['epoch']} test={res[c]['test_acc']:.3f}" for c in CKPTS)
+                print(f"  [{setup:15s}] seed={seed} | {msg} [{train_sec / 60:.1f} min]", flush=True)
+                runs_file.write_text(json.dumps(rec["runs"]))
+                with open(LOG_DIR / "timing.txt", "a") as fh:
+                    fh.write(f"{time.strftime('%Y-%m-%d %H:%M')}\t{platform.node()}\t{gpu_name}\ttag={RUN_TAG}\t"
+                             f"quick={QUICK_RUN}\t{name}\t{setup}\tseed={seed}\tepochs={ckpts['final'][0]}\t"
+                             f"sec={train_sec:.1f}\tsec_per_epoch={train_sec / max(ckpts['final'][0], 1):.2f}\n")
+                del student, train_m; keras.backend.clear_session()
+        ro2[name] = rec
+
+        # ---------------- results for this source (files named per source: nothing is overwritten) ----------
+        cn = s["class_names"]
+        rows = [{"checkpoint": c, "setup": r["setup"], "seed": r["seed"],
+                 "epoch": r["ckpt"][c]["epoch"], "val_acc": r["ckpt"][c]["val_acc"],
+                 "test_acc": r["ckpt"][c]["test_acc"], "test_macro_f1": r["ckpt"][c]["test_macro_f1"],
+                 **{f"recall_{k}": v for k, v in r["ckpt"][c]["test_recall"].items()}}
+                for r in rec["runs"] for c in CKPTS]
+        df = pd.DataFrame(rows)
+        df.to_csv(RO2_RESULTS_DIR / f"runs_table_{name}.csv", index=False)
+        summ = (df.groupby(["checkpoint", "setup"], sort=False)
+                  .agg(seeds=("seed", "size"), acc_mean=("test_acc", "mean"), acc_sd=("test_acc", sd1),
+                       f1_mean=("test_macro_f1", "mean"), f1_sd=("test_macro_f1", sd1),
+                       **{f"recall_{c}": (f"recall_{c}", "mean") for c in cn})
+                  .round(4).reset_index())
+        summ.to_csv(RO2_RESULTS_DIR / f"setups_{name}.csv", index=False)
+        print(f"\n=== {name}: setups (sample sd) ===")
+        print(summ[["checkpoint", "setup", "seeds", "acc_mean", "acc_sd", "f1_mean"]].to_string(index=False))
+
+        dec = []
+        for c in CKPTS:
+            for ref, cand in [("control", f) for f in FUSIONS] + [("equal", f) for f in FUSIONS[1:]]:
+                b = df[(df.checkpoint == c) & (df.setup == ref)].test_acc
+                st = df[(df.checkpoint == c) & (df.setup == cand)].test_acc
+                gain, spread = 100 * (st.mean() - b.mean()), 100 * max(sd1(b), sd1(st))
+                dec.append({"checkpoint": c, "reference": ref, "candidate": cand,
+                            "ref_mean": round(100 * b.mean(), 2), "ref_sd": round(100 * sd1(b), 2),
+                            "cand_mean": round(100 * st.mean(), 2), "cand_sd": round(100 * sd1(st), 2),
+                            "gain_points": round(gain, 2), "larger_sd_points": round(spread, 2),
+                            "gain_gt_sd": bool(gain > spread), "seeds": f"{len(b)},{len(st)}"})
+        dec = pd.DataFrame(dec)
+        dec.to_csv(RO2_RESULTS_DIR / f"decision_{name}.csv", index=False)
+        print(f"\n=== {name}: comparisons ===")
+        print(dec.to_string(index=False))
+
+        eff = pd.DataFrame([{"model": "AgriVision-L5 / KD student (deployed)", **rec["student_eff"]}] +
+                           [{"model": t, **e} for t, e in rec["teacher_eff"].items()])
+        eff.to_csv(RO2_RESULTS_DIR / f"efficiency_{name}.csv", index=False)
+        print(eff[["model", "params", "flops", "cpu_ms"]].to_string(index=False))
+    print("DONE")
+
+
+if __name__ == "__main__":
+    main()

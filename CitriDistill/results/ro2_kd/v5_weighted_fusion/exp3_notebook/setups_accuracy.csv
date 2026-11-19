@@ -1,0 +1,9 @@
+source,setup,best_val_loss,best_val_acc,final
+primary,control,82.00 ± 5.06,79.33 ± 5.96,61.33 ± 14.64
+primary,equal,85.33 ± 6.06,84.00 ± 6.41,76.67 ± 3.33
+primary,val_global,86.67 ± 2.36,85.33 ± 5.58,76.67 ± 6.24
+primary,conf_per_image,84.67 ± 3.80,85.33 ± 3.80,78.00 ± 4.47
+secondary,control,92.54 ± 0.59,93.44 ± 2.15,82.24 ± 18.87
+secondary,equal,94.08 ± 0.59,94.59 ± 0.39,93.82 ± 0.39
+secondary,val_global,94.21 ± 0.39,94.47 ± 0.22,93.82 ± 0.39
+secondary,conf_per_image,93.82 ± 0.39,94.85 ± 0.22,94.34 ± 0.45

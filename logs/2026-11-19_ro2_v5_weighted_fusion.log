@@ -1,0 +1,225 @@
+=== START 2026-11-19 10:40:02 ===
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v5_weighted_fusion | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+setups: ['control', 'equal', 'val_global', 'conf_per_image']; seeds per source: {'primary': [7, 21, 99, 123, 456], 'secondary': [7, 21, 99]}; full 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v5_weighted_fusion
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v5_weighted_fusion
+primary (exact Table-5 counts): 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+   train  128  {'blackspot': 42, 'canker': 48, 'dieback': 22, 'healthy': 16}
+   val     27  {'blackspot': 9, 'canker': 10, 'dieback': 4, 'healthy': 4}
+   test    30  {'blackspot': 10, 'canker': 11, 'dieback': 5, 'healthy': 4}
+secondary (stratified 70/15/15): 1722 images, classes=['blackspot', 'canker', 'greening', 'healthy']
+   train 1205  {'blackspot': 248, 'canker': 239, 'greening': 390, 'healthy': 328}
+   val    258  {'blackspot': 53, 'canker': 52, 'greening': 83, 'healthy': 70}
+   test   259  {'blackspot': 54, 'canker': 51, 'greening': 84, 'healthy': 70}
+primary: 1/27 val images have a near-duplicate in train
+primary: 2/30 test images have a near-duplicate in train
+secondary: 54/258 val images have a near-duplicate in train
+secondary: 57/259 test images have a near-duplicate in train
+primary: x9  128 -> 1152  RAM=216 MB
+secondary: x2  1205 -> 2410  RAM=452 MB
+
+=== RO2 on primary ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795066809.794210 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+  InceptionV3: loaded Experiment 1 teacher weights (read only)
+I0000 00:00:1795066816.635823 2542947 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+I0000 00:00:1795066822.510374 2542721 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1795066822.510446 2542721 single_machine.cc:376] Starting new session
+I0000 00:00:1795066822.514201 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+WARNING:tensorflow:From /home/i257817/citri_env/lib/python3.13/site-packages/tensorflow/python/profiler/internal/flops_registry.py:140: tensor_shape_from_node_def_name (from tensorflow.python.framework.graph_util_impl) is deprecated and will be removed in a future version.
+Instructions for updating:
+This API was designed for TensorFlow v1. See https://www.tensorflow.org/guide/migrate for instructions on how to migrate your code to TensorFlow v2.
+  InceptionV3: val acc=0.9630  test acc=0.9333  params=21,810,980
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v5.py:291: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: loaded Experiment 1 teacher weights (read only)
+2026-11-19 10:40:51.214741: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:40:51.312096: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:40:54.577350: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:40:54.673835: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:40:54.771649: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+I0000 00:00:1795066855.656360 2542721 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1795066855.656430 2542721 single_machine.cc:376] Starting new session
+I0000 00:00:1795066855.660003 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+2026-11-19 10:41:05.483537: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:41:05.580750: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x719fb473e700> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: val acc=0.8148  test acc=0.7667  params=2,263,108
+  VGG16: loaded Experiment 1 teacher weights (read only)
+2026-11-19 10:41:14.436266: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:41:14.587891: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:41:15.793068: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:41:15.996002: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:41:23.527139: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:41:23.678345: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:41:24.767090: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 10:41:24.969844: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+I0000 00:00:1795066886.903496 2542721 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1795066886.903555 2542721 single_machine.cc:376] Starting new session
+I0000 00:00:1795066886.906943 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71a02c118f40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  VGG16: val acc=0.9630  test acc=0.8667  params=14,716,740
+I0000 00:00:1795066905.935573 2542721 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1795066905.935647 2542721 single_machine.cc:376] Starting new session
+I0000 00:00:1795066905.939521 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+  validation-based teacher weights: {'InceptionV3': 0.3903999924659729, 'MobileNetV2': 0.25450000166893005, 'VGG16': 0.35510000586509705}
+  per-image confidence weights, mean over 'blackspot' training images: {'InceptionV3': 0.3409999907016754, 'MobileNetV2': 0.31869998574256897, 'VGG16': 0.3402999937534332}
+  per-image confidence weights, mean over 'canker' training images: {'InceptionV3': 0.3723999857902527, 'MobileNetV2': 0.2574999928474426, 'VGG16': 0.3700999915599823}
+  per-image confidence weights, mean over 'dieback' training images: {'InceptionV3': 0.33489999175071716, 'MobileNetV2': 0.3343999981880188, 'VGG16': 0.33059999346733093}
+  per-image confidence weights, mean over 'healthy' training images: {'InceptionV3': 0.3366999924182892, 'MobileNetV2': 0.33149999380111694, 'VGG16': 0.33180001378059387}
+  [control        ] seed=7 | best_val_loss: ep134 test=0.767 best_val_acc: ep106 test=0.733 final: ep150 test=0.667 [8.2 min]
+  [control        ] seed=21 | best_val_loss: ep121 test=0.867 best_val_acc: ep121 test=0.867 final: ep150 test=0.733 [8.1 min]
+  [control        ] seed=99 | best_val_loss: ep103 test=0.833 best_val_acc: ep103 test=0.833 final: ep150 test=0.600 [8.1 min]
+  [control        ] seed=123 | best_val_loss: ep146 test=0.867 best_val_acc: ep109 test=0.800 final: ep150 test=0.700 [8.1 min]
+  [control        ] seed=456 | best_val_loss: ep106 test=0.767 best_val_acc: ep94 test=0.733 final: ep150 test=0.367 [8.1 min]
+  [equal          ] seed=7 | best_val_loss: ep88 test=0.867 best_val_acc: ep88 test=0.867 final: ep150 test=0.800 [8.3 min]
+  [equal          ] seed=21 | best_val_loss: ep140 test=0.833 best_val_acc: ep140 test=0.833 final: ep150 test=0.733 [8.3 min]
+  [equal          ] seed=99 | best_val_loss: ep113 test=0.867 best_val_acc: ep100 test=0.800 final: ep150 test=0.767 [8.3 min]
+  [equal          ] seed=123 | best_val_loss: ep88 test=0.767 best_val_acc: ep88 test=0.767 final: ep150 test=0.800 [8.3 min]
+  [equal          ] seed=456 | best_val_loss: ep144 test=0.933 best_val_acc: ep144 test=0.933 final: ep150 test=0.733 [8.3 min]
+  [val_global     ] seed=7 | best_val_loss: ep133 test=0.867 best_val_acc: ep88 test=0.900 final: ep150 test=0.833 [8.3 min]
+  [val_global     ] seed=21 | best_val_loss: ep116 test=0.867 best_val_acc: ep83 test=0.767 final: ep150 test=0.767 [8.3 min]
+  [val_global     ] seed=99 | best_val_loss: ep144 test=0.900 best_val_acc: ep144 test=0.900 final: ep150 test=0.767 [8.3 min]
+  [val_global     ] seed=123 | best_val_loss: ep135 test=0.867 best_val_acc: ep135 test=0.867 final: ep150 test=0.667 [8.3 min]
+  [val_global     ] seed=456 | best_val_loss: ep121 test=0.833 best_val_acc: ep121 test=0.833 final: ep150 test=0.800 [8.3 min]
+  [conf_per_image ] seed=7 | best_val_loss: ep144 test=0.833 best_val_acc: ep130 test=0.867 final: ep150 test=0.800 [8.3 min]
+  [conf_per_image ] seed=21 | best_val_loss: ep147 test=0.800 best_val_acc: ep147 test=0.800 final: ep150 test=0.800 [8.3 min]
+  [conf_per_image ] seed=99 | best_val_loss: ep137 test=0.833 best_val_acc: ep137 test=0.833 final: ep150 test=0.800 [8.3 min]
+  [conf_per_image ] seed=123 | best_val_loss: ep127 test=0.867 best_val_acc: ep127 test=0.867 final: ep150 test=0.800 [8.3 min]
+  [conf_per_image ] seed=456 | best_val_loss: ep138 test=0.900 best_val_acc: ep138 test=0.900 final: ep150 test=0.700 [8.3 min]
+
+=== primary: setups (sample sd) ===
+   checkpoint          setup  seeds  acc_mean  acc_sd  f1_mean
+best_val_loss        control      5    0.8200  0.0506   0.8319
+ best_val_acc        control      5    0.7933  0.0596   0.8122
+        final        control      5    0.6133  0.1464   0.6034
+best_val_loss          equal      5    0.8533  0.0606   0.8720
+ best_val_acc          equal      5    0.8400  0.0641   0.8631
+        final          equal      5    0.7667  0.0333   0.7696
+best_val_loss     val_global      5    0.8667  0.0236   0.8953
+ best_val_acc     val_global      5    0.8533  0.0558   0.8745
+        final     val_global      5    0.7667  0.0624   0.7726
+best_val_loss conf_per_image      5    0.8467  0.0380   0.8725
+ best_val_acc conf_per_image      5    0.8533  0.0380   0.8802
+        final conf_per_image      5    0.7800  0.0447   0.8005
+
+=== primary: comparisons ===
+   checkpoint reference      candidate  ref_mean  ref_sd  cand_mean  cand_sd  gain_points  larger_sd_points  gain_gt_sd seeds
+best_val_loss   control          equal     82.00    5.06      85.33     6.06         3.33              6.06       False   5,5
+best_val_loss   control     val_global     82.00    5.06      86.67     2.36         4.67              5.06       False   5,5
+best_val_loss   control conf_per_image     82.00    5.06      84.67     3.80         2.67              5.06       False   5,5
+best_val_loss     equal     val_global     85.33    6.06      86.67     2.36         1.33              6.06       False   5,5
+best_val_loss     equal conf_per_image     85.33    6.06      84.67     3.80        -0.67              6.06       False   5,5
+ best_val_acc   control          equal     79.33    5.96      84.00     6.41         4.67              6.41       False   5,5
+ best_val_acc   control     val_global     79.33    5.96      85.33     5.58         6.00              5.96        True   5,5
+ best_val_acc   control conf_per_image     79.33    5.96      85.33     3.80         6.00              5.96        True   5,5
+ best_val_acc     equal     val_global     84.00    6.41      85.33     5.58         1.33              6.41       False   5,5
+ best_val_acc     equal conf_per_image     84.00    6.41      85.33     3.80         1.33              6.41       False   5,5
+        final   control          equal     61.33   14.64      76.67     3.33        15.33             14.64        True   5,5
+        final   control     val_global     61.33   14.64      76.67     6.24        15.33             14.64        True   5,5
+        final   control conf_per_image     61.33   14.64      78.00     4.47        16.67             14.64        True   5,5
+        final     equal     val_global     76.67    3.33      76.67     6.24         0.00              6.24       False   5,5
+        final     equal conf_per_image     76.67    3.33      78.00     4.47         1.33              4.47       False   5,5
+                                model   params       flops     cpu_ms
+AgriVision-L5 / KD student (deployed)   206372  3146941784  47.834511
+                          InceptionV3 21810980  7724613700 428.120809
+                          MobileNetV2  2263108   800667588 193.173152
+                                VGG16 14716740 40115081220 176.474004
+
+=== RO2 on secondary ===
+  InceptionV3: loaded Experiment 1 teacher weights (read only)
+I0000 00:00:1795076848.147413 2542721 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1795076848.147490 2542721 single_machine.cc:376] Starting new session
+I0000 00:00:1795076848.151462 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+  InceptionV3: val acc=0.9612  test acc=0.9575  params=21,810,980
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v5.py:291: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: loaded Experiment 1 teacher weights (read only)
+2026-11-19 13:28:00.091331: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:00.187407: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:02.164707: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:02.260940: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+I0000 00:00:1795076883.086451 2542721 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1795076883.086537 2542721 single_machine.cc:376] Starting new session
+I0000 00:00:1795076883.090006 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+2026-11-19 13:28:14.185545: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:14.282070: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: val acc=0.9612  test acc=0.9575  params=2,263,108
+  VGG16: loaded Experiment 1 teacher weights (read only)
+2026-11-19 13:28:20.233343: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:20.371864: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:20.766627: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:20.949459: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:23.385541: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:23.523624: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:23.894854: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:24.076818: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+I0000 00:00:1795076904.811051 2542721 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1795076904.811109 2542721 single_machine.cc:376] Starting new session
+I0000 00:00:1795076904.815108 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+2026-11-19 13:28:37.816267: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:37.958976: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:38.469269: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 13:28:38.656951: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: val acc=0.9651  test acc=0.9614  params=14,716,740
+I0000 00:00:1795076921.371975 2542721 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1795076921.372068 2542721 single_machine.cc:376] Starting new session
+I0000 00:00:1795076921.375947 2542721 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17363 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+  validation-based teacher weights: {'InceptionV3': 0.3321000039577484, 'MobileNetV2': 0.33719998598098755, 'VGG16': 0.33059999346733093}
+  per-image confidence weights, mean over 'blackspot' training images: {'InceptionV3': 0.3393000066280365, 'MobileNetV2': 0.3246000111103058, 'VGG16': 0.3361999988555908}
+  per-image confidence weights, mean over 'canker' training images: {'InceptionV3': 0.34040001034736633, 'MobileNetV2': 0.32120001316070557, 'VGG16': 0.3384000062942505}
+  per-image confidence weights, mean over 'greening' training images: {'InceptionV3': 0.3357999920845032, 'MobileNetV2': 0.32989999651908875, 'VGG16': 0.3343999981880188}
+  per-image confidence weights, mean over 'healthy' training images: {'InceptionV3': 0.33410000801086426, 'MobileNetV2': 0.33340001106262207, 'VGG16': 0.3325999975204468}
+  [control        ] seed=7 | best_val_loss: ep144 test=0.931 best_val_acc: ep103 test=0.911 final: ep150 test=0.606 [16.9 min]
+  [control        ] seed=21 | best_val_loss: ep135 test=0.919 best_val_acc: ep122 test=0.954 final: ep150 test=0.954 [16.8 min]
+  [control        ] seed=99 | best_val_loss: ep119 test=0.927 best_val_acc: ep115 test=0.938 final: ep150 test=0.907 [16.9 min]
+  [equal          ] seed=7 | best_val_loss: ep148 test=0.942 best_val_acc: ep126 test=0.950 final: ep150 test=0.934 [17.3 min]
+  [equal          ] seed=21 | best_val_loss: ep138 test=0.946 best_val_acc: ep140 test=0.946 final: ep150 test=0.942 [17.3 min]
+  [equal          ] seed=99 | best_val_loss: ep145 test=0.934 best_val_acc: ep133 test=0.942 final: ep150 test=0.938 [17.3 min]
+  [val_global     ] seed=7 | best_val_loss: ep142 test=0.938 best_val_acc: ep120 test=0.942 final: ep150 test=0.942 [17.3 min]
+  [val_global     ] seed=21 | best_val_loss: ep142 test=0.946 best_val_acc: ep83 test=0.946 final: ep150 test=0.938 [17.2 min]
+  [val_global     ] seed=99 | best_val_loss: ep145 test=0.942 best_val_acc: ep146 test=0.946 final: ep150 test=0.934 [17.3 min]
+  [conf_per_image ] seed=7 | best_val_loss: ep150 test=0.938 best_val_acc: ep144 test=0.950 final: ep150 test=0.938 [17.2 min]
+  [conf_per_image ] seed=21 | best_val_loss: ep123 test=0.942 best_val_acc: ep78 test=0.950 final: ep150 test=0.946 [17.3 min]
+  [conf_per_image ] seed=99 | best_val_loss: ep102 test=0.934 best_val_acc: ep150 test=0.946 final: ep150 test=0.946 [17.3 min]
+
+=== secondary: setups (sample sd) ===
+   checkpoint          setup  seeds  acc_mean  acc_sd  f1_mean
+best_val_loss        control      3    0.9254  0.0059   0.9175
+ best_val_acc        control      3    0.9344  0.0215   0.9271
+        final        control      3    0.8224  0.1887   0.7951
+best_val_loss          equal      3    0.9408  0.0059   0.9362
+ best_val_acc          equal      3    0.9459  0.0039   0.9414
+        final          equal      3    0.9382  0.0039   0.9333
+best_val_loss     val_global      3    0.9421  0.0039   0.9379
+ best_val_acc     val_global      3    0.9447  0.0022   0.9402
+        final     val_global      3    0.9382  0.0039   0.9329
+best_val_loss conf_per_image      3    0.9382  0.0039   0.9334
+ best_val_acc conf_per_image      3    0.9485  0.0022   0.9457
+        final conf_per_image      3    0.9434  0.0045   0.9390
+
+=== secondary: comparisons ===
+   checkpoint reference      candidate  ref_mean  ref_sd  cand_mean  cand_sd  gain_points  larger_sd_points  gain_gt_sd seeds
+best_val_loss   control          equal     92.54    0.59      94.08     0.59         1.54              0.59        True   3,3
+best_val_loss   control     val_global     92.54    0.59      94.21     0.39         1.67              0.59        True   3,3
+best_val_loss   control conf_per_image     92.54    0.59      93.82     0.39         1.29              0.59        True   3,3
+best_val_loss     equal     val_global     94.08    0.59      94.21     0.39         0.13              0.59       False   3,3
+best_val_loss     equal conf_per_image     94.08    0.59      93.82     0.39        -0.26              0.59       False   3,3
+ best_val_acc   control          equal     93.44    2.15      94.59     0.39         1.16              2.15       False   3,3
+ best_val_acc   control     val_global     93.44    2.15      94.47     0.22         1.03              2.15       False   3,3
+ best_val_acc   control conf_per_image     93.44    2.15      94.85     0.22         1.42              2.15       False   3,3
+ best_val_acc     equal     val_global     94.59    0.39      94.47     0.22        -0.13              0.39       False   3,3
+ best_val_acc     equal conf_per_image     94.59    0.39      94.85     0.22         0.26              0.39       False   3,3
+        final   control          equal     82.24   18.87      93.82     0.39        11.58             18.87       False   3,3
+        final   control     val_global     82.24   18.87      93.82     0.39        11.58             18.87       False   3,3
+        final   control conf_per_image     82.24   18.87      94.34     0.45        12.10             18.87       False   3,3
+        final     equal     val_global     93.82    0.39      93.82     0.39         0.00              0.39       False   3,3
+        final     equal conf_per_image     93.82    0.39      94.34     0.45         0.51              0.45        True   3,3
+                                model   params       flops     cpu_ms
+AgriVision-L5 / KD student (deployed)   206372  3146941784  54.445437
+                          InceptionV3 21810980  7724613700 400.526510
+                          MobileNetV2  2263108   800667588 198.502083
+                                VGG16 14716740 40115081220 169.626485
+DONE
+EXIT 0

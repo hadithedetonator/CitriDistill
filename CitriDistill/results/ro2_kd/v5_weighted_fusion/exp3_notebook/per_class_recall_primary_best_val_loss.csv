@@ -1,0 +1,5 @@
+,control,equal,val_global,conf_per_image,test images
+blackspot,0.94,0.98,0.98,0.96,10
+canker,0.673,0.691,0.691,0.673,11
+dieback,0.84,0.88,0.92,0.92,5
+healthy,0.9,0.95,1.0,0.95,4

@@ -1,0 +1,9 @@
+source,model,params,size MB,GFLOPs,CPU ms
+primary,AgriVision-L5 / KD student (deployed),206372,0.79,3.15,47.1
+secondary,AgriVision-L5 / KD student (deployed),206372,0.79,3.15,47.8
+primary,InceptionV3,21810980,83.2,7.72,423.1
+primary,MobileNetV2,2263108,8.63,0.8,205.6
+primary,VGG16,14716740,56.14,40.12,166.1
+secondary,InceptionV3,21810980,83.2,7.72,410.0
+secondary,MobileNetV2,2263108,8.63,0.8,200.9
+secondary,VGG16,14716740,56.14,40.12,171.7
