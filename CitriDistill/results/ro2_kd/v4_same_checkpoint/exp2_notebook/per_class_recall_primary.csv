@@ -1,0 +1,5 @@
+,control (best_val_loss),student (best_val_loss),control (best_val_acc),student (best_val_acc),InceptionV3,MobileNetV2,VGG16,test images
+blackspot,0.88,0.98,0.98,0.98,0.9,0.9,0.8,10
+canker,0.673,0.655,0.636,0.618,1.0,0.455,1.0,11
+dieback,0.8,0.92,0.76,0.88,0.8,1.0,0.8,5
+healthy,0.95,1.0,0.85,0.95,1.0,1.0,0.75,4

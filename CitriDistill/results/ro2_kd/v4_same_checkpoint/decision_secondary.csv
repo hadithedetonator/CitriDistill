@@ -1,0 +1,4 @@
+checkpoint,baseline_mean,baseline_sd,student_mean,student_sd,gain_points,larger_sd_points,gain_gt_sd,seeds
+best_val_loss,91.51,1.77,94.59,1.02,3.09,1.77,True,"3,3"
+best_val_acc,92.54,0.89,94.72,0.97,2.19,0.97,True,"3,3"
+final,87.9,4.9,93.44,0.39,5.53,4.9,True,"3,3"
