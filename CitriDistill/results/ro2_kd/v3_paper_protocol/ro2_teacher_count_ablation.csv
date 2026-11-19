@@ -1,0 +1,9 @@
+source,k,teachers,acc_mean,acc_std,f1_mean,f1_std
+secondary,0,none (baseline),0.906,0.0045,0.8943,0.0052
+secondary,1,InceptionV3,0.9112,0.0445,0.9005,0.0531
+secondary,1,MobileNetV2,0.9421,0.0102,0.9387,0.0122
+secondary,1,VGG16,0.9447,0.0097,0.94,0.0105
+secondary,2,InceptionV3+MobileNetV2,0.9408,0.0059,0.9355,0.0056
+secondary,2,InceptionV3+VGG16,0.9472,0.0022,0.9443,0.003
+secondary,2,MobileNetV2+VGG16,0.9395,0.0059,0.9337,0.0068
+secondary,3,InceptionV3+MobileNetV2+VGG16,0.9369,0.0059,0.9317,0.0076

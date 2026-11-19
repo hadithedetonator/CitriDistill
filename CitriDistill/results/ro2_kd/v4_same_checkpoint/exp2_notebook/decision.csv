@@ -1,0 +1,7 @@
+source,checkpoint,seeds,test images,0-teacher control %,3-teacher student %,gain (points),larger sd (points),gain > sd,in rule
+primary,best_val_loss,5,30,80.00 ± 6.24,85.33 ± 2.98,5.33,6.24,False,True
+primary,best_val_acc,5,30,80.00 ± 6.24,82.67 ± 6.41,2.67,6.41,False,True
+primary,final,5,30,60.67 ± 12.34,80.00 ± 7.07,19.33,12.34,True,False
+secondary,best_val_loss,3,259,91.51 ± 1.77,94.59 ± 1.02,3.09,1.77,True,True
+secondary,best_val_acc,3,259,92.54 ± 0.89,94.72 ± 0.97,2.19,0.97,True,True
+secondary,final,3,259,87.90 ± 4.90,93.44 ± 0.39,5.53,4.9,True,False

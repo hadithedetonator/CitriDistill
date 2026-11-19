@@ -1,0 +1,170 @@
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v3_paper_protocol | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+8 teacher configurations x 3 seeds per source
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v3_paper_protocol
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v3_paper_protocol
+primary (exact Table-5 counts): 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+   train  128  {'blackspot': 42, 'canker': 48, 'dieback': 22, 'healthy': 16}
+   val     27  {'blackspot': 9, 'canker': 10, 'dieback': 4, 'healthy': 4}
+   test    30  {'blackspot': 10, 'canker': 11, 'dieback': 5, 'healthy': 4}
+primary: 1/27 val images have a near-duplicate in train
+primary: 2/30 test images have a near-duplicate in train
+primary: x9  128 -> 1152  RAM=216 MB
+
+=== RO2 on primary ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794898520.334881  105435 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17638 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1794898528.133791  105638 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.7 min]
+I0000 00:00:1794898631.048954  105435 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1794898631.049020  105435 single_machine.cc:376] Starting new session
+I0000 00:00:1794898631.052493  105435 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17638 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+WARNING:tensorflow:From /home/i257817/citri_env/lib/python3.13/site-packages/tensorflow/python/profiler/internal/flops_registry.py:140: tensor_shape_from_node_def_name (from tensorflow.python.framework.graph_util_impl) is deprecated and will be removed in a future version.
+Instructions for updating:
+This API was designed for TensorFlow v1. See https://www.tensorflow.org/guide/migrate for instructions on how to migrate your code to TensorFlow v2.
+  InceptionV3: val acc=0.9630  test acc=0.9333  params=21,810,980
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run.py:278: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-17 11:57:40.083568: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:57:40.182295: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:57:44.577295: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:57:44.675859: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:57:44.774000: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.815  [0.8 min]
+2026-11-17 11:58:27.620391: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:58:27.716938: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+I0000 00:00:1794898709.805509  105435 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1794898709.805566  105435 single_machine.cc:376] Starting new session
+I0000 00:00:1794898709.809346  105435 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17638 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+2026-11-17 11:58:39.310209: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:58:39.406954: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x70c151db44a0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: val acc=0.8148  test acc=0.7667  params=2,263,108
+2026-11-17 11:58:55.599409: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:58:55.749300: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:58:56.778943: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 11:58:56.977276: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [1.8 min]
+2026-11-17 12:00:34.464782: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:00:34.618174: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:00:35.825817: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:00:36.026474: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+I0000 00:00:1794898838.396804  105435 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1794898838.396887  105435 single_machine.cc:376] Starting new session
+I0000 00:00:1794898838.400168  105435 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17638 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x70c174c5ce00> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  VGG16: val acc=0.9630  test acc=0.8667  params=14,716,740
+I0000 00:00:1794898857.453515  105435 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1794898857.453615  105435 single_machine.cc:376] Starting new session
+I0000 00:00:1794898857.457280  105435 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17638 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+  [none (baseline)                         ] seed=7 val_acc=0.926 test_acc=0.867 macroF1=0.874 epochs=150 [8.2 min]
+  [none (baseline)                         ] seed=21 val_acc=1.000 test_acc=0.700 macroF1=0.675 epochs=150 [8.1 min]
+=== RESUMED 2026-11-17 12:36:34 after logout stop (runs_primary.json had 2 runs) ===
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v3_paper_protocol | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+8 teacher configurations x 3 seeds per source
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v3_paper_protocol
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v3_paper_protocol
+primary (exact Table-5 counts): 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+   train  128  {'blackspot': 42, 'canker': 48, 'dieback': 22, 'healthy': 16}
+   val     27  {'blackspot': 9, 'canker': 10, 'dieback': 4, 'healthy': 4}
+   test    30  {'blackspot': 10, 'canker': 11, 'dieback': 5, 'healthy': 4}
+primary: 1/27 val images have a near-duplicate in train
+primary: 2/30 test images have a near-duplicate in train
+primary: x9  128 -> 1152  RAM=216 MB
+
+=== RO2 on primary ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794900996.175860  166697 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17722 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+  InceptionV3: loaded cached weights
+I0000 00:00:1794901003.118548  166890 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+I0000 00:00:1794901008.905067  166697 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1794901008.905148  166697 single_machine.cc:376] Starting new session
+I0000 00:00:1794901008.909215  166697 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17722 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+WARNING:tensorflow:From /home/i257817/citri_env/lib/python3.13/site-packages/tensorflow/python/profiler/internal/flops_registry.py:140: tensor_shape_from_node_def_name (from tensorflow.python.framework.graph_util_impl) is deprecated and will be removed in a future version.
+Instructions for updating:
+This API was designed for TensorFlow v1. See https://www.tensorflow.org/guide/migrate for instructions on how to migrate your code to TensorFlow v2.
+  InceptionV3: val acc=0.9630  test acc=0.9333  params=21,810,980
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run.py:278: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: loaded cached weights
+2026-11-17 12:37:17.064320: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:17.161113: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:20.306455: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:20.402865: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+I0000 00:00:1794901041.282099  166697 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1794901041.282173  166697 single_machine.cc:376] Starting new session
+I0000 00:00:1794901041.285983  166697 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17722 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+2026-11-17 12:37:30.449542: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:30.546320: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7fd40b594040> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: val acc=0.8148  test acc=0.7667  params=2,263,108
+  VGG16: loaded cached weights
+2026-11-17 12:37:39.176365: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:39.328139: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:40.398886: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:40.599687: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:47.506545: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:47.656895: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:48.658329: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-17 12:37:48.857188: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+I0000 00:00:1794901070.774231  166697 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1794901070.774287  166697 single_machine.cc:376] Starting new session
+I0000 00:00:1794901070.777682  166697 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17722 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7fd46336bc40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  VGG16: val acc=0.9630  test acc=0.8667  params=14,716,740
+I0000 00:00:1794901089.425775  166697 devices.cc:67] Number of eligible GPUs (core count >= 8, compute capability >= 0.0): 1
+I0000 00:00:1794901089.425855  166697 single_machine.cc:376] Starting new session
+I0000 00:00:1794901089.429931  166697 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17722 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+  [none (baseline)                         ] seed=99 val_acc=0.889 test_acc=0.800 macroF1=0.812 epochs=139 [7.6 min]
+  [InceptionV3                             ] seed=7 val_acc=1.000 test_acc=0.833 macroF1=0.827 epochs=150 [8.3 min]
+  [InceptionV3                             ] seed=21 val_acc=1.000 test_acc=0.900 macroF1=0.897 epochs=150 [8.3 min]
+  [InceptionV3                             ] seed=99 val_acc=0.963 test_acc=0.833 macroF1=0.834 epochs=150 [8.3 min]
+  [MobileNetV2                             ] seed=7 val_acc=0.852 test_acc=0.800 macroF1=0.816 epochs=150 [8.3 min]
+  [MobileNetV2                             ] seed=21 val_acc=0.926 test_acc=0.700 macroF1=0.673 epochs=150 [8.3 min]
+  [MobileNetV2                             ] seed=99 val_acc=0.815 test_acc=0.667 macroF1=0.651 epochs=118 [6.6 min]
+  [VGG16                                   ] seed=7 val_acc=0.852 test_acc=0.867 macroF1=0.903 epochs=150 [8.3 min]
+  [VGG16                                   ] seed=21 val_acc=1.000 test_acc=0.900 macroF1=0.915 epochs=150 [8.3 min]
+  [VGG16                                   ] seed=99 val_acc=0.926 test_acc=0.833 macroF1=0.848 epochs=140 [7.8 min]
+  [InceptionV3+MobileNetV2                 ] seed=7 val_acc=0.963 test_acc=0.867 macroF1=0.887 epochs=150 [8.3 min]
+  [InceptionV3+MobileNetV2                 ] seed=21 val_acc=0.889 test_acc=0.767 macroF1=0.804 epochs=111 [6.2 min]
+  [InceptionV3+MobileNetV2                 ] seed=99 val_acc=0.815 test_acc=0.667 macroF1=0.686 epochs=48 [2.8 min]
+  [InceptionV3+VGG16                       ] seed=7 val_acc=1.000 test_acc=0.867 macroF1=0.889 epochs=150 [8.3 min]
+  [InceptionV3+VGG16                       ] seed=21 val_acc=0.963 test_acc=0.867 macroF1=0.891 epochs=150 [8.3 min]
+  [InceptionV3+VGG16                       ] seed=99 val_acc=1.000 test_acc=0.900 macroF1=0.914 epochs=150 [8.3 min]
+  [MobileNetV2+VGG16                       ] seed=7 val_acc=1.000 test_acc=0.867 macroF1=0.889 epochs=150 [8.3 min]
+  [MobileNetV2+VGG16                       ] seed=21 val_acc=0.889 test_acc=0.800 macroF1=0.843 epochs=123 [6.8 min]
+  [MobileNetV2+VGG16                       ] seed=99 val_acc=0.963 test_acc=0.800 macroF1=0.825 epochs=120 [6.7 min]
+  [InceptionV3+MobileNetV2+VGG16           ] seed=7 val_acc=0.963 test_acc=0.867 macroF1=0.890 epochs=128 [7.1 min]
+  [InceptionV3+MobileNetV2+VGG16           ] seed=21 val_acc=0.926 test_acc=0.833 macroF1=0.867 epochs=150 [8.3 min]
+  [InceptionV3+MobileNetV2+VGG16           ] seed=99 val_acc=0.778 test_acc=0.733 macroF1=0.748 epochs=48 [2.8 min]
+3-teacher student (best val_acc=0.963) -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v3_paper_protocol/citridistill_student_primary.keras
+ source  k                      teachers  acc_mean  acc_std  f1_mean  f1_std
+primary  0               none (baseline)    0.7889   0.0839   0.7867  0.1020
+primary  1                   InceptionV3    0.8556   0.0385   0.8526  0.0385
+primary  1                   MobileNetV2    0.7222   0.0694   0.7133  0.0896
+primary  1                         VGG16    0.8667   0.0333   0.8885  0.0355
+primary  2       InceptionV3+MobileNetV2    0.7667   0.1000   0.7924  0.1013
+primary  2             InceptionV3+VGG16    0.8778   0.0192   0.8980  0.0137
+primary  2             MobileNetV2+VGG16    0.8222   0.0385   0.8523  0.0331
+primary  3 InceptionV3+MobileNetV2+VGG16    0.8111   0.0694   0.8346  0.0762
+
+=== primary: per-class recall (test) ===
+           baseline (0 teachers)  student (3 teachers)  InceptionV3  MobileNetV2  VGG16  delta (student-baseline)
+blackspot                  0.933                 0.967          0.9        0.900   0.80                     0.034
+canker                     0.697                 0.667          1.0        0.455   1.00                    -0.030
+dieback                    0.667                 0.667          0.8        1.000   0.80                     0.000
+healthy                    0.833                 1.000          1.0        1.000   0.75                     0.167
+ source                      model   params  size_MB  MFLOPs  cpu_ms
+primary AgriVision-L5 / KD student   206372     0.79  3146.9    34.5
+primary                InceptionV3 21810980    83.20  7724.6   416.5
+primary                MobileNetV2  2263108     8.63   800.7   182.5
+primary                      VGG16 14716740    56.14 40115.1   172.7
+ source                            model   test accuracy macro-F1
+primary Baseline AgriVision-L5 (CE only) 0.7889 ± 0.0685   0.7867
+primary          KD student (3 teachers) 0.8111 ± 0.0567   0.8346
+primary              Teacher InceptionV3          0.9333   0.9204
+primary              Teacher MobileNetV2          0.7667   0.7535
+primary                    Teacher VGG16          0.8667   0.8494
+DONE
+EXIT 0
