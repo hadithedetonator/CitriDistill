@@ -1,0 +1,4 @@
+checkpoint,control_mean,student_mean,gain_mean,ci95_low,ci95_high,wilcoxon_p,splits,splits_student_higher,splits_control_higher,ci_above_0,in_rule
+best_val_loss,85.78,89.44,3.67,2.48,4.85,0.002,10,10,0,True,True
+best_val_acc,84.11,87.33,3.22,1.26,5.19,0.0059,10,9,1,True,True
+final,81.89,87.44,5.56,-0.25,11.36,0.1055,10,7,3,False,False

@@ -1,0 +1,548 @@
+=== START 2026-11-19 17:50:04 ===
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 1: train 128 / val 27 / test 30; near-duplicates val 0, test 2; 6 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795092606.608799 3196038 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17498 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795092614.501070 3196217 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.889  [1.3 min]
+  InceptionV3: val acc=0.8889  test acc=0.9000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-19 17:51:48.311305: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:51:48.407845: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:51:52.730655: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:51:52.827104: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.741  [0.8 min]
+2026-11-19 17:52:35.979714: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:52:36.076016: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:52:40.589379: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:52:40.686499: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7cc872414f40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: val acc=0.7407  test acc=0.8667
+2026-11-19 17:52:56.980008: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:52:57.130165: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:52:58.163813: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:52:58.362571: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [1.8 min]
+2026-11-19 17:54:35.847013: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:54:35.998453: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:54:37.100107: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-19 17:54:37.300953: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7cc872629300> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  VGG16: val acc=0.9259  test acc=1.0000
+  [split  1 control ] seed=7 | best_val_loss: ep108 test=0.867 best_val_acc: ep108 test=0.867 final: ep150 test=0.933 [8.2 min]
+  [split  1 control ] seed=21 | best_val_loss: ep124 test=0.967 best_val_acc: ep71 test=0.933 final: ep150 test=0.767 [8.1 min]
+  [split  1 control ] seed=99 | best_val_loss: ep105 test=0.867 best_val_acc: ep84 test=0.967 final: ep150 test=0.933 [8.1 min]
+  [split  1 equal   ] seed=7 | best_val_loss: ep82 test=0.967 best_val_acc: ep149 test=0.900 final: ep150 test=0.967 [8.3 min]
+  [split  1 equal   ] seed=21 | best_val_loss: ep92 test=0.933 best_val_acc: ep77 test=0.967 final: ep150 test=0.833 [8.3 min]
+  [split  1 equal   ] seed=99 | best_val_loss: ep143 test=0.967 best_val_acc: ep143 test=0.967 final: ep150 test=0.867 [8.3 min]
+
+=== split 2: train 128 / val 27 / test 30; near-duplicates val 2, test 2; 6 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.5 min]
+  InceptionV3: val acc=1.0000  test acc=0.9667
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.7 min]
+  MobileNetV2: val acc=0.8889  test acc=0.9000
+  VGG16: fine-tuned, best val_acc=1.000  [1.7 min]
+  VGG16: val acc=1.0000  test acc=0.9333
+  [split  2 control ] seed=7 | best_val_loss: ep128 test=0.800 best_val_acc: ep29 test=0.700 final: ep150 test=0.767 [8.1 min]
+  [split  2 control ] seed=21 | best_val_loss: ep147 test=0.833 best_val_acc: ep147 test=0.833 final: ep150 test=0.833 [8.1 min]
+  [split  2 control ] seed=99 | best_val_loss: ep148 test=0.867 best_val_acc: ep81 test=0.867 final: ep150 test=0.633 [8.1 min]
+  [split  2 equal   ] seed=7 | best_val_loss: ep143 test=0.900 best_val_acc: ep82 test=0.867 final: ep150 test=0.833 [8.3 min]
+  [split  2 equal   ] seed=21 | best_val_loss: ep141 test=0.833 best_val_acc: ep103 test=0.900 final: ep150 test=0.867 [8.3 min]
+  [split  2 equal   ] seed=99 | best_val_loss: ep138 test=0.867 best_val_acc: ep138 test=0.867 final: ep150 test=0.967 [8.3 min]
+
+=== split 3: train 128 / val 27 / test 30; near-duplicates val 3, test 4; 6 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.5 min]
+  InceptionV3: val acc=0.9259  test acc=0.8667
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.7 min]
+  MobileNetV2: val acc=0.8519  test acc=0.8000
+  VGG16: fine-tuned, best val_acc=0.963  [1.4 min]
+  VGG16: val acc=0.8889  test acc=0.7667
+  [split  3 control ] seed=7 | best_val_loss: ep108 test=0.667 best_val_acc: ep42 test=0.667 final: ep150 test=0.400 [8.1 min]
+  [split  3 control ] seed=21 | best_val_loss: ep92 test=0.633 best_val_acc: ep107 test=0.667 final: ep150 test=0.633 [8.1 min]
+  [split  3 control ] seed=99 | best_val_loss: ep133 test=0.700 best_val_acc: ep82 test=0.667 final: ep150 test=0.600 [8.1 min]
+  [split  3 equal   ] seed=7 | best_val_loss: ep134 test=0.667 best_val_acc: ep76 test=0.600 final: ep150 test=0.733 [8.3 min]
+  [split  3 equal   ] seed=21 | best_val_loss: ep128 test=0.700 best_val_acc: ep88 test=0.667 final: ep150 test=0.667 [8.3 min]
+  [split  3 equal   ] seed=99 | best_val_loss: ep138 test=0.700 best_val_acc: ep61 test=0.667 final: ep150 test=0.733 [8.3 min]
+
+=== split 4: train 128 / val 27 / test 30; near-duplicates val 7, test 1; 6 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.5 min]
+  InceptionV3: val acc=0.9259  test acc=1.0000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.7 min]
+  MobileNetV2: val acc=0.8889  test acc=0.8667
+  VGG16: fine-tuned, best val_acc=1.000  [2.3 min]
+  VGG16: val acc=1.0000  test acc=1.0000
+  [split  4 control ] seed=7 | best_val_loss: ep126 test=0.900 best_val_acc: ep77 test=0.767 final: ep150 test=0.833 [8.1 min]
+  [split  4 control ] seed=21 | best_val_loss: ep145 test=0.967 best_val_acc: ep76 test=0.867 final: ep150 test=0.933 [8.1 min]
+  [split  4 control ] seed=99 | best_val_loss: ep131 test=0.900 best_val_acc: ep139 test=0.867 final: ep150 test=0.800 [8.1 min]
+  [split  4 equal   ] seed=7 | best_val_loss: ep129 test=0.933 best_val_acc: ep98 test=0.833 final: ep150 test=0.833 [8.3 min]
+  [split  4 equal   ] seed=21 | best_val_loss: ep127 test=0.967 best_val_acc: ep59 test=0.900 final: ep150 test=0.967 [8.3 min]
+  [split  4 equal   ] seed=99 | best_val_loss: ep132 test=0.967 best_val_acc: ep121 test=0.867 final: ep150 test=1.000 [8.3 min]
+
+=== split 5: train 128 / val 27 / test 30; near-duplicates val 0, test 4; 6 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.5 min]
+  InceptionV3: val acc=0.9259  test acc=0.9333
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.7 min]
+  MobileNetV2: val acc=0.8889  test acc=0.8667
+  VGG16: fine-tuned, best val_acc=0.963  [1.7 min]
+  VGG16: val acc=0.9630  test acc=0.9667
+  [split  5 control ] seed=7 | best_val_loss: ep85 test=0.967 best_val_acc: ep85 test=0.967 final: ep150 test=0.933 [8.1 min]
+  [split  5 control ] seed=21 | best_val_loss: ep113 test=0.900 best_val_acc: ep118 test=0.900 final: ep150 test=1.000 [8.1 min]
+  [split  5 control ] seed=99 | best_val_loss: ep135 test=0.967 best_val_acc: ep135 test=0.967 final: ep150 test=1.000 [8.1 min]
+  [split  5 equal   ] seed=7 | best_val_loss: ep137 test=0.967 best_val_acc: ep63 test=0.967 final: ep150 test=0.900 [8.3 min]
+  [split  5 equal   ] seed=21 | best_val_loss: ep147 test=0.967 best_val_acc: ep147 test=0.967 final: ep150 test=0.933 [8.3 min]
+  [split  5 equal   ] seed=99 | best_val_loss: ep85 test=0.967 best_val_acc: ep71 test=0.967 final: ep150 test=0.933 [8.3 min]
+
+=== split 6: train 128 / val 27 / test 30; near-duplicates val 3, test 3; 6 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.5 min]
+  InceptionV3: val acc=1.0000  test acc=0.9333
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.778  [0.7 min]
+  MobileNetV2: val acc=0.7778  test acc=1.0000
+  VGG16: fine-tuned, best val_acc=1.000  [2.3 min]
+  VGG16: val acc=1.0000  test acc=1.0000
+  [split  6 control ] seed=7 | best_val_loss: ep104 test=0.867 best_val_acc: ep31 test=0.867 final: ep150 test=0.867 [8.1 min]
+  [split  6 control ] seed=21 | best_val_loss: ep77 test=0.933 best_val_acc: ep67 test=0.833 final: ep150 test=0.900 [8.1 min]
+  [split  6 control ] seed=99 | best_val_loss: ep138 test=0.867 best_val_acc: ep92 test=0.867 final: ep150 test=0.900 [8.1 min]
+  [split  6 equal   ] seed=7 | best_val_loss: ep137 test=0.933 best_val_acc: ep33 test=0.867 final: ep150 test=0.967 [8.4 min]
+  [split  6 equal   ] seed=21 | best_val_loss: ep132 test=0.967 best_val_acc: ep71 test=0.900 final: ep150 test=0.933 [8.3 min]
+  [split  6 equal   ] seed=99 | best_val_loss: ep143 test=0.900 best_val_acc: ep71 test=0.867 final: ep150 test=0.900 [8.3 min]
+
+=== split 7: train 128 / val 27 / test 30; near-duplicates val 1, test 2; 6 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.5 min]
+  InceptionV3: val acc=1.0000  test acc=0.8667
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.778  [0.7 min]
+  MobileNetV2: val acc=0.7778  test acc=0.7333
+  VGG16: fine-tuned, best val_acc=0.963  [1.4 min]
+  VGG16: val acc=0.9630  test acc=0.9000
+  [split  7 control ] seed=7 | best_val_loss: ep131 test=0.833 best_val_acc: ep123 test=0.800 final: ep150 test=0.800 [8.1 min]
+  [split  7 control ] seed=21 | best_val_loss: ep121 test=0.800 best_val_acc: ep107 test=0.767 final: ep150 test=0.767 [8.1 min]
+  [split  7 control ] seed=99 | best_val_loss: ep144 test=0.833 best_val_acc: ep145 test=0.800 final: ep150 test=0.567 [8.1 min]
+  [split  7 equal   ] seed=7 | best_val_loss: ep143 test=0.767 best_val_acc: ep143 test=0.767 final: ep150 test=0.900 [8.3 min]
+  [split  7 equal   ] seed=21 | best_val_loss: ep148 test=0.833 best_val_acc: ep148 test=0.833 final: ep150 test=0.833 [8.3 min]
+  [split  7 equal   ] seed=99 | best_val_loss: ep144 test=0.900 best_val_acc: ep144 test=0.900 final: ep150 test=0.800 [8.3 min]
+
+=== split 8: train 128 / val 27 / test 30; near-duplicates val 2, test 1; 6 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.5 min]
+  InceptionV3: val acc=1.0000  test acc=0.9667
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.7 min]
+  MobileNetV2: val acc=0.8519  test acc=0.9000
+  VGG16: fine-tuned, best val_acc=0.963  [2.3 min]
+  VGG16: val acc=0.9630  test acc=1.0000
+  [split  8 control ] seed=7 | best_val_loss: ep130 test=0.833 best_val_acc: ep81 test=0.800 final: ep150 test=0.900 [8.1 min]
+  [split  8 control ] seed=21 | best_val_loss: ep129 test=0.833 best_val_acc: ep64 test=0.767 final: ep150 test=0.800 [8.1 min]
+  [split  8 control ] seed=99 | best_val_loss: ep94 test=0.833 best_val_acc: ep77 test=0.800 final: ep150 test=0.767 [8.1 min]
+  [split  8 equal   ] seed=7 | best_val_loss: ep64 test=0.833 best_val_acc: ep64 test=0.833 final: ep150 test=0.667 [8.3 min]
+  [split  8 equal   ] seed=21 | best_val_loss: ep133 test=0.833 best_val_acc: ep58 test=0.800 final: ep150 test=0.800 [8.3 min]
+  [split  8 equal   ] seed=99 | best_val_loss: ep128 test=0.933 best_val_acc: ep128 test=0.933 final: ep150 test=0.867 [8.3 min]
+
+=== split 9: train 128 / val 27 / test 30; near-duplicates val 2, test 2; 6 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.5 min]
+  InceptionV3: val acc=1.0000  test acc=1.0000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:289: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.8 min]
+=== RESUMED 2026-11-20 01:08:58 after out-of-memory stop at split 9 (splits 1-8 saved); one process per split ===
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [1]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 1: train 128 / val 27 / test 30; near-duplicates val 0, test 2; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.14         88.33       3.19      2.04       4.35      0.0078       8                      8                      0        True     True
+ best_val_acc         82.50         85.83       3.33      0.75       5.91      0.0234       8                      7                      1        True     True
+        final         80.28         86.25       5.97     -1.17      13.11      0.1484       8                      6                      2       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.938           0.967         2.92     -0.86       6.70
+best_val_loss    canker           0.795           0.830         3.41     -0.52       7.34
+best_val_loss   dieback           0.742           0.808         6.67      1.51      11.83
+best_val_loss   healthy           0.927           0.917        -1.04     -5.51       3.42
+ best_val_acc blackspot           0.933           0.942         0.83     -4.05       5.72
+ best_val_acc    canker           0.746           0.803         5.68     -0.87      12.24
+ best_val_acc   dieback           0.717           0.800         8.33      2.56      14.10
+ best_val_acc   healthy           0.906           0.875        -3.12     -8.31       2.06
+DONE
+split 1 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [2]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 2: train 128 / val 27 / test 30; near-duplicates val 2, test 2; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.14         88.33       3.19      2.04       4.35      0.0078       8                      8                      0        True     True
+ best_val_acc         82.50         85.83       3.33      0.75       5.91      0.0234       8                      7                      1        True     True
+        final         80.28         86.25       5.97     -1.17      13.11      0.1484       8                      6                      2       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.938           0.967         2.92     -0.86       6.70
+best_val_loss    canker           0.795           0.830         3.41     -0.52       7.34
+best_val_loss   dieback           0.742           0.808         6.67      1.51      11.83
+best_val_loss   healthy           0.927           0.917        -1.04     -5.51       3.42
+ best_val_acc blackspot           0.933           0.942         0.83     -4.05       5.72
+ best_val_acc    canker           0.746           0.803         5.68     -0.87      12.24
+ best_val_acc   dieback           0.717           0.800         8.33      2.56      14.10
+ best_val_acc   healthy           0.906           0.875        -3.12     -8.31       2.06
+DONE
+split 2 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [3]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 3: train 128 / val 27 / test 30; near-duplicates val 3, test 4; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.14         88.33       3.19      2.04       4.35      0.0078       8                      8                      0        True     True
+ best_val_acc         82.50         85.83       3.33      0.75       5.91      0.0234       8                      7                      1        True     True
+        final         80.28         86.25       5.97     -1.17      13.11      0.1484       8                      6                      2       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.938           0.967         2.92     -0.86       6.70
+best_val_loss    canker           0.795           0.830         3.41     -0.52       7.34
+best_val_loss   dieback           0.742           0.808         6.67      1.51      11.83
+best_val_loss   healthy           0.927           0.917        -1.04     -5.51       3.42
+ best_val_acc blackspot           0.933           0.942         0.83     -4.05       5.72
+ best_val_acc    canker           0.746           0.803         5.68     -0.87      12.24
+ best_val_acc   dieback           0.717           0.800         8.33      2.56      14.10
+ best_val_acc   healthy           0.906           0.875        -3.12     -8.31       2.06
+DONE
+split 3 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [4]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 4: train 128 / val 27 / test 30; near-duplicates val 7, test 1; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.14         88.33       3.19      2.04       4.35      0.0078       8                      8                      0        True     True
+ best_val_acc         82.50         85.83       3.33      0.75       5.91      0.0234       8                      7                      1        True     True
+        final         80.28         86.25       5.97     -1.17      13.11      0.1484       8                      6                      2       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.938           0.967         2.92     -0.86       6.70
+best_val_loss    canker           0.795           0.830         3.41     -0.52       7.34
+best_val_loss   dieback           0.742           0.808         6.67      1.51      11.83
+best_val_loss   healthy           0.927           0.917        -1.04     -5.51       3.42
+ best_val_acc blackspot           0.933           0.942         0.83     -4.05       5.72
+ best_val_acc    canker           0.746           0.803         5.68     -0.87      12.24
+ best_val_acc   dieback           0.717           0.800         8.33      2.56      14.10
+ best_val_acc   healthy           0.906           0.875        -3.12     -8.31       2.06
+DONE
+split 4 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [5]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 5: train 128 / val 27 / test 30; near-duplicates val 0, test 4; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.14         88.33       3.19      2.04       4.35      0.0078       8                      8                      0        True     True
+ best_val_acc         82.50         85.83       3.33      0.75       5.91      0.0234       8                      7                      1        True     True
+        final         80.28         86.25       5.97     -1.17      13.11      0.1484       8                      6                      2       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.938           0.967         2.92     -0.86       6.70
+best_val_loss    canker           0.795           0.830         3.41     -0.52       7.34
+best_val_loss   dieback           0.742           0.808         6.67      1.51      11.83
+best_val_loss   healthy           0.927           0.917        -1.04     -5.51       3.42
+ best_val_acc blackspot           0.933           0.942         0.83     -4.05       5.72
+ best_val_acc    canker           0.746           0.803         5.68     -0.87      12.24
+ best_val_acc   dieback           0.717           0.800         8.33      2.56      14.10
+ best_val_acc   healthy           0.906           0.875        -3.12     -8.31       2.06
+DONE
+split 5 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [6]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 6: train 128 / val 27 / test 30; near-duplicates val 3, test 3; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.14         88.33       3.19      2.04       4.35      0.0078       8                      8                      0        True     True
+ best_val_acc         82.50         85.83       3.33      0.75       5.91      0.0234       8                      7                      1        True     True
+        final         80.28         86.25       5.97     -1.17      13.11      0.1484       8                      6                      2       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.938           0.967         2.92     -0.86       6.70
+best_val_loss    canker           0.795           0.830         3.41     -0.52       7.34
+best_val_loss   dieback           0.742           0.808         6.67      1.51      11.83
+best_val_loss   healthy           0.927           0.917        -1.04     -5.51       3.42
+ best_val_acc blackspot           0.933           0.942         0.83     -4.05       5.72
+ best_val_acc    canker           0.746           0.803         5.68     -0.87      12.24
+ best_val_acc   dieback           0.717           0.800         8.33      2.56      14.10
+ best_val_acc   healthy           0.906           0.875        -3.12     -8.31       2.06
+DONE
+split 6 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [7]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 7: train 128 / val 27 / test 30; near-duplicates val 1, test 2; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.14         88.33       3.19      2.04       4.35      0.0078       8                      8                      0        True     True
+ best_val_acc         82.50         85.83       3.33      0.75       5.91      0.0234       8                      7                      1        True     True
+        final         80.28         86.25       5.97     -1.17      13.11      0.1484       8                      6                      2       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.938           0.967         2.92     -0.86       6.70
+best_val_loss    canker           0.795           0.830         3.41     -0.52       7.34
+best_val_loss   dieback           0.742           0.808         6.67      1.51      11.83
+best_val_loss   healthy           0.927           0.917        -1.04     -5.51       3.42
+ best_val_acc blackspot           0.933           0.942         0.83     -4.05       5.72
+ best_val_acc    canker           0.746           0.803         5.68     -0.87      12.24
+ best_val_acc   dieback           0.717           0.800         8.33      2.56      14.10
+ best_val_acc   healthy           0.906           0.875        -3.12     -8.31       2.06
+DONE
+split 7 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [8]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 8: train 128 / val 27 / test 30; near-duplicates val 2, test 1; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.14         88.33       3.19      2.04       4.35      0.0078       8                      8                      0        True     True
+ best_val_acc         82.50         85.83       3.33      0.75       5.91      0.0234       8                      7                      1        True     True
+        final         80.28         86.25       5.97     -1.17      13.11      0.1484       8                      6                      2       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.938           0.967         2.92     -0.86       6.70
+best_val_loss    canker           0.795           0.830         3.41     -0.52       7.34
+best_val_loss   dieback           0.742           0.808         6.67      1.51      11.83
+best_val_loss   healthy           0.927           0.917        -1.04     -5.51       3.42
+ best_val_acc blackspot           0.933           0.942         0.83     -4.05       5.72
+ best_val_acc    canker           0.746           0.803         5.68     -0.87      12.24
+ best_val_acc   dieback           0.717           0.800         8.33      2.56      14.10
+ best_val_acc   healthy           0.906           0.875        -3.12     -8.31       2.06
+DONE
+split 8 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [9]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 9: train 128 / val 27 / test 30; near-duplicates val 2, test 2; 6 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795118957.010695 4167040 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17517 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+  InceptionV3: loaded cached weights
+I0000 00:00:1795118963.924824 4167217 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: val acc=1.0000  test acc=1.0000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:293: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: loaded cached weights
+2026-11-20 01:09:41.128834: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:09:41.225330: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:09:44.408112: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:09:44.505072: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:09:47.823766: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:09:47.920516: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:09:48.018063: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7ba89f397420> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: val acc=0.8889  test acc=0.9000
+2026-11-20 01:10:04.746315: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:10:04.896881: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:10:06.028032: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:10:06.226658: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [2.0 min]
+2026-11-20 01:11:53.531056: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:11:53.682920: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:11:54.800115: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 01:11:55.000804: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7ba85858cd60> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  VGG16: val acc=0.9630  test acc=0.9333
+  [split  9 control ] seed=7 | best_val_loss: ep144 test=0.867 best_val_acc: ep61 test=0.900 final: ep150 test=0.967 [8.2 min]
+  [split  9 control ] seed=21 | best_val_loss: ep125 test=0.967 best_val_acc: ep79 test=0.900 final: ep150 test=0.967 [8.1 min]
+  [split  9 control ] seed=99 | best_val_loss: ep130 test=0.900 best_val_acc: ep105 test=0.900 final: ep150 test=0.933 [8.1 min]
+  [split  9 equal   ] seed=7 | best_val_loss: ep93 test=0.933 best_val_acc: ep83 test=0.867 final: ep150 test=0.967 [8.3 min]
+  [split  9 equal   ] seed=21 | best_val_loss: ep125 test=0.967 best_val_acc: ep125 test=0.967 final: ep150 test=0.900 [8.3 min]
+  [split  9 equal   ] seed=99 | best_val_loss: ep104 test=0.967 best_val_acc: ep86 test=0.967 final: ep150 test=0.933 [8.3 min]
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.80         89.14       3.33      2.29       4.38      0.0039       9                      9                      0        True     True
+ best_val_acc         83.33         86.67       3.33      1.11       5.55      0.0117       9                      8                      1        True     True
+        final         81.98         87.04       5.06     -1.43      11.55      0.2031       9                      6                      3       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.937           0.967         2.96     -0.29       6.22
+best_val_loss    canker           0.815           0.845         3.03     -0.46       6.52
+best_val_loss   dieback           0.733           0.815         8.15      2.55      13.75
+best_val_loss   healthy           0.935           0.926        -0.93     -4.78       2.92
+ best_val_acc blackspot           0.941           0.948         0.74     -3.47       4.95
+ best_val_acc    canker           0.771           0.811         4.04     -2.75      10.83
+ best_val_acc   dieback           0.689           0.807        11.85      2.34      21.36
+ best_val_acc   healthy           0.917           0.889        -2.78     -7.31       1.75
+DONE
+split 9 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [10]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 10: train 128 / val 27 / test 30; near-duplicates val 2, test 3; 6 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795122087.006153   89876 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17520 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795122094.602708   90048 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.7 min]
+  InceptionV3: val acc=0.9630  test acc=1.0000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v6.py:293: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-20 02:03:27.738834: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:03:27.835136: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:03:32.098488: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:03:32.194913: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.8 min]
+2026-11-20 02:04:13.993959: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:04:14.090489: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:04:18.503745: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:04:18.600142: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x76060dae8fe0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: val acc=0.8519  test acc=0.9667
+2026-11-20 02:04:34.775053: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:04:34.924992: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:04:35.942538: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:04:36.140794: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [1.9 min]
+2026-11-20 02:06:23.464786: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:06:23.616837: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:06:25.060463: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-20 02:06:25.261589: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 40 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x76060ee85300> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  VGG16: val acc=0.9259  test acc=1.0000
+  [split 10 control ] seed=7 | best_val_loss: ep136 test=0.867 best_val_acc: ep67 test=0.900 final: ep150 test=0.800 [8.2 min]
+  [split 10 control ] seed=21 | best_val_loss: ep125 test=0.833 best_val_acc: ep59 test=0.900 final: ep150 test=0.800 [8.1 min]
+  [split 10 control ] seed=99 | best_val_loss: ep109 test=0.867 best_val_acc: ep105 test=0.933 final: ep150 test=0.833 [8.1 min]
+  [split 10 equal   ] seed=7 | best_val_loss: ep118 test=0.933 best_val_acc: ep145 test=0.933 final: ep150 test=0.933 [8.3 min]
+  [split 10 equal   ] seed=21 | best_val_loss: ep69 test=0.900 best_val_acc: ep144 test=0.933 final: ep150 test=0.900 [8.3 min]
+  [split 10 equal   ] seed=99 | best_val_loss: ep139 test=0.933 best_val_acc: ep117 test=0.933 final: ep150 test=0.900 [8.3 min]
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.78         89.44       3.67      2.48       4.85      0.0020      10                     10                      0        True     True
+ best_val_acc         84.11         87.33       3.22      1.26       5.19      0.0059      10                      9                      1        True     True
+        final         81.89         87.44       5.56     -0.25      11.36      0.1055      10                      7                      3       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.930           0.967         3.67      0.40       6.93
+best_val_loss    canker           0.821           0.852         3.03     -0.04       6.10
+best_val_loss   dieback           0.740           0.813         7.33      2.08      12.58
+best_val_loss   healthy           0.925           0.933         0.83     -4.39       6.05
+ best_val_acc blackspot           0.943           0.953         1.00     -2.74       4.74
+ best_val_acc    canker           0.782           0.821         3.94     -2.02       9.90
+ best_val_acc   dieback           0.700           0.807        10.67      1.90      19.43
+ best_val_acc   healthy           0.925           0.900        -2.50     -6.52       1.52
+DONE
+split 10 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v6_repeated_splits | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 4: field splits [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; setups ['control', 'equal']; seeds [7, 21, 99]; 150 epochs, no early stopping
+Models  -> /home/i257817/Documents/Thesis Implementation/CitriDistill/models/ro2_kd/v6_repeated_splits
+Results -> /home/i257817/Documents/Thesis Implementation/CitriDistill/results/ro2_kd/v6_repeated_splits
+primary: 185 images, classes=['blackspot', 'canker', 'dieback', 'healthy']
+
+=== split 1: train 128 / val 27 / test 30; near-duplicates val 0, test 2; 0 runs to do ===
+
+=== split 2: train 128 / val 27 / test 30; near-duplicates val 2, test 2; 0 runs to do ===
+
+=== split 3: train 128 / val 27 / test 30; near-duplicates val 3, test 4; 0 runs to do ===
+
+=== split 4: train 128 / val 27 / test 30; near-duplicates val 7, test 1; 0 runs to do ===
+
+=== split 5: train 128 / val 27 / test 30; near-duplicates val 0, test 4; 0 runs to do ===
+
+=== split 6: train 128 / val 27 / test 30; near-duplicates val 3, test 3; 0 runs to do ===
+
+=== split 7: train 128 / val 27 / test 30; near-duplicates val 1, test 2; 0 runs to do ===
+
+=== split 8: train 128 / val 27 / test 30; near-duplicates val 2, test 1; 0 runs to do ===
+
+=== split 9: train 128 / val 27 / test 30; near-duplicates val 2, test 2; 0 runs to do ===
+
+=== split 10: train 128 / val 27 / test 30; near-duplicates val 2, test 3; 0 runs to do ===
+
+=== paired gain (student - control), points, over splits ===
+   checkpoint  control_mean  student_mean  gain_mean  ci95_low  ci95_high  wilcoxon_p  splits  splits_student_higher  splits_control_higher  ci_above_0  in_rule
+best_val_loss         85.78         89.44       3.67      2.48       4.85      0.0020      10                     10                      0        True     True
+ best_val_acc         84.11         87.33       3.22      1.26       5.19      0.0059      10                      9                      1        True     True
+        final         81.89         87.44       5.56     -0.25      11.36      0.1055      10                      7                      3       False    False
+
+=== per-class recall ===
+   checkpoint     class  control_recall  student_recall  gain_points  ci95_low  ci95_high
+best_val_loss blackspot           0.930           0.967         3.67      0.40       6.93
+best_val_loss    canker           0.821           0.852         3.03     -0.04       6.10
+best_val_loss   dieback           0.740           0.813         7.33      2.08      12.58
+best_val_loss   healthy           0.925           0.933         0.83     -4.39       6.05
+ best_val_acc blackspot           0.943           0.953         1.00     -2.74       4.74
+ best_val_acc    canker           0.782           0.821         3.94     -2.02       9.90
+ best_val_acc   dieback           0.700           0.807        10.67      1.90      19.43
+ best_val_acc   healthy           0.925           0.900        -2.50     -6.52       1.52
+DONE
+EXIT 0
