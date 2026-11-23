@@ -1,0 +1,5 @@
+{
+ "soft labels help on their own": true,
+ "features help on their own": false,
+ "full loss needs both terms": false
+}
