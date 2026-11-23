@@ -83,6 +83,15 @@ for citrus fruit disease classification.
 - Dieback recall improves clearly; Canker improves at one checkpoint only (+6.67 points), so it is not yet shown.
 - Notebook: `notebooks/exp5_ro2_loss_ablation.ipynb`.
 
+- Added `notebooks/ro2_checkpoint_understanding.ipynb`: a short supervisor notebook with all graphs and metrics.
+- **Canker error analysis** (exploratory, from saved predictions, `results/analysis/canker_errors_exp4_exp5.csv`): of the 56
+  Canker photos that appeared in a test set, 35 were never misclassified by the control; a few photos (canker40, canker31,
+  canker41) are wrong in almost every run of every setup, mostly called Blackspot. These are being checked by eye.
+- **Experiment 6 started (change: confirm with cross-validation and new seeds).** Re-splitting the same 185 photos cannot make
+  the Canker result more precise, so the field data is now split with 5-fold cross-validation (repeated 3 times), so every
+  image, including all 69 Canker photos, is tested; control versus soft labels only; new seeds; analysis per image with a
+  bootstrap interval. Rule fixed before the run: interval above 0 for accuracy and for Canker recall, at both checkpoints.
+
 ---
 
 ## Summary: base paper versus this work so far
