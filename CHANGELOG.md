@@ -1,0 +1,96 @@
+# Changelog
+
+Research log of the CitriDistill thesis (Abdul Hadi, i257817, FAST-NUCES; supervisor Dr. Labiba Fahad).
+It records, date by date, what the base paper does, what was tested here, what changed and what the results were.
+Every number comes from a results file in `CitriDistill/results/` or the run logs in `logs/`; the file is named next to it.
+Times are Pakistan Standard Time (PST). Field test set = 30 images, so one image = 3.3 accuracy points.
+
+---
+
+## Starting point: the base paper
+
+**Goyal et al., *Scientific Reports* 16:19316, 2026: AgriVision-L5.** A 5-block CNN (206,372 parameters, about 0.8 MB)
+for citrus fruit disease classification.
+
+| What the base paper does | Why it matters |
+|---|---|
+| Reports **92.59 %** accuracy on the field data, which is the **peak validation accuracy** (25 of 27 validation images) | A single best epoch on 27 images is optimistic and was also used to choose the model |
+| Uses **one fixed train / validation / test split** | With 30 test images, one image changes accuracy by 3.3 points |
+| Describes augmentation both **before** and **after** splitting | Augmenting before splitting lets copies of test photos into training (leakage) |
+| Public set reported as 2,014 images | 1,722 were available for this work (cause of the difference not checked) |
+| No distillation; one model trained on labels only | Starting point that this thesis tries to improve at the same size |
+
+---
+
+## Earlier (before 17 Nov 2026): RO1 on a cloud GPU (v3 notebook)
+
+- Rebuilt AgriVision-L5 exactly (206,372 parameters, 803.39 KB trainable, same as the paper).
+- Leak-free protocol: split first, then augment the training split only; report validation (paper protocol) and
+  held-out test accuracy (strict protocol). 5 field seeds, 2 public seeds.
+- Results (source: `v3_results_extract.txt`): every field seed reaches the paper's 92.59 % at its best validation epoch,
+  but **held-out test accuracy is 79.33 ± 6.41 %**. Augmenting before splitting raised validation accuracy to 99.2 % in one run.
+- The distillation part (RO2) was coded but could not finish (cloud GPU quota ran out).
+
+## 17 Nov 2026: moved to the lab GPU; Experiment 1 (RO2, v3 settings)
+
+- Set up the lab machine (NVIDIA RTX 4000 Ada Generation, TensorFlow 2.20.0, Keras 3.13.2); data unpacked and counted
+  (field 185, public 1,722 images, counts match).
+- **Experiment 1:** the student (AgriVision-L5) learns from three fine-tuned teachers (InceptionV3, MobileNetV2, VGG16):
+  their softened predictions plus their image features. 8 teacher combinations x 3 seeds x 2 datasets, early stopping.
+- Teachers (test): field 93.3 / 76.7 / 86.7 %, public 95.8 / 95.8 / 96.1 % (`results/ro2_kd/v3_paper_protocol/teacher_scores_*.json`).
+- Result: field control 78.89 ± 8.39 % vs 3-teacher student 81.11 ± 6.94 % (gain within noise); public 90.60 ± 0.45 % vs
+  93.69 ± 0.59 %. Concern found: the control stopped training earlier than the students.
+- Notebook: `notebooks/exp1_ro2_multiteacher_kd.ipynb`.
+
+## 18 Nov 2026: RO1 re-run on the lab GPU; consolidated notebook; Experiment 2 started
+
+- **RO1 re-run here** with the same code (`results/ro1_baseline/local_v3/`): field test 76.00 ± 7.23 % (5 seeds), public
+  95.37 ± 1.09 % (2 seeds); all field seeds again reach ≥ 92.59 % peak validation. Canker recall checked from saved
+  predictions: 32/55 = 0.58. Leakage check again 99.20 %.
+- Notebook: `notebooks/citridistill_ro1_ro2.ipynb` (RO1 and RO2 in one place).
+- **Experiment 2 (change: same rule for every run):** every run trains the full 150 epochs; test scored at the best
+  validation loss, best validation accuracy and final epoch; 5 field seeds. Removes the early-stopping difference of Exp 1.
+
+## 19 Nov 2026: Experiment 2 results; Experiment 3 (weighted teachers); Experiment 4 started
+
+- **Experiment 2 result** (`results/ro2_kd/v4_same_checkpoint/decision_*.csv`): field 80.00 ± 6.24 % → 85.33 ± 2.98 %
+  (best validation loss), still within the seed spread on 30 images; public gain holds (91.51 → 94.59 %). At the final
+  epoch the field control drops to 60.67 % while the student stays at 80.00 %: distillation keeps training stable.
+- **Experiment 3 (change: weight the teachers instead of averaging them):** a weaker teacher counts less, either one
+  weight per teacher from validation data or one weight per training image. Result (`results/ro2_kd/v5_weighted_fusion/`):
+  **no gain over equal weights** on either dataset (field +1.33 points at most). Null result, reported as such.
+- **Experiment 4 started (change: repeat the field test on 10 random splits):** the single 30-image test set was the main
+  weakness, so the whole comparison is repeated on 10 different splits with the paper's per-class counts, teachers
+  re-trained on each split, 3 seeds each, and judged with a paired 95 % interval.
+
+## 20 Nov 2026: Experiment 4 result (first reliable field gain); Experiment 5 started
+
+- **Experiment 4 result** (`results/ro2_kd/v6_repeated_splits/decision_primary.csv`): over 10 splits the 3-teacher student
+  beats the control by **+3.67 points** (95 % interval 2.48 to 4.85, higher on **10 of 10** splits, best validation loss)
+  and +3.22 points (1.26 to 5.19, 9 of 10, best validation accuracy). Dieback recall +7.3 points; Canker +3.0 (not shown).
+  Same size and speed as AgriVision-L5.
+- Robustness check (interval corrected for overlapping splits): best validation loss stays above zero (1.49 to 5.84).
+- A run stopped once from lack of memory; it was resumed with one process per split, no result lost.
+- **Experiment 5 started (change: switch off one part of the distillation loss at a time)** to find out which part gives
+  the gain.
+
+## 23 Nov 2026: Experiment 5 result (the gain comes from the soft labels)
+
+- Result (`results/ro2_kd/v7_loss_ablation/comparisons_primary.csv`), mean test accuracy over the same 10 field splits,
+  best validation loss: control 85.78 %, **soft labels only 91.11 %**, features only 86.00 %, both 89.44 %.
+- Learning the teachers' softened predictions helps on its own (+5.33 points, interval 2.94 to 7.73); copying their
+  features does not (+0.22). Using both is not better than soft labels alone.
+- Dieback recall improves clearly; Canker improves at one checkpoint only (+6.67 points), so it is not yet shown.
+- Notebook: `notebooks/exp5_ro2_loss_ablation.ipynb`.
+
+---
+
+## Summary: base paper versus this work so far
+
+| | Base paper | This work |
+|---|---|---|
+| Field accuracy reported | 92.59 % peak validation, 27 images, one split | 76 to 79 % held-out test on the original split; about 84 to 86 % averaged over 10 splits (control) |
+| Evaluation | one split, best validation epoch | leak-free split, held-out test, several seeds, 10 random splits, paired intervals, decision rules fixed before each run |
+| Model | AgriVision-L5 trained on labels | same AgriVision-L5 (same size and speed) taught by three teachers |
+| Field gain from distillation | – | +3.67 points (10 of 10 splits); soft labels alone +5.33 points |
+| Limits found | – | Canker improvement not yet shown; public set 1,722 of 2,014 images with 22 % near-duplicate test images; latency only on a lab CPU |

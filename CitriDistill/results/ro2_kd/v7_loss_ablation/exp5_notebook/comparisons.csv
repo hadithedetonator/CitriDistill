@@ -1,0 +1,19 @@
+checkpoint,comparison,a_mean,b_mean,gain_mean,ci95_low,ci95_high,wilcoxon_p,splits,splits_a_higher,ci_above_0,in_rule
+best_val_loss,kd_only - control,91.11,85.78,5.33,2.94,7.73,0.0039,10,9,True,True
+best_val_loss,feat_only - control,86.0,85.78,0.22,-2.72,3.17,0.4668,10,6,False,True
+best_val_loss,full - control,89.44,85.78,3.67,2.48,4.85,0.002,10,10,True,True
+best_val_loss,full - kd_only,89.44,91.11,-1.67,-3.47,0.14,0.1113,10,4,False,True
+best_val_loss,full - feat_only,89.44,86.0,3.44,0.68,6.21,0.002,10,10,True,True
+best_val_loss,kd_only - feat_only,91.11,86.0,5.11,1.49,8.73,0.002,10,10,True,True
+best_val_acc,kd_only - control,87.22,84.11,3.11,0.19,6.03,0.0352,10,8,True,True
+best_val_acc,feat_only - control,84.0,84.11,-0.11,-3.02,2.8,0.8047,10,6,False,True
+best_val_acc,full - control,87.33,84.11,3.22,1.26,5.19,0.0059,10,9,True,True
+best_val_acc,full - kd_only,87.33,87.22,0.11,-2.8,3.02,0.6875,10,4,False,True
+best_val_acc,full - feat_only,87.33,84.0,3.33,0.34,6.33,0.0195,10,7,True,True
+best_val_acc,kd_only - feat_only,87.22,84.0,3.22,-0.22,6.67,0.0801,10,7,False,True
+final,kd_only - control,87.78,81.89,5.89,-0.67,12.44,0.1309,10,6,False,False
+final,feat_only - control,82.0,81.89,0.11,-5.09,5.31,0.7383,10,3,False,False
+final,full - control,87.44,81.89,5.56,-0.25,11.36,0.1055,10,7,False,False
+final,full - kd_only,87.44,87.78,-0.33,-1.97,1.3,0.8125,10,2,False,False
+final,full - feat_only,87.44,82.0,5.44,-0.51,11.4,0.0938,10,6,False,False
+final,kd_only - feat_only,87.78,82.0,5.78,-1.06,12.61,0.1641,10,6,False,False
