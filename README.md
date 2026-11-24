@@ -67,6 +67,7 @@ The APK and the `.tflite` file are not in the repository (model weights stay loc
 
 | Notebook | Content |
 |---|---|
+| `notebooks/ro2_checkpoint_understanding.ipynb` | **Start here:** short RO2 summary for the supervisor (graphs, all metrics, code hidden) |
 | `notebooks/ro1_ro2_agrivision_l5_v3_supervisor.ipynb` | Original v3 notebook (earlier cloud run): RO1 baseline and the RO2 code |
 | `notebooks/citridistill_ro1_ro2.ipynb` | RO1 re-run on the lab GPU plus RO2 Experiment 1 |
 | `notebooks/exp1_ro2_multiteacher_kd.ipynb` | Experiment 1: 8 teacher combinations x 3 seeds x 2 datasets, early stopping |
