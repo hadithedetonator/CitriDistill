@@ -30,6 +30,8 @@ C = [md(r"""# RO2 checkpoint: understanding the distillation results
 3. Over 10 splits the distilled model is **+3.67 points** better on field data, better on **10 of 10** splits.
 4. The gain comes from the teachers' **soft predictions**; copying their features adds nothing.
 5. Size and speed are unchanged: 206,372 parameters, 0.79 MB.
+6. A confirmation run with cross-validation (every photo tested, new seeds) confirms the gain (+4.41 points) with the
+   best-validation-loss rule, but not with the best-validation-accuracy rule; Canker is still not confirmed.
 
 *Code is hidden; click a cell's left bar to show it. All numbers are read from the result files in `CitriDistill/results/`.*"""),
      code(r'''import json, numpy as np, pandas as pd, matplotlib.pyplot as plt
@@ -151,11 +153,18 @@ d.columns = ["checkpoint", "control %", "sd", "distilled %", "sd ", "gain"]; d''
 e.set_index("model")'''),
      md("The distilled student is AgriVision-L5 itself (training-only parts removed): about 100x smaller than InceptionV3. CPU time is on the lab PC only."),
 
-     md(r"""## 10. What did not work, and open points
+     md("## 10. Confirmation: 5-fold cross-validation x 3, every photo tested, new seeds (Experiment 6)"),
+     code(r"""i6 = pd.read_csv(R / "ro2_kd/v8_cv_confirm/image_level_primary.csv"); i6 = i6[i6.checkpoint != "final"]
+i6 = i6[i6.outcome.isin(["accuracy", "recall canker", "recall dieback"])].copy()
+i6["95% CI"] = i6.boot_ci_low.round(2).astype(str) + " to " + i6.boot_ci_high.round(2).astype(str)
+i6[["checkpoint", "outcome", "images", "control", "soft_only", "gain", "95% CI", "ci_above_0"]].rename(columns={"soft_only": "soft predictions only", "ci_above_0": "confirmed?"})"""),
+     md("With the best-validation-loss rule the gain is confirmed (+4.41 points, higher on 14 of 15 folds). With the best-validation-accuracy rule it is not: with only 27 validation images that rule picks early epochs and over-fits the validation set. Canker is not confirmed."),
+
+     md(r"""## 11. What did not work, and open points
 
 - Giving more weight to the better teacher did **not** help (Experiment 3).
 - Canker improvement is **not yet confirmed**: 11 Canker test images per split are too few, and re-splitting the same 185 photos cannot fix that.
-- Proposed next: a confirmation run with 5-fold cross-validation (every Canker image is tested), then the field-versus-public test (RO3).
+- Proposed next: the field-versus-public test (RO3) and comparison with other small models.
 
 Full details: notebooks `exp1` to `exp5` and `CHANGELOG.md` in the repository."""),
      ]

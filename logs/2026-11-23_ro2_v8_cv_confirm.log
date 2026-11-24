@@ -1,0 +1,1122 @@
+=== START 2026-11-23 14:28:30 ===
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r101_f0']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r101_f0: train 121 / val 27 / test 37 {'blackspot': 13, 'canker': 13, 'dieback': 7, 'healthy': 4}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795426113.380637   66420 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17897 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795426121.113385   66610 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.9 min]
+  InceptionV3: test acc=0.9459  canker recall=1.000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 14:30:49.272869: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:30:49.369710: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:30:52.235207: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:30:52.329796: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:30:55.622822: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:30:55.719506: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.926  [0.9 min]
+2026-11-23 14:31:43.541953: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:31:43.638836: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:31:45.938920: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:31:46.035306: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x77b9bf00f4c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x77b9bdd55800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.8649  canker recall=0.692
+2026-11-23 14:31:58.649451: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:31:58.787320: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:31:59.109891: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:31:59.291429: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:32:06.514668: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:32:06.665239: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:32:07.681327: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:32:07.880433: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:32:46.272707: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:32:46.410160: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:32:46.732480: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:32:46.913786: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.4 min]
+2026-11-23 14:34:28.558412: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:34:28.699218: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:34:29.146003: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 14:34:29.331278: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9459  canker recall=0.846
+  [r101_f0 control ] seed=11 | best_val_loss: ep128 test=0.811 best_val_acc: ep43 test=0.757 final: ep150 test=0.811 [7.8 min]
+  [r101_f0 control ] seed=23 | best_val_loss: ep132 test=0.838 best_val_acc: ep47 test=0.865 final: ep150 test=0.919 [7.7 min]
+  [r101_f0 kd_only ] seed=11 | best_val_loss: ep112 test=0.811 best_val_acc: ep58 test=0.811 final: ep150 test=0.838 [7.8 min]
+  [r101_f0 kd_only ] seed=23 | best_val_loss: ep134 test=0.919 best_val_acc: ep48 test=0.865 final: ep150 test=0.919 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    16.49      17.30  0.81        -0.81          2.70       False     True            0-2
+best_val_loss recall blackspot      61    18.85      18.03 -0.82        -3.28          1.64       False    False            0-2
+best_val_loss    recall canker      69    16.67      16.67  0.00        -2.17          2.17       False     True            0-2
+best_val_loss   recall dieback      31    14.52      19.35  4.84         0.00         12.90       False    False            0-2
+best_val_loss   recall healthy      24    12.50      14.58  2.08         0.00          6.25       False    False            0-2
+ best_val_acc         accuracy     185    16.22      16.76  0.54        -1.08          2.16       False     True            0-2
+ best_val_acc recall blackspot      61    18.85      17.21 -1.64        -4.92          1.64       False    False            0-2
+ best_val_acc    recall canker      69    15.22      16.67  1.45        -1.45          4.35       False     True            0-2
+ best_val_acc   recall dieback      31    16.13      17.74  1.61         0.00          4.84       False    False            0-2
+ best_val_acc   recall healthy      24    12.50      14.58  2.08         0.00          6.25       False    False            0-2
+
+=== fold-level, corrected interval (check) ===
+Empty DataFrame
+Columns: []
+Index: []
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r101_f0 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r101_f1']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r101_f1: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795428359.362980  165367 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17648 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795428367.345240  165522 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.926  [2.0 min]
+  InceptionV3: test acc=1.0000  canker recall=1.000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 15:08:20.104616: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:08:20.202169: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:08:22.488953: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:08:22.584727: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:08:26.747630: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:08:26.846054: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.852  [1.0 min]
+2026-11-23 15:09:17.396151: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:17.494549: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:19.950990: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:20.048757: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x76f8faaf34c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x76f960c3d800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.9459  canker recall=0.929
+2026-11-23 15:09:34.945839: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:35.087885: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:35.427811: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:35.610931: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:42.812852: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:42.966578: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:44.363427: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:44.570701: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:09:44.776211: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:10:25.210007: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:10:25.349470: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:10:25.683418: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:10:25.868159: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.9 min]
+2026-11-23 15:12:29.100820: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:12:29.241780: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:12:29.688173: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:12:29.873668: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9459  canker recall=0.929
+  [r101_f1 control ] seed=11 | best_val_loss: ep144 test=0.973 best_val_acc: ep144 test=0.973 final: ep150 test=0.973 [7.8 min]
+  [r101_f1 control ] seed=23 | best_val_loss: ep119 test=0.811 best_val_acc: ep109 test=0.892 final: ep150 test=0.892 [7.7 min]
+  [r101_f1 kd_only ] seed=11 | best_val_loss: ep138 test=0.946 best_val_acc: ep93 test=0.919 final: ep150 test=0.919 [7.9 min]
+  [r101_f1 kd_only ] seed=23 | best_val_loss: ep126 test=0.946 best_val_acc: ep85 test=0.973 final: ep150 test=0.892 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    34.32      36.22  1.89        -0.54          4.32       False     True            0-2
+best_val_loss recall blackspot      61    33.61      36.07  2.46        -1.64          6.56       False    False            0-2
+best_val_loss    recall canker      69    36.23      35.51 -0.72        -5.07          2.90       False     True            0-2
+best_val_loss   recall dieback      31    32.26      38.71  6.45         0.00         14.52       False    False            0-2
+best_val_loss   recall healthy      24    33.33      35.42  2.08         0.00          6.25       False    False            0-2
+ best_val_acc         accuracy     185    34.86      35.68  0.81        -1.08          2.70       False     True            0-2
+ best_val_acc recall blackspot      61    36.07      35.25 -0.82        -4.10          2.46       False    False            0-2
+ best_val_acc    recall canker      69    34.78      35.51  0.72        -2.17          3.62       False     True            0-2
+ best_val_acc   recall dieback      31    33.87      37.10  3.23         0.00          8.06       False    False            0-2
+ best_val_acc   recall healthy      24    33.33      35.42  2.08         0.00          6.25       False    False            0-2
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss      2  4.73             -6.17              15.63                       2
+ best_val_acc      2  2.03             -8.87              12.93                       2
+        final      2 -0.68            -33.37              32.02                       1
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r101_f1 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r101_f2']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r101_f2: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795430647.558744  255931 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795430655.274249  256109 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.9 min]
+  InceptionV3: test acc=0.8919  canker recall=0.857
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 15:46:21.146935: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:46:21.241456: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:46:23.860065: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:46:23.956454: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:46:28.244043: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:46:28.340788: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.9 min]
+2026-11-23 15:47:16.110915: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:16.207639: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:18.473652: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:18.570090: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71f1a428b4c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71f18fdd5800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.8378  canker recall=0.857
+2026-11-23 15:47:31.546673: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:31.684256: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:32.006930: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:32.188423: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:39.003656: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:39.153926: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:40.194669: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:47:40.393554: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:48:15.941522: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:48:16.079395: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:48:16.402502: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:48:16.584191: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [2.7 min]
+2026-11-23 15:50:20.180640: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:50:20.321165: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:50:20.767896: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 15:50:20.952810: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9459  canker recall=0.857
+  [r101_f2 control ] seed=11 | best_val_loss: ep74 test=0.865 best_val_acc: ep95 test=0.865 final: ep150 test=0.865 [7.8 min]
+  [r101_f2 control ] seed=23 | best_val_loss: ep111 test=0.838 best_val_acc: ep111 test=0.838 final: ep150 test=0.892 [7.7 min]
+  [r101_f2 kd_only ] seed=11 | best_val_loss: ep132 test=0.811 best_val_acc: ep103 test=0.838 final: ep150 test=0.838 [7.9 min]
+  [r101_f2 kd_only ] seed=23 | best_val_loss: ep142 test=0.865 best_val_acc: ep134 test=0.811 final: ep150 test=0.919 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    51.35      52.97  1.62        -0.81          4.32       False     True            0-2
+best_val_loss recall blackspot      61    51.64      54.10  2.46        -1.64          6.56       False    False            0-2
+best_val_loss    recall canker      69    52.90      51.45 -1.45        -5.80          2.17       False     True            0-2
+best_val_loss   recall dieback      31    51.61      58.06  6.45         0.00         14.52       False    False            0-2
+best_val_loss   recall healthy      24    45.83      47.92  2.08        -4.17          8.33       False    False            0-2
+ best_val_acc         accuracy     185    51.89      52.16  0.27        -1.89          2.43       False     True            0-2
+ best_val_acc recall blackspot      61    54.10      53.28 -0.82        -4.10          2.46       False    False            0-2
+ best_val_acc    recall canker      69    51.45      50.72 -0.72        -4.35          2.90       False     True            0-2
+ best_val_acc   recall dieback      31    53.23      56.45  3.23         0.00          8.06       False    False            0-2
+ best_val_acc   recall healthy      24    45.83      47.92  2.08         0.00          6.25       False    False            0-2
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss      3  2.70             -9.60              15.00                       2
+ best_val_acc      3  0.45             -9.23              10.13                       2
+        final      3 -0.45             -7.55               6.65                       1
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r101_f2 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r101_f3']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r101_f3: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795432910.219432  339921 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795432917.808855  340093 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.9 min]
+  InceptionV3: test acc=0.9189  canker recall=0.929
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 16:24:04.463603: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:24:04.559965: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:24:06.615330: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:24:06.709854: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:24:10.847866: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:24:10.944394: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.741  [0.9 min]
+2026-11-23 16:24:59.033959: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:24:59.130401: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:01.444744: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:01.541053: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x741def2bb4c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x741e84c09800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.7568  canker recall=0.357
+2026-11-23 16:25:15.065981: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:15.203613: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:15.526454: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:15.708025: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:22.122597: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:22.272596: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:23.286046: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:25:23.485093: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:26:02.273693: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:26:02.411573: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:26:02.734479: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:26:02.916550: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.4 min]
+2026-11-23 16:27:44.483127: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:27:44.623814: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:27:45.070093: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 16:27:45.255343: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9730  canker recall=1.000
+  [r101_f3 control ] seed=11 | best_val_loss: ep102 test=0.811 best_val_acc: ep119 test=0.865 final: ep150 test=0.838 [7.8 min]
+  [r101_f3 control ] seed=23 | best_val_loss: ep120 test=0.838 best_val_acc: ep71 test=0.784 final: ep150 test=0.865 [7.7 min]
+  [r101_f3 kd_only ] seed=11 | best_val_loss: ep138 test=0.838 best_val_acc: ep139 test=0.892 final: ep150 test=0.838 [7.9 min]
+  [r101_f3 kd_only ] seed=23 | best_val_loss: ep148 test=0.838 best_val_acc: ep148 test=0.838 final: ep150 test=0.838 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    67.84      69.73  1.89        -1.08          4.86       False     True            0-2
+best_val_loss recall blackspot      61    70.49      72.95  2.46        -2.46          7.38       False    False            0-2
+best_val_loss    recall canker      69    66.67      65.94 -0.72        -5.80          4.35       False     True            0-2
+best_val_loss   recall dieback      31    66.13      72.58  6.45        -1.61         16.13       False    False            0-2
+best_val_loss   recall healthy      24    66.67      68.75  2.08        -4.17          8.33       False    False            0-2
+ best_val_acc         accuracy     185    68.38      69.46  1.08        -1.62          3.78       False     True            0-2
+ best_val_acc recall blackspot      61    69.67      72.13  2.46        -2.46          8.20       False    False            0-2
+ best_val_acc    recall canker      69    66.67      66.67  0.00        -3.62          4.35       False     True            0-2
+ best_val_acc   recall dieback      31    70.97      70.97  0.00        -8.06          6.45       False    False            0-2
+ best_val_acc   recall healthy      24    66.67      68.75  2.08         0.00          6.25       False    False            0-2
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss      4  2.36             -4.74               9.47                       3
+ best_val_acc      4  1.35             -5.57               8.28                       3
+        final      4 -0.68             -4.81               3.46                       1
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r101_f3 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r101_f4']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r101_f4: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795435153.408554  423598 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795435161.018185  423767 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.9 min]
+  InceptionV3: test acc=1.0000  canker recall=1.000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 17:01:27.304124: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:01:27.400591: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:01:29.861847: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:01:29.956203: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:01:33.597008: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:01:33.693784: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.9 min]
+2026-11-23 17:02:21.677782: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:21.774445: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:24.092277: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:24.188526: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7f5fa3d1b4c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7f5fd4b65800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.8919  canker recall=0.786
+2026-11-23 17:02:36.442504: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:36.580254: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:36.903565: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:37.085056: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:44.770197: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:44.920363: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:45.966765: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:02:46.165737: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:03:24.814205: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:03:24.951667: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:03:25.273948: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:03:25.455439: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [2.3 min]
+2026-11-23 17:04:57.852786: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:04:57.993564: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:04:58.440750: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:04:58.626370: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9459  canker recall=1.000
+  [r101_f4 control ] seed=11 | best_val_loss: ep97 test=0.784 best_val_acc: ep68 test=0.757 final: ep150 test=0.811 [7.8 min]
+  [r101_f4 control ] seed=23 | best_val_loss: ep126 test=0.865 best_val_acc: ep126 test=0.865 final: ep150 test=0.919 [7.7 min]
+  [r101_f4 kd_only ] seed=11 | best_val_loss: ep97 test=0.946 best_val_acc: ep77 test=0.838 final: ep150 test=0.757 [7.9 min]
+  [r101_f4 kd_only ] seed=23 | best_val_loss: ep136 test=0.865 best_val_acc: ep126 test=0.892 final: ep150 test=0.892 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.32      87.84  3.51         0.00          7.03       False     True            2-2
+best_val_loss recall blackspot      61    89.34      92.62  3.28        -1.64          8.20       False    False            2-2
+best_val_loss    recall canker      69    85.51      84.78 -0.72        -6.52          5.07       False     True            2-2
+best_val_loss   recall dieback      31    80.65      88.71  8.06         0.00         17.74       False    False            2-2
+best_val_loss   recall healthy      24    72.92      83.33 10.42         0.00         22.92       False    False            2-2
+ best_val_acc         accuracy     185    84.59      86.76  2.16        -0.81          5.14       False     True            2-2
+ best_val_acc recall blackspot      61    87.70      91.80  4.10        -1.64          9.84       False    False            2-2
+ best_val_acc    recall canker      69    86.23      86.23  0.00        -3.62          4.35       False     True            2-2
+ best_val_acc   recall dieback      31    85.48      83.87 -1.61       -11.29          6.45       False    False            2-2
+ best_val_acc   recall healthy      24    70.83      79.17  8.33         2.08         16.67        True    False            2-2
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss      5  3.51             -3.70              10.72                       4
+ best_val_acc      5  2.16             -3.98               8.31                       4
+        final      5 -1.35             -5.57               2.87                       1
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r101_f4 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r202_f0']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r202_f0: train 121 / val 27 / test 37 {'blackspot': 13, 'canker': 13, 'dieback': 7, 'healthy': 4}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795437390.417793  507156 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17915 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795437398.050923  507328 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3: test acc=1.0000  canker recall=1.000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 17:38:43.943092: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:38:44.039584: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:38:46.433846: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:38:46.528635: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:38:50.381717: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:38:50.478241: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.9 min]
+2026-11-23 17:39:38.164698: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:39:38.261299: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:39:40.546185: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:39:40.642444: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7b06902174c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7b064fd65800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.8919  canker recall=0.923
+2026-11-23 17:39:53.983126: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:39:54.121127: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:39:54.445761: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:39:54.627679: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:40:01.415885: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:40:01.566112: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:40:02.608028: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:40:02.807098: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:40:36.680121: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:40:36.817585: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:40:37.139990: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:40:37.321387: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.8 min]
+2026-11-23 17:42:41.935094: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:42:42.075742: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:42:42.522331: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 17:42:42.707571: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=1.0000  canker recall=1.000
+  [r202_f0 control ] seed=11 | best_val_loss: ep129 test=0.865 best_val_acc: ep84 test=0.919 final: ep150 test=0.865 [7.8 min]
+  [r202_f0 control ] seed=23 | best_val_loss: ep121 test=0.892 best_val_acc: ep45 test=0.919 final: ep150 test=0.865 [7.7 min]
+  [r202_f0 kd_only ] seed=11 | best_val_loss: ep150 test=0.892 best_val_acc: ep150 test=0.892 final: ep150 test=0.892 [7.9 min]
+  [r202_f0 kd_only ] seed=23 | best_val_loss: ep146 test=0.919 best_val_acc: ep100 test=0.811 final: ep150 test=0.892 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.32      88.11  3.78         0.41          7.30        True     True            2-4
+best_val_loss recall blackspot      61    88.52      92.62  4.10        -0.82          9.02       False    False            2-4
+best_val_loss    recall canker      69    85.14      85.14  0.00        -5.43          5.80       False     True            2-4
+best_val_loss   recall dieback      31    82.26      90.32  8.06         0.00         17.74       False    False            2-4
+best_val_loss   recall healthy      24    73.96      82.29  8.33        -4.17         20.83       False    False            2-4
+ best_val_acc         accuracy     185    85.27      86.49  1.22        -1.76          4.32       False     True            2-4
+ best_val_acc recall blackspot      61    88.52      90.98  2.46        -2.87          8.20       False    False            2-4
+ best_val_acc    recall canker      69    86.23      85.87 -0.36        -4.71          4.35       False     True            2-4
+ best_val_acc   recall dieback      31    87.10      85.48 -1.61       -10.48          5.65       False    False            2-4
+ best_val_acc   recall healthy      24    71.88      78.12  6.25         0.00         12.50       False    False            2-4
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss      6  3.38             -2.42               9.18                       5
+ best_val_acc      6  0.68             -7.42               8.77                       4
+        final      6 -0.68             -5.14               3.79                       2
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r202_f0 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r202_f1']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r202_f1: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795439652.232505  591272 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17915 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795439659.773191  591447 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.8 min]
+  InceptionV3: test acc=0.8108  canker recall=0.929
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 18:16:22.354227: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:16:22.450467: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:16:25.279558: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:16:25.374106: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:16:28.705463: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:16:28.801987: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.778  [0.9 min]
+2026-11-23 18:17:16.381639: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:16.478057: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:18.742463: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:18.838638: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7d4776b334c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7d477568d800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.7027  canker recall=0.571
+2026-11-23 18:17:32.577100: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:32.714809: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:33.036973: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:33.218574: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:39.470887: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:39.620859: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:40.795502: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:17:40.994243: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:18:21.208493: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:18:21.346022: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:18:21.669368: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:18:21.850932: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [2.0 min]
+2026-11-23 18:19:34.181404: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:19:34.322225: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:19:34.769180: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:19:34.954763: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9189  canker recall=0.929
+  [r202_f1 control ] seed=11 | best_val_loss: ep136 test=0.730 best_val_acc: ep27 test=0.811 final: ep150 test=0.784 [7.8 min]
+  [r202_f1 control ] seed=23 | best_val_loss: ep79 test=0.865 best_val_acc: ep50 test=0.865 final: ep150 test=0.622 [7.7 min]
+  [r202_f1 kd_only ] seed=11 | best_val_loss: ep68 test=0.865 best_val_acc: ep31 test=0.784 final: ep150 test=0.811 [7.9 min]
+  [r202_f1 kd_only ] seed=23 | best_val_loss: ep120 test=0.865 best_val_acc: ep32 test=0.649 final: ep150 test=0.865 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    83.65      88.24  4.59         1.49          7.84        True     True            2-4
+best_val_loss recall blackspot      61    88.52      92.62  4.10        -0.41          8.61       False    False            2-4
+best_val_loss    recall canker      69    84.78      85.51  0.72        -3.62          5.07       False     True            2-4
+best_val_loss   recall dieback      31    81.45      91.13  9.68         1.61         19.35        True    False            2-4
+best_val_loss   recall healthy      24    70.83      81.25 10.42        -2.08         22.92       False    False            2-4
+ best_val_acc         accuracy     185    84.59      85.00  0.41        -2.43          3.51       False     True            2-4
+ best_val_acc recall blackspot      61    87.70      91.39  3.69        -1.23          9.02       False    False            2-4
+ best_val_acc    recall canker      69    86.23      82.97 -3.26        -8.33          1.81       False     True            2-4
+ best_val_acc   recall dieback      31    85.48      84.68 -0.81        -7.26          4.84       False    False            2-4
+ best_val_acc   recall healthy      24    70.83      75.00  4.17        -1.04         11.46       False    False            2-4
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss      7  3.86             -1.48               9.20                       6
+ best_val_acc      7 -1.16            -11.66               9.34                       4
+        final      7  1.35             -8.22              10.92                       3
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r202_f1 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r202_f2']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r202_f2: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795441864.572568  674449 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795441872.163472  674626 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3: test acc=0.9189  canker recall=0.929
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 18:53:18.641674: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:53:18.737995: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:53:21.379088: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:53:21.473681: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:53:24.876722: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:53:24.973024: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.926  [0.9 min]
+2026-11-23 18:54:12.613251: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:12.709751: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:14.992437: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:15.088621: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7333286eb4c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x733328145800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.7568  canker recall=0.571
+2026-11-23 18:54:28.791986: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:28.929598: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:29.252451: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:29.434082: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:35.807442: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:35.957571: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:37.011251: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:54:37.209853: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:55:13.066173: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:55:13.204124: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:55:13.528263: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:55:13.709981: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.8 min]
+2026-11-23 18:57:16.381572: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:57:16.522073: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:57:16.968654: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 18:57:17.154270: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9459  canker recall=0.929
+  [r202_f2 control ] seed=11 | best_val_loss: ep126 test=0.784 best_val_acc: ep60 test=0.676 final: ep150 test=0.568 [7.8 min]
+  [r202_f2 control ] seed=23 | best_val_loss: ep138 test=0.730 best_val_acc: ep136 test=0.811 final: ep150 test=0.703 [7.7 min]
+  [r202_f2 kd_only ] seed=11 | best_val_loss: ep124 test=0.757 best_val_acc: ep72 test=0.703 final: ep150 test=0.811 [7.9 min]
+  [r202_f2 kd_only ] seed=23 | best_val_loss: ep125 test=0.811 best_val_acc: ep87 test=0.784 final: ep150 test=0.757 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    83.51      87.30  3.78         0.95          6.76        True     True            2-4
+best_val_loss recall blackspot      61    88.93      91.80  2.87        -1.64          7.38       False    False            2-4
+best_val_loss    recall canker      69    82.97      84.06  1.09        -3.26          5.43       False     True            2-4
+best_val_loss   recall dieback      31    83.06      90.32  7.26         1.61         13.71        True    False            2-4
+best_val_loss   recall healthy      24    71.88      81.25  9.38        -2.08         21.88       False    False            2-4
+ best_val_acc         accuracy     185    84.32      84.19 -0.14        -3.11          2.97       False     True            2-4
+ best_val_acc recall blackspot      61    88.52      91.80  3.28        -1.64          8.61       False    False            2-4
+ best_val_acc    recall canker      69    84.42      80.80 -3.62        -9.06          1.81       False     True            2-4
+ best_val_acc   recall dieback      31    84.68      83.87 -0.81        -7.26          4.03       False    False            2-4
+ best_val_acc   recall healthy      24    72.92      75.00  2.08        -4.17          9.38       False    False            2-4
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss      8  3.72             -1.01               8.44                       7
+ best_val_acc      8 -1.01            -10.24               8.21                       4
+        final      8  3.04             -8.16              14.24                       4
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r202_f2 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r202_f3']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r202_f3: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795444128.187676  758394 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795444135.827705  758570 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.9 min]
+  InceptionV3: test acc=0.9189  canker recall=0.929
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 19:31:02.400651: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:31:02.496885: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:31:04.790084: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:31:04.884665: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:31:08.821739: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:31:08.918164: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.9 min]
+2026-11-23 19:31:57.048334: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:31:57.144870: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:31:59.437550: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:31:59.533780: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71c62c7974c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71c62c3e5800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.7838  canker recall=0.714
+2026-11-23 19:32:13.579577: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:32:13.717184: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:32:14.039329: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:32:14.221013: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:32:20.148465: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:32:20.298788: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:32:21.318923: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:32:21.517399: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:33:01.558217: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:33:01.696183: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:33:02.019317: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:33:02.201299: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [2.6 min]
+2026-11-23 19:34:51.849774: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:34:51.990083: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:34:52.437182: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 19:34:52.622589: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9459  canker recall=0.929
+  [r202_f3 control ] seed=11 | best_val_loss: ep135 test=0.892 best_val_acc: ep126 test=0.892 final: ep150 test=0.865 [7.8 min]
+  [r202_f3 control ] seed=23 | best_val_loss: ep126 test=0.811 best_val_acc: ep105 test=0.838 final: ep150 test=0.838 [7.7 min]
+  [r202_f3 kd_only ] seed=11 | best_val_loss: ep144 test=0.865 best_val_acc: ep115 test=0.946 final: ep150 test=0.865 [7.9 min]
+  [r202_f3 kd_only ] seed=23 | best_val_loss: ep123 test=0.892 best_val_acc: ep62 test=0.946 final: ep150 test=0.865 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    83.78      87.03  3.24         0.68          5.81        True     True            2-4
+best_val_loss recall blackspot      61    88.93      91.39  2.46        -0.82          6.15       False    False            2-4
+best_val_loss    recall canker      69    83.33      84.06  0.72        -3.62          5.07       False     True            2-4
+best_val_loss   recall dieback      31    83.87      90.32  6.45         1.61         12.10        True    False            2-4
+best_val_loss   recall healthy      24    71.88      80.21  8.33        -2.08         17.71       False    False            2-4
+ best_val_acc         accuracy     185    84.59      84.59  0.00        -2.84          2.84       False     True            2-4
+ best_val_acc recall blackspot      61    89.75      92.21  2.46        -1.23          6.56       False    False            2-4
+ best_val_acc    recall canker      69    84.78      80.80 -3.99        -9.42          1.09       False     True            2-4
+ best_val_acc   recall dieback      31    84.68      84.68  0.00        -6.45          5.65       False    False            2-4
+ best_val_acc   recall healthy      24    70.83      76.04  5.21        -2.08         13.54       False    False            2-4
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss      9  3.60             -0.66               7.87                       8
+ best_val_acc      9  0.00             -9.44               9.44                       5
+        final      9  2.85             -7.23              12.94                       5
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r202_f3 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r202_f4']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r202_f4: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795446383.932659  842203 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795446390.453692  842372 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.9 min]
+  InceptionV3: test acc=0.9459  canker recall=0.929
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 20:08:38.007654: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:08:38.103922: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:08:40.647433: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:08:40.742019: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:08:44.380456: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:08:44.476873: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.963  [0.9 min]
+2026-11-23 20:09:32.131137: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:32.227388: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:34.517083: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:34.613323: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71ac05b974c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71ac057dd800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.8919  canker recall=0.714
+2026-11-23 20:09:48.414081: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:48.551546: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:48.875866: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:49.057486: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:55.549700: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:55.699695: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:56.716781: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:09:56.915326: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:10:34.309319: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:10:34.446705: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:10:34.769693: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:10:34.951152: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.8 min]
+2026-11-23 20:12:36.614524: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:12:36.755092: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:12:37.202375: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:12:37.387482: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9730  canker recall=1.000
+  [r202_f4 control ] seed=11 | best_val_loss: ep144 test=0.919 best_val_acc: ep82 test=0.946 final: ep150 test=0.811 [7.8 min]
+  [r202_f4 control ] seed=23 | best_val_loss: ep114 test=0.919 best_val_acc: ep56 test=0.865 final: ep150 test=0.730 [7.7 min]
+  [r202_f4 kd_only ] seed=11 | best_val_loss: ep136 test=0.946 best_val_acc: ep49 test=0.919 final: ep150 test=0.946 [7.9 min]
+  [r202_f4 kd_only ] seed=23 | best_val_loss: ep114 test=0.973 best_val_acc: ep95 test=0.865 final: ep150 test=0.892 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.19      87.84  3.65         1.22          6.08        True     True            4-4
+best_val_loss recall blackspot      61    88.93      91.80  2.87        -0.82          6.56       False    False            4-4
+best_val_loss    recall canker      69    83.33      85.14  1.81        -2.17          5.80       False     True            4-4
+best_val_loss   recall dieback      31    84.68      90.32  5.65         1.61         11.29        True    False            4-4
+best_val_loss   recall healthy      24    73.96      82.29  8.33         0.00         15.62       False    False            4-4
+ best_val_acc         accuracy     185    85.00      84.86 -0.14        -2.84          2.57       False     True            4-4
+ best_val_acc recall blackspot      61    90.98      92.21  1.23        -2.46          4.92       False    False            4-4
+ best_val_acc    recall canker      69    84.06      81.16 -2.90        -7.97          2.17       False     True            4-4
+ best_val_acc   recall dieback      31    84.68      85.48  0.81        -4.84          5.65       False    False            4-4
+ best_val_acc   recall healthy      24    72.92      76.04  3.12        -4.17         11.46       False    False            4-4
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss     10  3.65             -0.25               7.55                       9
+ best_val_acc     10 -0.14             -8.77               8.50                       5
+        final     10  4.05             -6.65              14.76                       6
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r202_f4 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r303_f0']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r303_f0: train 121 / val 27 / test 37 {'blackspot': 13, 'canker': 13, 'dieback': 7, 'healthy': 4}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795448648.398808  926262 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795448656.043960  926431 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3: test acc=0.9189  canker recall=0.846
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 20:46:22.363597: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:46:22.460079: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:46:25.349514: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:46:25.444076: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:46:28.760958: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:46:28.857451: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=1.000  [1.2 min]
+2026-11-23 20:47:32.202551: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:32.299208: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:34.547973: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:34.644146: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7e25f455bba0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7e25f63b9800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.9189  canker recall=0.769
+2026-11-23 20:47:47.827898: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:47.965663: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:48.288394: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:48.469968: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:55.067763: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:55.217981: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:56.238565: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:47:56.437074: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:48:32.220843: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:48:32.358368: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:48:32.680691: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:48:32.862294: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [1.8 min]
+2026-11-23 20:49:40.669777: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:49:40.810241: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:49:41.257154: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 20:49:41.442563: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9189  canker recall=0.846
+  [r303_f0 control ] seed=11 | best_val_loss: ep48 test=0.865 best_val_acc: ep34 test=0.838 final: ep150 test=0.811 [7.8 min]
+  [r303_f0 control ] seed=23 | best_val_loss: ep88 test=0.865 best_val_acc: ep130 test=0.946 final: ep150 test=0.892 [7.7 min]
+  [r303_f0 kd_only ] seed=11 | best_val_loss: ep109 test=0.919 best_val_acc: ep49 test=0.838 final: ep150 test=0.946 [7.9 min]
+  [r303_f0 kd_only ] seed=23 | best_val_loss: ep147 test=0.946 best_val_acc: ep36 test=0.865 final: ep150 test=0.892 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.28      87.66  3.38         1.13          5.68        True     True            4-6
+best_val_loss recall blackspot      61    89.07      91.80  2.73        -0.68          6.28       False    False            4-6
+best_val_loss    recall canker      69    83.21      84.42  1.21        -2.66          4.95       False     True            4-6
+best_val_loss   recall dieback      31    84.14      90.05  5.91         1.61         10.75        True    False            4-6
+best_val_loss   recall healthy      24    75.35      83.33  7.99         0.00         15.28       False    False            4-6
+ best_val_acc         accuracy     185    85.14      84.64 -0.50        -2.97          2.03       False     True            4-6
+ best_val_acc recall blackspot      61    91.26      92.49  1.23        -2.32          4.92       False    False            4-6
+ best_val_acc    recall canker      69    84.18      80.56 -3.62        -8.45          1.09       False     True            4-6
+ best_val_acc   recall dieback      31    83.60      84.14  0.54        -4.57          5.11       False    False            4-6
+ best_val_acc   recall healthy      24    74.31      77.08  2.78        -4.17         10.42       False    False            4-6
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss     11  3.93              0.10               7.77                      10
+ best_val_acc     11 -0.49             -8.64               7.66                       5
+        final     11  4.30             -5.66              14.26                       7
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r303_f0 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r303_f1']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r303_f1: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795450870.649194 1010294 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795450878.276985 1010466 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3: test acc=0.9459  canker recall=1.000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 21:23:24.875326: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:23:24.971663: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:23:27.042427: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:23:27.136989: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:23:31.255708: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:23:31.352303: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.815  [0.9 min]
+2026-11-23 21:24:19.062455: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:19.158866: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:21.444738: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:21.540720: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7299b99674c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7299b95ad800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.8108  canker recall=0.786
+2026-11-23 21:24:33.992184: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:34.129918: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:34.452082: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:34.633573: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:42.463131: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:42.613126: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:43.773809: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:24:43.972161: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:25:17.784686: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:25:17.922473: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:25:18.245666: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:25:18.427549: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.926  [2.1 min]
+2026-11-23 21:26:46.125618: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:26:46.266150: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:26:46.712921: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 21:26:46.897936: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9730  canker recall=0.929
+  [r303_f1 control ] seed=11 | best_val_loss: ep74 test=0.865 best_val_acc: ep59 test=0.757 final: ep150 test=0.730 [7.8 min]
+  [r303_f1 control ] seed=23 | best_val_loss: ep125 test=0.811 best_val_acc: ep125 test=0.811 final: ep150 test=0.892 [7.7 min]
+  [r303_f1 kd_only ] seed=11 | best_val_loss: ep135 test=0.865 best_val_acc: ep97 test=0.838 final: ep150 test=0.757 [7.9 min]
+  [r303_f1 kd_only ] seed=23 | best_val_loss: ep125 test=0.892 best_val_acc: ep49 test=0.784 final: ep150 test=0.622 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.46      87.88  3.42         1.31          5.54        True     True            4-6
+best_val_loss recall blackspot      61    89.48      92.49  3.01        -0.27          6.42       False    False            4-6
+best_val_loss    recall canker      69    82.97      84.54  1.57        -1.93          5.07       False     True            4-6
+best_val_loss   recall dieback      31    84.41      90.05  5.65         1.61         10.48        True    False            4-6
+best_val_loss   recall healthy      24    76.04      82.99  6.94        -1.04         13.89       False    False            4-6
+ best_val_acc         accuracy     185    84.73      84.64 -0.09        -2.43          2.25       False     True            4-6
+ best_val_acc recall blackspot      61    91.53      92.76  1.23        -2.19          4.78       False    False            4-6
+ best_val_acc    recall canker      69    82.73      79.71 -3.02        -7.25          1.09       False     True            4-6
+ best_val_acc   recall dieback      31    83.87      84.41  0.54        -4.57          5.11       False    False            4-6
+ best_val_acc   recall healthy      24    74.31      78.47  4.17        -2.43         11.46       False    False            4-6
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss     12  3.94              0.36               7.52                      11
+ best_val_acc     12 -0.23             -7.93               7.48                       6
+        final     12  2.93             -8.42              14.28                       7
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r303_f1 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r303_f2']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r303_f2: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795453098.933190 1093683 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795453106.685356 1093849 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.9 min]
+  InceptionV3: test acc=0.9459  canker recall=0.857
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 22:00:33.224027: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:00:33.320434: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:00:35.989938: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:00:36.084586: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:00:39.653720: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:00:39.750326: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.741  [0.9 min]
+2026-11-23 22:01:27.382908: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:27.479495: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:29.752253: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:29.848306: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x748c52ecb4c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x748cc0c21800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.7297  canker recall=0.500
+2026-11-23 22:01:42.006295: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:42.143934: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:42.466792: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:42.648441: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:50.343492: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:50.493743: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:51.513234: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:01:51.712078: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:02:32.824739: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:02:32.962367: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:02:33.284887: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:02:33.466513: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [2.8 min]
+2026-11-23 22:04:30.862021: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:04:31.002935: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:04:31.450129: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:04:31.635616: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9189  canker recall=0.929
+  [r303_f2 control ] seed=11 | best_val_loss: ep134 test=0.838 best_val_acc: ep91 test=0.811 final: ep150 test=0.811 [7.8 min]
+  [r303_f2 control ] seed=23 | best_val_loss: ep146 test=0.838 best_val_acc: ep25 test=0.676 final: ep150 test=0.865 [7.7 min]
+  [r303_f2 kd_only ] seed=11 | best_val_loss: ep69 test=0.892 best_val_acc: ep133 test=0.865 final: ep150 test=0.892 [7.9 min]
+  [r303_f2 kd_only ] seed=23 | best_val_loss: ep121 test=0.919 best_val_acc: ep32 test=0.838 final: ep150 test=0.892 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.28      87.88  3.60         1.67          5.59        True     True            4-6
+best_val_loss recall blackspot      61    89.21      92.62  3.42         0.55          6.42        True    False            4-6
+best_val_loss    recall canker      69    83.33      85.39  2.05        -1.45          5.56       False     True            4-6
+best_val_loss   recall dieback      31    84.41      89.52  5.11         1.61          9.14        True    False            4-6
+best_val_loss   recall healthy      24    74.31      80.90  6.60        -0.69         13.19       False    False            4-6
+ best_val_acc         accuracy     185    84.32      84.59  0.27        -1.94          2.43       False     True            4-6
+ best_val_acc recall blackspot      61    91.39      92.76  1.37        -1.91          4.64       False    False            4-6
+ best_val_acc    recall canker      69    82.00      79.83 -2.17        -6.16          1.69       False     True            4-6
+ best_val_acc   recall dieback      31    83.33      84.14  0.81        -4.57          5.65       False    False            4-6
+ best_val_acc   recall healthy      24    74.31      78.12  3.82        -2.08         10.42       False    False            4-6
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss     13  4.16              0.63               7.68                      12
+ best_val_acc     13  0.62             -7.71               8.96                       7
+        final     13  3.12             -7.59              13.83                       8
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r303_f2 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r303_f3']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r303_f3: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795455362.732048 1177672 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795455370.357332 1177846 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3: test acc=0.9730  canker recall=1.000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 22:38:16.804818: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:38:16.901207: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:38:19.227516: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:38:19.322088: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:38:23.156717: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:38:23.252957: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.815  [0.9 min]
+2026-11-23 22:39:10.759313: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:10.855694: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:13.148272: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:13.244535: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7340f42734c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7340d7dd1800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.9730  canker recall=0.929
+2026-11-23 22:39:26.650574: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:26.788308: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:27.112168: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:27.293934: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:34.190165: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:34.340646: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:35.371488: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:39:35.570677: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:40:16.150129: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:40:16.287620: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:40:16.609778: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:40:16.791089: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.4 min]
+2026-11-23 22:41:56.361503: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:41:56.501758: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:41:56.948389: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 22:41:57.133927: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9730  canker recall=1.000
+  [r303_f3 control ] seed=11 | best_val_loss: ep78 test=0.919 best_val_acc: ep60 test=0.892 final: ep150 test=0.811 [7.8 min]
+  [r303_f3 control ] seed=23 | best_val_loss: ep124 test=0.973 best_val_acc: ep95 test=0.946 final: ep150 test=0.757 [7.7 min]
+  [r303_f3 kd_only ] seed=11 | best_val_loss: ep119 test=0.973 best_val_acc: ep119 test=0.973 final: ep150 test=0.973 [7.9 min]
+  [r303_f3 kd_only ] seed=23 | best_val_loss: ep149 test=0.973 best_val_acc: ep112 test=0.946 final: ep150 test=0.865 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.64      88.51  3.87         1.98          5.81        True     True            4-6
+best_val_loss recall blackspot      61    89.75      93.44  3.69         0.96          6.56        True    False            4-6
+best_val_loss    recall canker      69    83.94      86.35  2.42        -0.97          5.80       False     True            4-6
+best_val_loss   recall dieback      31    84.41      89.25  4.84         1.61          8.60        True    False            4-6
+best_val_loss   recall healthy      24    73.96      81.25  7.29        -0.35         13.89       False    False            4-6
+ best_val_acc         accuracy     185    84.41      85.14  0.72        -1.40          2.79       False     True            4-6
+ best_val_acc recall blackspot      61    91.26      93.17  1.91        -1.23          5.06       False    False            4-6
+ best_val_acc    recall canker      69    82.49      80.68 -1.81        -5.68          1.93       False     True            4-6
+ best_val_acc   recall dieback      31    82.80      84.41  1.61        -3.49          6.18       False    False            4-6
+ best_val_acc   recall healthy      24    74.65      78.47  3.82        -1.39          9.38       False    False            4-6
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss     14  4.05              0.68               7.43                      13
+ best_val_acc     14  0.87             -7.11               8.84                       8
+        final     14  3.86             -6.92              14.64                       9
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r303_f3 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r303_f4']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r303_f4: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795457608.051451 1261387 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17915 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795457615.723917 1261562 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.9 min]
+  InceptionV3: test acc=0.9730  canker recall=1.000
+/home/i257817/Documents/Thesis Implementation/notebooks/ro2_run_v8.py:302: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-23 23:15:41.983941: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:15:42.080332: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:15:44.271732: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:15:44.366271: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:15:48.399389: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:15:48.495836: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.9 min]
+2026-11-23 23:16:36.531056: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:16:36.627772: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:16:38.903517: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:16:38.999644: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x70bd0c7a74c0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 39 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x70bd0c3f5800> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: test acc=0.8649  canker recall=0.786
+2026-11-23 23:16:52.911346: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:16:53.048827: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:16:53.371099: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:16:53.552302: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:16:59.652760: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:16:59.802750: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:17:00.833773: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:17:01.032682: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:17:36.530838: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:17:36.668801: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:17:36.992762: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:17:37.174711: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.963  [2.3 min]
+2026-11-23 23:19:12.841164: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:19:12.982057: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:19:13.430191: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-23 23:19:13.615806: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: test acc=0.9459  canker recall=1.000
+  [r303_f4 control ] seed=11 | best_val_loss: ep95 test=0.730 best_val_acc: ep35 test=0.703 final: ep150 test=0.784 [7.8 min]
+  [r303_f4 control ] seed=23 | best_val_loss: ep107 test=0.784 best_val_acc: ep112 test=0.838 final: ep150 test=0.757 [7.7 min]
+  [r303_f4 kd_only ] seed=11 | best_val_loss: ep143 test=0.865 best_val_acc: ep43 test=0.757 final: ep150 test=0.811 [7.9 min]
+  [r303_f4 kd_only ] seed=23 | best_val_loss: ep139 test=0.838 best_val_acc: ep141 test=0.784 final: ep150 test=0.865 [7.9 min]
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.41      88.83  4.41         2.52          6.40        True     True            6-6
+best_val_loss recall blackspot      61    88.25      93.17  4.92         1.91          7.92        True    False            6-6
+best_val_loss    recall canker      69    84.78      87.68  2.90        -0.00          6.04       False     True            6-6
+best_val_loss   recall dieback      31    83.87      88.17  4.30         0.54          8.60        True    False            6-6
+best_val_loss   recall healthy      24    74.31      81.94  7.64         0.00         13.89        True    False            6-6
+ best_val_acc         accuracy     185    84.05      84.86  0.81        -1.26          2.88       False     True            6-6
+ best_val_acc recall blackspot      61    90.44      92.35  1.91        -1.09          4.92       False    False            6-6
+ best_val_acc    recall canker      69    83.09      80.92 -2.17        -5.80          1.45       False     True            6-6
+ best_val_acc   recall dieback      31    80.65      83.33  2.69        -2.69          7.53       False    False            6-6
+ best_val_acc   recall healthy      24    75.00      79.17  4.17        -1.39          9.72       False    False            6-6
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss     15  4.41              0.72               8.10                      14
+ best_val_acc     15  0.81             -6.78               8.40                       8
+        final     15  4.05             -6.24              14.35                      10
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+fold r303_f4 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v8_cv_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 6: 5-fold CV x repetitions [101, 202, 303] (15 folds); this process: ['r101_f0', 'r101_f1', 'r101_f2', 'r101_f3', 'r101_f4', 'r202_f0', 'r202_f1', 'r202_f2', 'r202_f3', 'r202_f4', 'r303_f0', 'r303_f1', 'r303_f2', 'r303_f3', 'r303_f4']; setups ['control', 'kd_only']; seeds [11, 23]; 150 epochs
+
+=== fold r101_f0: train 121 / val 27 / test 37 {'blackspot': 13, 'canker': 13, 'dieback': 7, 'healthy': 4}; 0 runs to do ===
+
+=== fold r101_f1: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r101_f2: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r101_f3: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r101_f4: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r202_f0: train 121 / val 27 / test 37 {'blackspot': 13, 'canker': 13, 'dieback': 7, 'healthy': 4}; 0 runs to do ===
+
+=== fold r202_f1: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r202_f2: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r202_f3: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r202_f4: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r303_f0: train 121 / val 27 / test 37 {'blackspot': 13, 'canker': 13, 'dieback': 7, 'healthy': 4}; 0 runs to do ===
+
+=== fold r303_f1: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r303_f2: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r303_f3: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== fold r303_f4: train 121 / val 27 / test 37 {'blackspot': 12, 'canker': 14, 'dieback': 6, 'healthy': 5}; 0 runs to do ===
+
+=== image-level paired bootstrap (soft only - control) ===
+   checkpoint          outcome  images  control  soft_only  gain  boot_ci_low  boot_ci_high  ci_above_0  in_rule runs_per_image
+best_val_loss         accuracy     185    84.41      88.83  4.41         2.52          6.40        True     True            6-6
+best_val_loss recall blackspot      61    88.25      93.17  4.92         1.91          7.92        True    False            6-6
+best_val_loss    recall canker      69    84.78      87.68  2.90        -0.00          6.04       False     True            6-6
+best_val_loss   recall dieback      31    83.87      88.17  4.30         0.54          8.60        True    False            6-6
+best_val_loss   recall healthy      24    74.31      81.94  7.64         0.00         13.89        True    False            6-6
+ best_val_acc         accuracy     185    84.05      84.86  0.81        -1.26          2.88       False     True            6-6
+ best_val_acc recall blackspot      61    90.44      92.35  1.91        -1.09          4.92       False    False            6-6
+ best_val_acc    recall canker      69    83.09      80.92 -2.17        -5.80          1.45       False     True            6-6
+ best_val_acc   recall dieback      31    80.65      83.33  2.69        -2.69          7.53       False    False            6-6
+ best_val_acc   recall healthy      24    75.00      79.17  4.17        -1.39          9.72       False    False            6-6
+
+=== fold-level, corrected interval (check) ===
+   checkpoint  folds  gain  corrected_ci_low  corrected_ci_high  folds_soft_only_higher
+best_val_loss     15  4.41              0.72               8.10                      14
+ best_val_acc     15  0.81             -6.78               8.40                       8
+        final     15  4.05             -6.24              14.35                      10
+
+=== decision === {'accuracy improved (both checkpoints)': False, 'canker recall improved (both checkpoints)': False}
+DONE
+EXIT 0

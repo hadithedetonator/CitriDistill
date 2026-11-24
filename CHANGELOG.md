@@ -92,6 +92,21 @@ for citrus fruit disease classification.
   image, including all 69 Canker photos, is tested; control versus soft labels only; new seeds; analysis per image with a
   bootstrap interval. Rule fixed before the run: interval above 0 for accuracy and for Canker recall, at both checkpoints.
 
+- Added local test tools (`predict.py`, `live_demo.py`) and an Android demo app (`android_app/`): the distilled model,
+  converted to TensorFlow Lite (same predictions as the original on the 30 test images), runs offline on a phone.
+
+## 24 Nov 2026: Experiment 6 result (gain confirmed with one checkpoint rule; Canker not confirmed)
+
+- Result (`results/ro2_kd/v8_cv_confirm/image_level_primary.csv`), every field photo tested 6 times, analysis per photo:
+  - best validation loss: accuracy 84.41 % → **88.83 %** with soft labels only, **+4.41 points** (95 % interval 2.52 to 6.40),
+    higher on 14 of 15 folds. Confirmed on new data partitions and new seeds.
+  - best validation accuracy: 84.05 % → 84.86 %, +0.81 (-1.26 to 2.88): no gain.
+  - Canker: +2.90 (-0.00 to 6.04) and -2.17: **not confirmed**. Dieback +4.30 (0.54 to 8.60) at best validation loss.
+- Rule fixed before the run (gain at both checkpoints): **not met**. Reason found: with 27 validation images the best
+  validation accuracy is tied over about 5 epochs; the accuracy rule takes an early one and over-fits the validation set
+  (student validation 95.6 % vs control 92.7 %, test 84.9 % vs 84.1 %). How the epoch is chosen changes the conclusion.
+- Notebook: `notebooks/exp6_ro2_cv_confirmation.ipynb`.
+
 ---
 
 ## Summary: base paper versus this work so far
@@ -101,5 +116,5 @@ for citrus fruit disease classification.
 | Field accuracy reported | 92.59 % peak validation, 27 images, one split | 76 to 79 % held-out test on the original split; about 84 to 86 % averaged over 10 splits (control) |
 | Evaluation | one split, best validation epoch | leak-free split, held-out test, several seeds, 10 random splits, paired intervals, decision rules fixed before each run |
 | Model | AgriVision-L5 trained on labels | same AgriVision-L5 (same size and speed) taught by three teachers |
-| Field gain from distillation | – | +3.67 points (10 of 10 splits); soft labels alone +5.33 points |
+| Field gain from distillation | – | +3.67 points (10 of 10 splits); soft labels alone +5.33; confirmed +4.41 with cross-validation (best-validation-loss rule only) |
 | Limits found | – | Canker improvement not yet shown; public set 1,722 of 2,014 images with 22 % near-duplicate test images; latency only on a lab CPU |
