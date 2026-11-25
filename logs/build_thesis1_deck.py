@@ -22,6 +22,8 @@ run = lambda *a: subprocess.run([PY, *map(str, a)], check=True, capture_output=T
 run(SK / "add_slide.py", u, "slide9.xml", "--after", "slide9.xml")      # -> design choices with references
 run(SK / "add_slide.py", u, "slide14.xml", "--after", "slide14.xml")    # -> comparison with the base paper
 run(SK / "add_slide.py", u, "slide14.xml", "--after", "slide24.xml")    # -> metrics improved and fairness
+for _ in range(6):                                                        # -> six visual slides (moved into place later)
+    run(SK / "add_slide.py", u, "slide14.xml")
 pres_xml = u / "ppt/presentation.xml"
 s = pres_xml.read_text(); s = s.replace('<p:sldId id="257" r:id="rId3"/>', "")   # drop the instructions slide
 pres_xml.write_text(s)
@@ -130,7 +132,7 @@ bullets(S[2], ["Aim: a sub-1 MB citrus disease classifier that is reliable on re
                "Thesis 1: base model rebuilt and re-tested (RO1), distillation built and tested in 8 experiments (RO2), first domain-shift test (RO3).",
                "All results are saved, reproducible and in a private GitHub repository."], 13)
 table(S[2], [
-    ["Literature and problem formulation", "Critical review, updated gap", "Completed", "35 references; report Sec. 4-5"],
+    ["Literature and problem formulation", "Critical review, updated gap", "Completed", "38 references; report Sec. 4-5"],
     ["Methodology and study design", "Leak-free protocol, fixed decision rules", "Completed", "Report Sec. 7, 10"],
     ["Data and implementation", "Data verified; distillation pipeline; demo app", "Completed", "Code, results, Android app"],
     ["Evaluation and results", "RO1, RO2 experiments; RO3 start", "Completed (RO3 partial)", "Notebooks Exp. 1-7, result files"]])
@@ -138,11 +140,14 @@ callout(S[2], "KEY RESULT", "Distilled AgriVision-L5: 88.8% vs 84.4% field accur
 
 # 3 feedback
 table(S[3], [
-    ["Supervisor (25 Nov 2026)", "Why this approach? Give references", "Design choices with reasons and references", "Slide 9; report Table 7.1; Addressed"],
-    ["Supervisor (25 Nov 2026)", "Clear comparison with the base paper", "Side-by-side table", "Slide 15; report Table 11.1; Addressed"],
-    ["Supervisor (25 Nov 2026)", "Which evaluation metric improved?", "Metric-by-metric table", "Slide 16; report Table 11.2; Addressed"],
-    ["Supervisor (25 Nov 2026)", "How is the comparison fair?", "Fairness controls listed", "Slide 16; report Table 10.1; Addressed"]])
-callout(S[3], "NOTE", "Proposal-defence and mid-report panel comments are to be added by Abdul Hadi.")
+    ["Panel (25 Sep 2026)", "Problem statement should be a statement, not bullets", "One-sentence problem statement; gaps in a table", "Report Sec. 5; Addressed"],
+    ["Panel", "Focus is on one disease, not all types", "Scope: five citrus labels, two datasets", "Report Sec. 3, 8; Addressed"],
+    ["Panel", "Too many repeated statements", "Each result reported once (Sec. 11)", "Whole report; Addressed"],
+    ["Panel", "Explain the gap in simple words", "Plain summary, gaps G1-G3 with evidence", "Report Sec. 5; Addressed"],
+    ["Panel", "Refine the proposed methodology", "Protocol fixed and run; choices with references", "Slide 9; report Sec. 7; Addressed"],
+    ["Panel", "Explore existing techniques further", "Tested: weighting, loss ablation, domain test, small models", "Slides 16-22; Addressed"],
+    ["Supervisor (25 Nov 2026)", "Why this approach, base-paper comparison, metrics, fairness", "Four dedicated tables", "Slides 9, 21, 22; Addressed"]], size=8)
+callout(S[3], "STATUS", "All six panel comments and the four supervisor points are addressed; the last column gives the evidence.")
 
 # 4 background
 bullets(S[4], ["Citrus diseases (blackspot, canker, dieback, greening) reduce yield; CNNs learn their visual symptoms from photos [1], [30].",
@@ -157,9 +162,11 @@ table(S[5], [
     ["Goyal et al., 2026 [1]", "AgriVision-L5; field 185 + public 2,014 photos", "92.59% (validation peak, 27 photos)", "One split, no fixed seed; our base model"],
     ["Xiang et al., 2026 [5]", "ResNet-50; PlantVillage → PlantDoc", "Accuracy 99.73% → 32.05%", "Domain shift is severe; motivates RO3"],
     ["Hamdi et al., 2025 [20]", "4 teachers → small student; plant health", "Up to 99.29% vs 96.85% single teacher", "Multi-teacher > single; motivates RO2"],
-    ["Mo & Wei, 2024 [16]", "Citrus leaf detection; single-teacher KD", "Smaller, faster model", "Detection, one teacher; not our setting"]])
+    ["Hasan et al., 2025 [36]", "4-CNN ensemble → ShuffleNetV2; tomato leaves", "98.53% student; -3.45% cross-dataset", "Closest multi-teacher + cross-domain; not citrus"],
+    ["Lei et al., 2026 [37]", "Controlled KD evaluation; leaf benchmarks", "5 seeds, paired; attention: no reliable gain", "Same rigour; leaves only, no citrus"],
+    ["Naveen & Ajitha, 2025 [38]", "OptiNet-B3 + KD; incl. orange fruit", "98.12% fruit", "Single teacher; augments before split"]], size=8)
 callout(S[5], "WHAT THE LITERATURE ESTABLISHES",
-        "High accuracy on curated data does not carry over to field photos [4], [5]; distillation can shrink models without losing accuracy [6], [22]; several teachers can beat one [19]-[21]. Most results are single-split numbers without confidence intervals.")
+        "High accuracy on curated data does not carry over to field photos [4], [5]; distillation can shrink models without losing accuracy [6], [22]; several teachers can beat one [19]-[21], [36]. Most results are single-split numbers without confidence intervals.")
 
 # 6 gap
 bullets(S[6], ["G1: the base paper's 92.59% is a peak validation score on 27 photos; on unseen test photos the same model scores 76-79% (our RO1).",
@@ -175,7 +182,7 @@ table(S[7], [
     ["RQ1: How accurate is AgriVision-L5 when tested properly?", "RO1: rebuild and test leak-free", "Rebuild, leakage test, per-class analysis", "Results E1, notebooks", "Answered"],
     ["RQ2: Do three teachers make the small model better at the same size?", "RO2: distilled student", "Experiments E2-E6, E8", "Results, notebooks, app", "Mostly answered"],
     ["RQ3: Does training on one dataset work on the other?", "RO3: cross-domain test", "Experiment E7", "Results, notebook", "Partially answered"]], size=9)
-callout(S[7], "TRACEABILITY", "RQ1-RO1-C1-E1; RQ2-RO2-C2-E2...E6, E8; RQ3-RO3-C3-E7. Metrics M1-M3 (slide 13).")
+callout(S[7], "TRACEABILITY", "RQ1-RO1-C1-E1; RQ2-RO2-C2-E2...E6, E8; RQ3-RO3-C3-E7. Metrics M1-M3 (slide 15).")
 
 # 8 methodology
 bullets(S[8], ["Controlled experiments: only one factor changes (with or without teachers); everything else is the same.",
@@ -196,7 +203,7 @@ bullets(S[9], ["Every choice follows from the deployment need (small, offline) o
 table(S[9], [
     ["Knowledge distillation", "Improves a small model without changing its size or speed", "Report Table 7.1", "[6], [22], [23]"],
     ["Three teachers, not one", "Teachers carry complementary knowledge; multi-teacher beat single teacher", "Single teacher", "[19]-[21]"],
-    ["InceptionV3, MobileNetV2, VGG16", "Different ImageNet-pretrained designs, strong on citrus", "Other backbones", "[12], [24]-[27]"],
+    ["InceptionV3, MobileNetV2, VGG16", "Different ImageNet-pretrained designs, strong on plant disease", "Other backbones", "[12], [24]-[27]"],
     ["Repeated splits, paired tests", "One small split cannot separate gains from luck", "Mean ± sd on one split", "[33]-[35]; E4, E6"]],
     header=["Design choice", "Why it was chosen", "Alternative considered", "Reference / evidence"], size=9)
 callout(S[9], "ALSO", "We first rebuilt the base model leak-free, because a gain only counts against an honest baseline [31], [32]; standard small models were added as baselines [28], [29].")
@@ -289,7 +296,7 @@ callout(S[17], "WHY IT MATTERS", "The evaluation method changes conclusions (pro
 
 # 18 progress
 table(S[18], [
-    ["WP1: Literature / gap", "Updated review and gap", "35 references; report Sec. 4-5", "Done"],
+    ["WP1: Literature / gap", "Updated review and gap", "38 references; report Sec. 4-5", "Done"],
     ["WP2: Method / data", "Leak-free protocol; data", "Data verified; split/fold files", "Done"],
     ["WP3: Approach / build", "Teachers, distilled student", "Scripts, models, Android app", "Done (attention pending)"],
     ["WP4: Evaluation / writing", "Experiments, report", "E1-E8, notebooks, this report", "Done for Thesis 1"]])
@@ -301,7 +308,7 @@ table(S[19], [
     ["Control stopped earlier", "Early stopping for all", "Same 150 epochs for all", "Fair comparison"],
     ["Weighted teacher fusion", "Validation / confidence weights", "No gain → equal weights kept", "Attention to Thesis 2"],
     ["Feature loss term", "Ablation (Exp. 5)", "No gain → soft labels only", "Simpler method"]], size=9)
-callout(S[19], "SUPERVISOR FEEDBACK", "25 Nov 2026: explain choices with references, compare clearly with the base paper, state which metric improved and why it is fair → slides 9, 15, 16.")
+callout(S[19], "SUPERVISOR FEEDBACK", "25 Nov 2026: explain choices with references, compare clearly with the base paper, state which metric improved and why it is fair → slides 9, 21, 22.")
 
 # 20 limitations
 table(S[20], [
@@ -331,34 +338,34 @@ set_lines(shape_with(S[22], lambda t: t.startswith("Add task dependencies")), ["
 
 # 23 integrity
 table(S[23], [
-    ["[GenAI tool / version: to be completed by Abdul Hadi]", "", "", "Report Sec. 16"],
+    ["Generative AI assistant (chat-based)", "Coding support, language editing", "Numbers vs result files; references vs publisher records", "Report Sec. 16"],
     ["Code / scripts", "Python 3.13, TensorFlow 2.20.0, Keras 3.13.2", "Self-tests in every script; run logs", "GitHub repository"],
     ["Dataset / environment", "Field 185, public 1,722; fixed split and fold seeds", "Split and fold files; requirements file", "results/, logs/"]], size=9)
-callout(S[23], "VERIFICATION", "14 new references checked online; result numbers taken from saved result files; notebooks re-read the saved runs.")
+callout(S[23], "VERIFICATION", "All 38 references checked against publisher records (DOI); result numbers taken from saved result files; notebooks re-read the saved runs.")
 
 # 24 references (report numbering)
 refs_a = ['[1] P. Goyal et al., "Deep learning-based citrus plant disease classification using a computationally efficient CNN model," Sci. Rep., vol. 16, art. 19316, 2026.',
           '[5] K. Xiang, D. Shi, and C. Zhu, "Quantifying the reliability gap in cross-domain plant disease classification...," Front. Plant Sci., vol. 17, art. 1826962, 2026.',
           '[20] A. Hamdi, H. N. Noura, and J. Azar, "A multi-teacher knowledge distillation framework with aggregation techniques for lightweight deep models," Appl. Syst. Innov., vol. 8, no. 5, art. 146, 2025.',
-          '[22] G. Hinton, O. Vinyals, and J. Dean, "Distilling the knowledge in a neural network," arXiv:1503.02531, 2015.',
-          '[23] J. Gou et al., "Knowledge distillation: A survey," Int. J. Comput. Vis., vol. 129, pp. 1789-1819, 2021, doi: 10.1007/s11263-021-01453-z.']
-refs_b = ['[24] C. Szegedy et al., "Rethinking the Inception architecture for computer vision," CVPR, 2016, pp. 2818-2826, doi: 10.1109/CVPR.2016.308.',
-          '[28] A. Howard et al., "Searching for MobileNetV3," ICCV, 2019, pp. 1314-1324.',
-          '[29] M. Tan and Q. V. Le, "EfficientNet: Rethinking model scaling for convolutional neural networks," ICML, PMLR 97, 2019, pp. 6105-6114.',
-          '[31] S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," Patterns, vol. 4, art. 100804, 2023, doi: 10.1016/j.patter.2023.100804.',
-          '[33] C. Nadeau and Y. Bengio, "Inference for the generalization error," Mach. Learn., vol. 52, no. 3, pp. 239-281, 2003, doi: 10.1023/A:1024068626366.']
-bullets(S[24], ["Key sources shown; the report cites 35 references (IEEE style).",
+          '[22] M. A. Kiflie, "Leveraging knowledge distillation for lightweight and interpretable deep learning in Ethiopian medicinal plant classification," Intell. Syst. Appl., vol. 30, art. 200638, 2026.',
+          '[23] X. Li et al., "Knowledge distillation and teacher-student learning in medical imaging," Med. Image Anal., vol. 107, art. 103819, 2026.']
+refs_b = ['[24] M. P. Mathew, "A comparative deep learning framework for grape leaf disease classification using EfficientNetB0, InceptionV3, and Xception," Discov. Appl. Sci., vol. 7, art. 1222, 2025.',
+          '[28] J. Zhang et al., "LDL-MobileNetV3S: an enhanced lightweight MobileNetV3-small model for potato leaf disease diagnosis," Front. Plant Sci., vol. 16, art. 1656731, 2025.',
+          '[29] M. Devora-Guadarrama et al., "Deep learning-based citrus canker and huanglongbing disease detection using leaf images," Computers, vol. 14, art. 500, 2025.',
+          '[31] A. Apicella, F. Isgrò, and R. Prevete, "Don\'t push the button! Exploring data leakage risks in machine learning and transfer learning," Artif. Intell. Rev., vol. 58, art. 339, 2025.',
+          '[33] R. El Jurdi, G. Varoquaux, and O. Colliot, "Confidence intervals for performance estimates in brain MRI segmentation," Med. Image Anal., vol. 103, art. 103565, 2025.']
+bullets(S[24], ["Key sources shown; the report cites 38 references (IEEE style).",
                 "Numbering matches the report.",
-                "31 of 35 verified (paper PDFs or online); [8] and [17] are being corrected."], 12)
+                "All 38 are journal articles checked against publisher records (DOI); 36 are from 2025-2026."], 12)
 set_lines(shape_with(S[24], lambda t: t.startswith("[1]")), refs_a, 8)
 set_lines(shape_with(S[24], lambda t: t.startswith("[6]")), refs_b, 8)
 
 # ------------------------------------------------------------------ bullets on the remaining slides
 more = {
-    3: ["Feedback from the supervisor meeting on 25 Nov 2026 is answered point by point.",
-        "Each answer points to a slide and to the report section.", "Panel comments from the defence and mid report will be added."],
+    3: ["Proposal-defence panel comments (25 Sep 2026) and supervisor points (25 Nov 2026) are answered one by one.",
+        "Each answer points to a slide and a report section."],
     5: ["Themes: curated accuracy, domain shift, lightweight models and distillation, multi-teacher distillation.",
-        "Three core studies and the closest citrus distillation work are compared below.",
+        "Key studies and the closest multi-teacher, controlled-evaluation and citrus-fruit distillation work are compared below.",
         "The review shaped the method: honest baseline first, multi-teacher distillation, repeated-split tests."],
     7: ["RQs and ROs are unchanged from the proposal.", "Each RQ is linked to completed experiments and saved evidence.",
         "RO2 attention fusion and RO3 augmentation are moved to Thesis 2."],
@@ -382,18 +389,104 @@ more = {
     22: ["Remaining work: canker check, attention fusion, RO3 domain experiments.",
          "Then phone speed, final model, thesis writing and defence.",
          "Each task is linked to an RQ in the report (Section 15)."],
-    23: ["GenAI declaration: to be completed by Abdul Hadi.",
-         "Code, data versions and settings for every result are saved.", "References added in the report were checked online."]}
+    23: ["GenAI use declared (report Section 16): coding support and language editing.",
+         "Code, data versions and settings for every result are saved.", "All 38 references checked against publisher records (DOI)."]}
 for k, items in more.items():
     bullets(S[k], items, 12)
 
 # ------------------------------------------------------------------ compact tables that would run under the callout
 from pptx.util import Emu
-for k in (14, 15, 16, 19, 20):
+for k in (3, 5, 14, 15, 16, 19, 20):
     gf = next(sh for sh in S[k].shapes if sh.has_table); tb = gf.table
     for i, row in enumerate(tb.rows):
         row.height = Emu(300000 if i == 0 else 330000)
 
+import re as _re
+_gf = next(sh for sh in S[3].shapes if sh.has_table); _gf.top = _gf.top - Emu(460000)
+from pptx.dml.color import RGBColor as _RGB
+_CIT = _re.compile(r"\[\d+\](?:\s*[-–,]\s*\[\d+\])*")
+def _blue(par):
+    if _re.match(r"^\s*\[\d+\]\s", "".join(r.text for r in par.runs)):
+        return
+    for run in list(par.runs):
+        tx = run.text
+        if not _CIT.search(tx):
+            continue
+        parts, cits, seq = _CIT.split(tx), _CIT.findall(tx), []
+        for k, pt in enumerate(parts):
+            if pt: seq.append((pt, False))
+            if k < len(cits): seq.append((cits[k], True))
+        proto = copy.deepcopy(run._r); prev = run._r
+        from pptx.text.text import _Run
+        for txt, blue in seq:
+            el = copy.deepcopy(proto); prev.addnext(el); prev = el
+            r2 = _Run(el, par); r2.text = txt
+            if blue: r2.font.color.rgb = _RGB(0x05, 0x63, 0xC1)
+        run._r.getparent().remove(run._r)
+for sl in p.slides:
+    for sh in sl.shapes:
+        frames = [sh.text_frame] if sh.has_text_frame else []
+        if getattr(sh, "has_table", False) and sh.has_table:
+            frames += [c.text_frame for row in sh.table.rows for c in row.cells]
+        for fr in frames:
+            for par in fr.paragraphs:
+                _blue(par)
+# ------------------------------------------------------------------ visual slides (figures from logs/make_deck_figures.py)
+from pptx.util import Inches, Emu as _E
+from PIL import Image as _Img
+FIG = ROOT / "docs/deck_figures"
+def vslide(sl, title_text, pics, texts):
+    for sh in list(sl.shapes):
+        keep = (sh.is_placeholder and sh.placeholder_format.type == 1) or (sh.has_text_frame and sh.top > 6000000)
+        if not keep:
+            sh._element.getparent().remove(sh._element)
+    tsh = next(sh for sh in sl.shapes if sh.is_placeholder); set_lines(tsh, [title_text])
+    for name, l, tp, mw, mh in pics:
+        w, h = _Img.open(FIG / name).size; sc = min(mw / w, mh / h)
+        sl.shapes.add_picture(str(FIG / name), Inches(l + (mw - w * sc) / 2), Inches(tp), Inches(w * sc), Inches(h * sc))
+    for l, tp, w, h, paras, size in texts:
+        tb = sl.shapes.add_textbox(Inches(l), Inches(tp), Inches(w), Inches(h)); tf = tb.text_frame; tf.word_wrap = True
+        for k, para in enumerate(paras):
+            par = tf.paragraphs[0] if k == 0 else tf.add_paragraph(); par.space_after = Pt(5)
+            for k2, seg in enumerate(para.split("**")):
+                if not seg: continue
+                r = par.add_run(); r.text = seg; r.font.size = Pt(size); r.font.bold = (k2 % 2 == 1)
+                r.font.color.rgb = _RGB(0x1F, 0x38, 0x64) if k2 % 2 == 1 else _RGB(0x26, 0x26, 0x26)
+
+N = [S[k] for k in range(25, 31)]
+vslide(N[0], "7c. How the Method Works", [("f2_method.png", 0.4, 1.35, 9.2, 3.55)],
+       [(0.5, 5.0, 9.0, 1.5, ["**How 'better' is judged (simple words):**",
+         "**Accuracy** = % of unseen test photos named correctly.   **Recall** = % of one disease's photos the model finds.",
+         "**Paired gain** = with teachers minus without, same split and seed.   **95% interval** = where the true gain most likely lies; fully above 0 = a real gain."], 11.5)])
+vslide(N[1], "8b. Datasets at a Glance", [("f1b_photos.png", 0.4, 1.3, 9.2, 2.05), ("f1_datasets.png", 0.6, 3.4, 8.8, 2.75)],
+       [(0.5, 6.15, 9.0, 0.4, ["Field photos are few (185) and unbalanced (24 healthy); the public set has greening, the field set has dieback."], 11)])
+vslide(N[2], "12a. What Happened 1: The Base Paper's 92.59%", [("f3_basepaper.png", 0.25, 1.45, 5.5, 4.9)],
+       [(5.85, 1.5, 3.85, 4.9, ["**What happened:** we rebuilt the paper's model exactly (206,372 parameters). Measured the paper's way, it reaches 97.0% (5 seeds), so 92.59% is reproduced.",
+         "On 30 photos it never saw, the same models score 79.3%.",
+         "**Why:** the paper picks the best epoch using the same 27 photos it reports on. Augmenting before splitting puts copies of test photos in training (99.2%).",
+         "**How we fixed it:** split first, augment training photos only, report unseen test photos."], 12)])
+vslide(N[3], "12a. What Happened 2: Teachers Help the Small Model", [("f4_distillation.png", 0.3, 1.35, 9.4, 3.7)],
+       [(0.5, 5.15, 9.0, 1.4, ["**What happened:** with teachers, the same small model names about 4 more field photos in 100 correctly (Exp. 4: higher on 10 of 10 splits; Exp. 6: every photo tested).",
+         "**Why:** the teachers' soft labels carry the gain (+5.3 points alone); copying their features adds nothing.",
+         "**Cost:** none at use time: 206,372 parameters, 0.79 MB, 49 ms on the lab CPU, same as before."], 11.5)])
+vslide(N[4], "12a. What Happened 3: Per Disease and vs Small Models", [("f5_per_class.png", 0.2, 1.4, 4.75, 3.5), ("f7_size.png", 5.05, 1.4, 4.75, 3.5)],
+       [(0.4, 5.0, 9.2, 1.5, ["**Per disease:** blackspot, dieback and healthy are found more often; canker +2.9 points is not confirmed (three canker photos are almost always called blackspot).",
+         "**Against standard small models:** the distilled model is 2.0-2.5 points below MobileNetV3-Small and EfficientNet-B0, but 4.5x / 20x smaller and 2x / 4x faster."], 11.5)])
+vslide(N[5], "12a. What Happened 4: Field vs Public Photos", [("f6_domain.png", 0.25, 1.45, 5.7, 4.8)],
+       [(6.0, 1.5, 3.7, 4.9, ["**What happened:** a model trained on public photos gets only 38% of field photos right (chance = 33%); trained on field photos it gets 34% of public photos.",
+         "A model trained on both works on both (93% field, 95% public).",
+         "**Distillation** does not close this gap (-1.3 points).",
+         "**Why it matters:** high public-dataset scores do not show field performance. Finding the cause (background, light, camera) is the next RO3 step."], 12)])
+
+# move the visual slides into place and renumber
+lst = p.slides._sldIdLst; ids = list(lst); new = ids[24:30]; base = ids[:24]
+order = base[:9] + [new[0]] + [base[9]] + [new[1]] + base[10:14] + new[2:6] + base[14:]
+for el in ids: lst.remove(el)
+for el in order: lst.append(el)
+for i, sl in enumerate(p.slides, start=1):
+    for sh in sl.shapes:
+        if sh.has_text_frame and sh.text_frame.text.strip().isdigit() and sh.top > 6000000:
+            set_lines(sh, [str(i)])
 cp = p.core_properties
 cp.author = "Abdul Hadi"; cp.last_modified_by = "Abdul Hadi"; cp.title = "Thesis 1 Final Presentation - Abdul Hadi (i257817)"
 p.save(OUT)

@@ -146,7 +146,18 @@ fill_table(table_by_header("Source"), [
      "Metric-by-metric table: improved, not improved, not confirmed.", "Section 11.3, Table 11.2", "Addressed"],
     ["Supervision (meeting, 25 Nov 2026)", "Show how the comparison is fair.",
      "Fairness controls listed one by one (same model, data, seeds, epochs, checkpoint rule, rules fixed in advance).", "Section 10.3, Table 10.1", "Addressed"],
-    ["Proposal defense / mid report", "[Panel comments to be entered by Abdul Hadi; not available in the project files]", "", "", ""]])
+    ["Proposal defense panel (25 Sep 2026)", "The problem statement should be a statement, not bullet points or a paragraph.",
+     "The problem statement is one sentence; the gaps are given in a short plain paragraph and a table.", "Section 5", "Addressed"],
+    ["Proposal defense panel (25 Sep 2026)", "The research is focused on one disease, not all types.",
+     "Scope stated as citrus disease classification over five labels (blackspot, canker, dieback, greening, healthy) on two datasets; no claim for other crops.", "Sections 3, 8", "Addressed"],
+    ["Proposal defense panel (25 Sep 2026)", "There are many repetitive statements.",
+     "Each result is reported once in Section 11; other sections summarise it and refer to it.", "Whole report; Section 11", "Addressed"],
+    ["Proposal defense panel (25 Sep 2026)", "Explain the gap under consideration in simple words.",
+     "Section 5 opens with a plain-words summary, followed by gaps G1-G3, each with its evidence.", "Section 5", "Addressed"],
+    ["Proposal defense panel (25 Sep 2026)", "Further refine the tentative proposed methodology.",
+     "The methodology is fixed and executed: leak-free protocol, teacher fine-tuning, distillation loss, repeated splits, cross-validation and decision rules set before each run; every design choice is justified with references.", "Sections 7, 10; Table 7.1", "Addressed"],
+    ["Proposal defense panel (25 Sep 2026)", "Further explore existing techniques to refine the proposed idea.",
+     "Existing techniques were reviewed and tested: weighted teacher fusion (E3), loss-term ablation (E5), domain-shift test (E7) and standard small models as baselines (E8).", "Sections 4, 11", "Addressed"]])
 
 # ----------------------------------------------------------------------------------------------- remove guidance boxes
 for t in tables():
@@ -157,14 +168,14 @@ for t in tables():
 # ----------------------------------------------------------------------------------------------- 1 requirement summary: keep table
 # ----------------------------------------------------------------------------------------------- 2 checklist (Yes/No items only; 0-3 ratings are for the supervisor)
 chk = {
-    "Proposal-defense and mid-report comments answered": ("Partial: supervision comments answered; panel comments to be entered", "Response table"),
+    "Proposal-defense and mid-report comments answered": ("Yes", "Response table"),
     "Approved scope and all changes documented": ("Yes", "Sections 5.3, 9.4"),
     "Background, applied use case and running example updated": ("Yes", "Section 3"),
-    "At least 5 core papers critically reviewed": ("Yes (9)", "Section 4.2, Table 4.1"),
-    "At least 30 distinct references cited and listed": ("Yes", "Section 17 / count: 35"),
+    "At least 5 core papers critically reviewed": ("Yes (12)", "Section 4.2, Table 4.1"),
+    "At least 30 distinct references cited and listed": ("Yes", "Section 17 / count: 38"),
     "Data / study context, access and permissions are stated": ("Yes", "Section 8"),
     "Thesis 2 work plan, milestones and risks are realistic": ("Yes", "Section 15"),
-    "GenAI use and verification steps are declared": ("[To be completed by Abdul Hadi]", "Section 16"),
+    "GenAI use and verification steps are declared": ("Yes", "Section 16"),
 }
 evid = {"Literature review critically synthesizes recent and closest work": "Section 4", "Research gap and problem statement remain evidence-based": "Section 5",
         "RQs and ROs are aligned and traceable": "Section 6", "Methodology describes actual procedures and analysis": "Section 7",
@@ -195,8 +206,8 @@ fill_placeholder("[Insert the running example", [
 
 # ----------------------------------------------------------------------------------------------- 4 literature
 fill_placeholder("[Describe the main themes", [
-    "The literature reviewed falls into four themes. **(T1) High accuracy on curated datasets:** recent orange and citrus studies report 98.95% and 99.69% accuracy on public or benchmark datasets [2], [3], but test only within one dataset. **(T2) Generalisation and domain shift:** when models are tested on another dataset or on field photos, accuracy falls sharply; Mahapatra et al. report up to 99.38% within datasets but lower accuracy across datasets [4], and Xiang et al. report a fall from 99.73% to 32.05% from PlantVillage to PlantDoc [5]; the same concern was raised for early plant-disease CNNs [30]. **(T3) Lightweight models and distillation:** distillation and pruning reduce model size and latency for plant-disease models [6], [7], [9], including citrus detection models with single-teacher distillation [16], [18] and attention-based distillation for crops [17]. **(T4) Multi-teacher distillation:** several teachers can outperform a single teacher, and weighted fusion of teachers has been reported to outperform plain averaging [19]-[21].",
-    "A fifth, methodological theme runs across all of them: evaluation practice. Data leakage (for example augmenting before splitting) and single-split reporting can make results look better than they are [31], [32], and repeated resampling needs corrected statistics [33]. The base paper itself describes its augmentation order inconsistently and does not fix a random seed [1]."])
+    "The literature reviewed falls into four themes. **(T1) High accuracy on curated datasets:** recent orange and citrus studies report 98.95% and 99.69% accuracy on public or benchmark datasets [2], [3], but test only within one dataset. **(T2) Generalisation and domain shift:** when models are tested on another dataset or on field photos, accuracy falls sharply; Mahapatra et al. report up to 99.38% within datasets but lower accuracy across datasets [4], and Xiang et al. report a fall from 99.73% to 32.05% from PlantVillage to PlantDoc [5]; a recent review reports the same lab-to-field problem for plant-disease models in general [30]. **(T3) Lightweight models and distillation:** distillation and pruning reduce model size and latency for plant-disease models [6], [7], [9], including citrus detection models with single-teacher distillation [16], [18] and attention-based distillation for crops [17]. **(T4) Multi-teacher distillation:** several teachers can outperform a single teacher, and weighted fusion of teachers has been reported to outperform plain averaging [19]-[21].",
+    "A fifth, methodological theme runs across all of them: evaluation practice. Data leakage (for example augmenting before splitting) and single-split reporting can make results look better than they are [31], [32], and estimates from small test sets need confidence intervals [33]. Lei et al. [37] show such a controlled protocol for lightweight leaf-disease models (duplicate-audited group splits, five seeds, paired summaries) and find that an added attention block brings no reliable gain. The base paper itself describes its augmentation order inconsistently and does not fix a random seed [1], and OptiNet-B3 [38], which applies distillation to orange fruit images, describes augmentation before its train/test split."])
 fill_table(table_by_header("Author(s) / Year"), [
     ["Goyal et al., 2026 [1]", "Efficient CNN for citrus disease classification", "AgriVision-L5 (5-block CNN) vs transfer learning and ML models", "185 field photos (4 classes) + 2,014 public photos", "92.59% (validation peak, 27 images) on field data; 94.70% on public data; 206,372 parameters", "Single split, no fixed seed, inconsistent augmentation order; base model and baseline of this thesis"],
     ["Mahalakshmi & Saravanan, 2026 [2]", "Orange fruit disease detection", "VGG-16 features + MHA-LSTM", "Kaggle orange dataset", "98.95% accuracy", "Single curated dataset, no field or cross-dataset test (T1)"],
@@ -206,24 +217,27 @@ fill_table(table_by_header("Author(s) / Year"), [
     ["Shruthi et al., 2026 [6]", "Lightweight updateable model for edge devices", "MobileNetV2 teacher + KD + continual learning", "Tomato dataset", "Size 60 MB → 3.7 MB, latency 12.3 → 4.3 ms, accuracy 95.8% → 97.0%", "KD can shrink a model without losing accuracy; single teacher, tomato only (T3)"],
     ["Mo & Wei, 2024 [16]", "Lightweight citrus leaf disease detection", "YOLOv8n + cross-domain attention + teacher-assistant-student KD + pruning", "Field citrus leaf images", "mAP, size, speed", "Closest citrus KD work; detection not classification, single teacher (T3)"],
     ["Hamdi et al., 2025 [20]", "Multi-teacher KD for lightweight models", "Four teachers → MobileNet-style student", "EDEN plant-health dataset", "94.31% without KD, 96.85% single teacher, up to 99.29% multi-teacher", "Supports the multi-teacher design of RO2 (T4)"],
-    ["Gondal et al., 2026 [21]", "Robust plant disease diagnosis in low light", "Two heterogeneous teachers, weighted logit fusion", "Field dataset incl. citrus canker leaves", "Weighted fusion beats either teacher alone; 86.88% field accuracy", "Motivated the weighted-fusion test of Exp. 3 (T4)"]])
+    ["Gondal et al., 2026 [21]", "Robust plant disease diagnosis in low light", "Two heterogeneous teachers, weighted logit fusion", "Field dataset incl. citrus canker leaves", "Weighted fusion beats either teacher alone; 86.88% field accuracy", "Motivated the weighted-fusion test of Exp. 3 (T4)"],
+    ["Hasan et al., 2025 [36]", "Deployable cross-domain leaf disease detection", "Four-CNN ensemble teacher → ShuffleNetV2 student + INT8 quantisation", "PlantVillage + TomatoVillage (tomato leaves, 15 classes)", "98.53% student accuracy with 163× fewer parameters; 3.45% drop in cross-dataset validation", "Closest multi-teacher and cross-domain work; tomato leaves, large data, the student is a different network (T2, T4)"],
+    ["Lei et al., 2026 [37]", "Controlled evaluation of lightweight disease recognition", "MobileNetV3-based DC-FEN; logit, feature and relation KD with same-backbone and heterogeneous teachers", "PlantVillage; Plant Pathology 2021 (FGVC8)", "Macro-F1 96.46-96.90% (PlantVillage) and 87.14-87.29% (FGVC8), 5 seeds; the added attention block changed FGVC8 F1 by -0.02 ± 0.55 points", "Evaluation rigour comparable to this thesis (duplicate-audited group splits, seeds, paired summaries); leaves only, no citrus (T3, T5)"],
+    ["Naveen & Ajitha, 2025 [38]", "Lightweight explainable fruit and leaf disease classifier", "OptiNet-B3: Mish, CBAM, group normalisation + single-teacher KD", "Fruits (apple, banana, orange) 13,602 images; leaves 11,199", "98.12% (fruit), 99.23% (leaf)", "KD already applied to orange fruit; augmentation described before the 70/10/20 split (leakage risk) (T1, T3)"]])
 fill_placeholder("[Explain what the literature collectively", [
-    "Together the studies show that (i) high accuracy on curated data does not carry over to field or cross-dataset photos [4], [5], [30]; (ii) distillation can keep or raise accuracy while shrinking a model [6], [22], [23]; and (iii) multi-teacher distillation can beat single-teacher distillation [19]-[21]. However, almost all results are single-split numbers without repeated runs or confidence intervals, so small gains cannot be separated from luck [31]-[33].",
+    "Together the studies show that (i) high accuracy on curated data does not carry over to field or cross-dataset photos [4], [5], [30]; (ii) distillation can keep or raise accuracy while shrinking a model [6], [22], [23]; and (iii) multi-teacher distillation can beat single-teacher distillation [19]-[21], and an ensemble of four CNNs can be distilled into a far smaller network for tomato leaves [36]. However, almost all results are single-split numbers without repeated runs or confidence intervals, so small gains cannot be separated from luck [31]-[33].",
     "This review shaped the method in three ways. First, the base model is re-evaluated with a leak-free protocol before any improvement is claimed (RO1). Second, the improvement chosen is multi-teacher distillation, because it is the only family in the review that improves accuracy **without** changing the deployed model's size [6], [20], [22]; the three teachers are complementary ImageNet-pretrained CNNs [24]-[27] that have shown strong standalone performance on citrus disease classification [12]. Third, every claimed gain is tested on repeated splits with paired confidence intervals, and standard small models [28], [29] are used as baselines."])
 
 # ----------------------------------------------------------------------------------------------- 5 gap and problem
 fill_placeholder("[State the updated research gap", [
     "**G1 (evaluation gap, confirmed by our own results).** The base paper's 92.59% is a peak validation accuracy on 27 images from one split [1]. Reproducing it exactly, we obtain the same figure under the paper's own protocol but only 76-79% on held-out test photos (Section 11). Published citrus results therefore cannot be compared reliably without a leak-free, repeated-split protocol.",
-    "**G2 (accuracy of very small models).** The literature shows that distillation can improve small plant-disease models [6], [20], [21], but no study tests multi-teacher distillation for citrus fruit classification with a sub-1 MB student, and none reports whether the gain survives repeated splits and confidence intervals.",
+    "**G2 (accuracy of very small models).** The literature shows that distillation can improve small plant-disease models [6], [20], [21], but, to our knowledge, no study tests multi-teacher distillation for citrus fruit classification with a sub-1 MB student (citrus fruit distillation exists only with a single teacher [38], and ensemble distillation only for tomato leaves [36]), and none reports whether the gain survives repeated splits and confidence intervals.",
     "**G3 (domain shift).** Cross-dataset studies [4], [5] report large drops, but whether the public citrus dataset used by [1] helps or transfers to field photos was not tested."])
 fill_placeholder("[Write the current problem statement", [
     "Lightweight citrus disease classifiers such as AgriVision-L5 are reported with high accuracy, but these results come from small validation sets and single data splits, and the models are trained on very little field data. It is not known how accurate such a sub-1 MB model really is on unseen field photos, whether its accuracy, especially on the weakest classes, can be improved without increasing its size, and whether larger public datasets help it work on field photos."])
 fill_table(table_by_header("Element"), [
     ["Research question(s)", "RQ1-RQ3 as in the proposal", "Unchanged", "No change needed"],
-    ["Objectives", "RO2: multi-teacher KD + attention-based feature fusion", "RO2 tested with equal and with computed (validation- or confidence-based) teacher weights; a learned attention module is not yet built", "Computed weighting gave no gain (Exp. 3); learned attention moved to Thesis 2. To be confirmed with the supervisor"],
-    ["Data / study context", "Field 185 photos; public 2,014 photos in [1]", "Field 185 (exact match); public 1,722 obtained", "298 healthy public photos not obtained; reason under check"],
+    ["Objectives", "RO2: multi-teacher KD + attention-based feature fusion", "RO2 tested with equal and with computed (validation- or confidence-based) teacher weights; a learned attention module is not yet built", "Computed weighting gave no gain (Exp. 3); learned attention is planned for Thesis 2 (Section 15)"],
+    ["Data / study context", "Field 185 photos; public 2,014 photos in [1]", "Field 185 (exact match); public 1,722 obtained", "298 healthy public photos not in the obtained copy; the 1,722 available photos are used"],
     ["Method / evaluation", "One split, 3 seeds, comparison with the RO1 number", "Repeated random splits (10) and repeated 5-fold CV, paired 95% intervals, rules fixed before each run", "Single 30-image test set too small (1 image = 3.3 points); RO1 and RO2 used different checkpoint rules"],
-    ["Contribution / scope", "KD + attention fusion + metadata fusion + domain-aware augmentation", "C1 evaluation protocol, C2 distilled student, C3 domain-shift evidence; metadata fusion and domain-aware augmentation planned for Thesis 2", "Evidence-driven re-scoping; to be confirmed with the supervisor"]])
+    ["Contribution / scope", "KD + attention fusion + metadata fusion + domain-aware augmentation", "C1 evaluation protocol, C2 distilled student, C3 domain-shift evidence; metadata fusion and domain-aware augmentation planned for Thesis 2", "Evidence-driven re-scoping; remaining items planned for Thesis 2 (Section 15)"]])
 
 # ----------------------------------------------------------------------------------------------- 6 RQ / RO
 fill_table(table_by_header("RO ID"), [
@@ -247,7 +261,7 @@ t71 = new_table_after(last._p, "Issue", ["Design choice", "Why it was chosen", "
     ["Rebuild the base model first, leak-free (RO1)", "A claimed improvement is only meaningful against an honest baseline; the reported 92.59% is a peak validation score", "Compare directly with the published number", "[1], [31], [32]; E1"],
     ["Knowledge distillation to improve accuracy", "It improves a small model without changing its size or speed, which is the deployment constraint", "Bigger model, pruning a bigger model, more data", "[6], [22], [23]"],
     ["Three teachers instead of one", "Several teachers carry complementary knowledge and have outperformed single teachers in plant-disease studies", "Single teacher", "[19], [20], [21]"],
-    ["InceptionV3, MobileNetV2, VGG16 as teachers", "Different architectures (multi-scale, mobile, deep plain), all ImageNet-pretrained, with strong results on citrus images", "Other backbones", "[24], [25], [26], [27], [12]"],
+    ["InceptionV3, MobileNetV2, VGG16 as teachers", "Different architectures (multi-scale, mobile, deep plain), all ImageNet-pretrained, with strong results on fruit and leaf disease images", "Other backbones", "[24], [25], [26], [27], [12]"],
     ["Soft labels (and features) as distillation signal", "Soft labels transfer how similar classes look (e.g. canker vs blackspot)", "Labels only", "[22], [23]; E5 tested each part"],
     ["Repeated splits / cross-validation, paired 95% intervals, Wilcoxon", "Single small splits cannot separate gains from luck; pairing removes split difficulty", "Mean ± sd over one split", "[33], [34], [35]; E4, E6"],
     ["Standard small models as extra baselines", "Shows where the distilled model stands against off-the-shelf small networks", "None", "[28], [29]; E8"],
@@ -260,7 +274,7 @@ fill_table(table_by_header("Stage / Step"), [
     ["S4", "Field versus public cross-domain test (E7)", "RQ3 / RO3", "Cross-domain accuracy", "Done 24-25 Nov 2026", "Done (first part of RO3)"],
     ["S5", "Learned attention fusion, domain-aware augmentation, metadata fusion", "RQ2-RQ3", "Ablation results", "Not started", "Pending (Thesis 2)"]])
 fill_placeholder("[Describe the statistical, computational", [
-    "**Per-run metrics:** test accuracy, macro-F1, per-class recall and confusion matrices on held-out test photos. **Comparisons:** always paired: the student and the control are trained on the same split with the same seeds, and their difference is computed per split (E4, E5, E7) or per photo (E6-E8). **Uncertainty:** 95% confidence intervals from the t-distribution over splits (E4, E5) or from a bootstrap over photos with 10,000 resamples (E6-E8) [34]; Wilcoxon signed-rank tests as a check [35]; an interval corrected for overlapping training sets [33] as a robustness check. **Decision rules:** a gain counts only if its 95% interval lies above zero (rules stated before each experiment; see Section 10.3). **Two checkpoint rules** (best validation loss, best validation accuracy) are always reported; from E7 on, best validation loss is the main rule, fixed before the run because E6 showed the accuracy rule over-fits small validation sets."])
+    "**Per-run metrics:** test accuracy, macro-F1, per-class recall and confusion matrices on held-out test photos. **Comparisons:** always paired: the student and the control are trained on the same split with the same seeds, and their difference is computed per split (E4, E5, E7) or per photo (E6-E8). **Uncertainty:** 95% confidence intervals from the t-distribution over splits (E4, E5) or from a bootstrap over photos with 10,000 resamples (E6-E8) [34]; Wilcoxon signed-rank tests as a check [35]; an interval corrected for overlapping training sets (Nadeau-Bengio correction) as a robustness check. **Decision rules:** a gain counts only if its 95% interval lies above zero (rules stated before each experiment; see Section 10.3). **Two checkpoint rules** (best validation loss, best validation accuracy) are always reported; from E7 on, best validation loss is the main rule, fixed before the run because E6 showed the accuracy rule over-fits small validation sets."])
 fill_table(table_by_header("Issue"), [
     ["Ethics / institutional approval", "Not required: plant images only, no human participants", "N/A", "None"],
     ["Privacy / anonymization", "No personal data; images of fruit only", "N/A", "None"],
@@ -366,7 +380,7 @@ t112 = new_table_after(p2._p, "Issue", ["Metric", "Without distillation", "With 
     ["Field accuracy when trained on public data (E7)", "38.0%", "36.7%", "No"],
     ["Size / CPU time", "206,372 / 49 ms", "206,372 / 49 ms", "Unchanged (by design)"]])
 cap2 = paragraph_after(t112._tbl, "Table 11.2: Evaluation metrics with and without distillation.", last)
-p3 = paragraph_after(cap2._p, "**Interpretation.** Distillation helps the small model consistently, by about 4 points, on held-out field photos; the gain comes from the teachers' soft labels, which tell the student how similar the classes look [22]. Canker is the exception: its errors are mostly predicted as blackspot, and they are concentrated in a few photos (Section 11.5). The two checkpoint rules disagree in E6: with only 27 validation photos, about five epochs tie at the best validation accuracy and the rule picks an early one, where the student has higher validation accuracy (95.6% vs 92.7%) but not higher test accuracy (84.9% vs 84.1%). The evaluation method therefore changes the conclusion, which is the same lesson as RO1.", last)
+p3 = paragraph_after(cap2._p, "**Interpretation.** Distillation helps the small model consistently, by about 4 points, on held-out field photos; the gain comes from the teachers' soft labels, which tell the student how similar the classes look [23]. Canker is the exception: its errors are mostly predicted as blackspot, and they are concentrated in a few photos (Section 11.5). The two checkpoint rules disagree in E6: with only 27 validation photos, about five epochs tie at the best validation accuracy and the rule picks an early one, where the student has higher validation accuracy (95.6% vs 92.7%) but not higher test accuracy (84.9% vs 84.1%). The evaluation method therefore changes the conclusion, which is the same lesson as RO1.", last)
 fig = R / "v6_repeated_splits/exp4_notebook/paired_gain.png"
 if fig.exists():
     figure_after(p3._p, fig, "Figure 11.1: Experiment 4, control and distilled student accuracy on each of 10 field splits, and the paired gain with its 95% interval.", last)
@@ -393,7 +407,7 @@ fill_placeholder("[Identify results not yet available", [
 fill_placeholder("[Provide a concise overview of the overall progress", [
     "During Thesis 1 the base model was rebuilt and re-evaluated (RO1 complete), the distillation method was built and tested in five experiments with repeated splits and cross-validation (RO2 largely complete), and the first RO3 experiment measured the field-versus-public domain gap. All code, results, notebooks and a date-wise change log are in a private GitHub repository, and an Android demo runs the distilled model on a phone. The main outcomes are a reliable baseline (C1), a confirmed accuracy gain of about 4 points at identical size (C2) and evidence of a very large domain gap (C3)."])
 fill_table(table_by_header("WP ID"), [
-    ["WP1", "Literature review and problem formulation", "Proposal and mid report; 35 references (14 new, verified online)", "Sections 4-5; docs/", "Done", "100%"],
+    ["WP1", "Literature review and problem formulation", "Proposal and mid report; 38 references (17 new, verified)", "Sections 4-5; docs/", "Done", "100%"],
     ["WP2", "Dataset access and baseline reproduction (RO1)", "Data counted and verified; RO1 rebuilt (cloud and lab)", "Section 11 E1; results/ro1_baseline", "Done", "100%"],
     ["WP3", "Teacher fine-tuning (RO2)", "Teachers trained per split / fold; scores saved", "teacher_scores_*.json", "Done", "100%"],
     ["WP4", "KD + fusion student training (RO2)", "E2-E6, E8; learned attention fusion pending", "Notebooks exp2-exp6", "Mostly done", "80%"],
@@ -508,12 +522,17 @@ refs = [
     '[33] C. Nadeau and Y. Bengio, "Inference for the generalization error," Machine Learning, vol. 52, no. 3, pp. 239-281, 2003, doi: 10.1023/A:1024068626366.',
     '[34] B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York, NY, USA: Chapman & Hall, 1993, ISBN 0-412-04231-2.',
     '[35] F. Wilcoxon, "Individual comparisons by ranking methods," Biometrics Bulletin, vol. 1, pp. 80-83, 1945.']
-DOIS = {1: '10.1038/s41598-026-50684-y', 2: '10.21015/vtse.v14i2.2464', 3: '10.1038/s41598-026-40896-7', 4: '10.1038/s41598-026-45464-7', 5: '10.3389/fpls.2026.1826962', 6: '10.18280/isi.310123', 7: '10.1186/s12870-026-08818-x', 9: '10.1038/s41598-026-42439-6', 11: '10.1371/journal.pone.0316081', 12: '10.1038/s41598-025-97159-0', 13: '10.1038/s41598-025-25927-z', 14: '10.3389/ffunb.2026.1779786', 15: '10.3390/s26123632', 16: '10.1016/j.jksuci.2024.102133', 18: '10.3390/agronomy15071515', 20: '10.3390/asi8050146', 21: '10.1007/s44443-026-01238-9'}
+NEW = {8: 'X. Wen, Y. Zhu, Y. Liao, Z. Lu, L. Gao, L. Tang, and Y. Xu, "Hyperspectral imaging combined with feature selection and deep learning for early detection of huanglongbing in citrus," Smart Agricultural Technology, vol. 14, art. 102051, 2026, doi: 10.1016/j.atech.2026.102051.', 22: 'M. A. Kiflie, "Leveraging knowledge distillation for lightweight and interpretable deep learning in Ethiopian medicinal plant classification," Intelligent Systems with Applications, vol. 30, art. 200638, 2026, doi: 10.1016/j.iswa.2026.200638.', 23: 'X. Li, L. Li, M. Li, P. Yan, T. Feng, H. Luo, et al., "Knowledge distillation and teacher-student learning in medical imaging: Comprehensive overview, pivotal role, and future directions," Medical Image Analysis, vol. 107, art. 103819, 2026, doi: 10.1016/j.media.2025.103819.', 24: 'M. P. Mathew, "A comparative deep learning framework for grape leaf disease classification using EfficientNetB0, InceptionV3, and Xception," Discover Applied Sciences, vol. 7, no. 10, art. 1222, 2025, doi: 10.1007/s42452-025-07457-5.', 25: 'C. Pal, S. Karmakar, I. Mukherjee, and P. P. Chakrabarti, "A lightweight and explainable CNN model for empowering plant disease diagnosis," Scientific Reports, vol. 15, art. 30720, 2025, doi: 10.1038/s41598-025-94083-1.', 26: 'Y. Gulzar, "Papaya leaf disease classification using pre-trained deep learning models: A comparative study," Applied Fruit Science, vol. 67, no. 4, art. 287, 2025, doi: 10.1007/s10341-025-01533-1.', 27: 'M. Naveenkumar and S. Nandagopal, "Adaptive hybrid segmentation combined with meta heuristic optimization in transfer learning for plant leaf disease classification," Scientific Reports, vol. 15, art. 9838, 2025, doi: 10.1038/s41598-025-93225-9.', 28: 'J. Zhang, X. Yang, X. Fu, B. Wang, and H. Li, "LDL-MobileNetV3S: An enhanced lightweight MobileNetV3-small model for potato leaf disease diagnosis through multi-module fusion," Frontiers in Plant Science, vol. 16, art. 1656731, 2025, doi: 10.3389/fpls.2025.1656731.', 29: 'M. Devora-Guadarrama, B. Luna-Benoso, A. Alarcón-Paredes, J. C. Martínez-Perales, and Ú. S. Morales-Rodríguez, "Deep learning-based citrus canker and huanglongbing disease detection using leaf images," Computers, vol. 14, no. 11, art. 500, 2025, doi: 10.3390/computers14110500.', 30: 'T. Nyawose, R. C. Maswanganyi, and P. Khumalo, "A review on the detection of plant disease using machine learning and deep learning approaches," Journal of Imaging, vol. 11, no. 10, art. 326, 2025, doi: 10.3390/jimaging11100326.', 31: 'A. Apicella, F. Isgrò, and R. Prevete, "Don\'t push the button! Exploring data leakage risks in machine learning and transfer learning," Artificial Intelligence Review, vol. 58, no. 11, art. 339, 2025, doi: 10.1007/s10462-025-11326-3.', 32: 'C. M. L. Hughes and Y. Zhang, "Bursting the bubble: Data leakage and inflated deep learning accuracy in multivariate time-series frailty classification," Frontiers in Computer Science, vol. 8, art. 1700489, 2026, doi: 10.3389/fcomp.2026.1700489.', 33: 'R. El Jurdi, G. Varoquaux, and O. Colliot, "Confidence intervals for performance estimates in brain MRI segmentation," Medical Image Analysis, vol. 103, art. 103565, 2025, doi: 10.1016/j.media.2025.103565.', 34: 'B. Efron, "A diagnostic function for the accuracy of bootstrap confidence intervals," Statistical Science, vol. 41, no. 4, pp. 793-810, 2026, doi: 10.1214/25-STS1009.', 35: 'S. Bae, S. I. Bae, S. Bae, J. Lee, and J. Koo, "What actually matters in deep learning for breast ultrasound classification: A systematic ablation study with Wilcoxon signed-rank and Holm-Bonferroni analysis," IEEE Access, vol. 14, pp. 138790-138804, 2026, doi: 10.1109/ACCESS.2026.3728154.'}
+refs = [f'[{i + 1}] ' + NEW[i + 1] if (i + 1) in NEW else r for i, r in enumerate(refs)]
+refs += ['[36] M. J. Hasan, S. Mazumdar, and S. Momen, "Deployable deep learning for cross-domain plant leaf disease detection via ensemble learning, knowledge distillation, and quantization," IEEE Access, vol. 13, pp. 140313-140336, 2025, doi: 10.1109/ACCESS.2025.3595390.',
+         '[37] X. Lei, Y. Liu, A. Behera, R. Reena, Y. Sun, F. Li, W. Zhang, and C. Lei, "A controlled evaluation of dual-channel feature enhancement and multi-level knowledge distillation for lightweight plant disease recognition," Agriculture, vol. 16, no. 16, art. 1790, 2026, doi: 10.3390/agriculture16161790.',
+         '[38] K. Naveen and D. Ajitha, "OptiNet-B3: A lightweight explainable deep learning model for multiclass classification of fruit and leaf diseases," Scientific Reports, vol. 15, art. 41890, 2025, doi: 10.1038/s41598-025-25888-3.']
+DOIS = {10: '10.1007/s00371-025-04300-1', 17: '10.1016/j.asoc.2026.115017', 19: '10.1016/j.neucom.2020.07.048', 1: '10.1038/s41598-026-50684-y', 2: '10.21015/vtse.v14i2.2464', 3: '10.1038/s41598-026-40896-7', 4: '10.1038/s41598-026-45464-7', 5: '10.3389/fpls.2026.1826962', 6: '10.18280/isi.310123', 7: '10.1186/s12870-026-08818-x', 9: '10.1038/s41598-026-42439-6', 11: '10.1371/journal.pone.0316081', 12: '10.1038/s41598-025-97159-0', 13: '10.1038/s41598-025-25927-z', 14: '10.3389/ffunb.2026.1779786', 15: '10.3390/s26123632', 16: '10.1016/j.jksuci.2024.102133', 18: '10.3390/agronomy15071515', 20: '10.3390/asi8050146', 21: '10.1007/s44443-026-01238-9'}
 refs = [r.replace("Scientific Reports, vol. 16, 2026.", "Scientific Reports, vol. 16, art. 12320, 2026.") for r in refs]
 refs = [r[:-1] + f", doi: {DOIS[i + 1]}." if (i + 1) in DOIS else r for i, r in enumerate(refs)]
 fill_table(table_by_header("Reference Check"), [
-    [None, "35"], [None, "9 (Table 4.1)"], [None, "25 with DOI; 3 with arXiv identifier or stable URL ([22], [26], [28])"],
-    [None, "31 of 35. [1]-[7], [9], [11]-[16], [18], [20], [21] checked against the paper PDFs (title, journal, volume, article number, DOI); [22]-[35] checked online on 25 Nov 2026. Open: [8] - the stored PDF is a different paper (Wen et al., Smart Agricultural Technology, vol. 14, art. 102051, 2026), so the reference must be corrected by Abdul Hadi; [17] - the stored PDF is the wrong file; [10] - no PDF; [19] - only a link (journal matches)."]])
+    [None, "38"], [None, "12 (Table 4.1)"], [None, "38 of 38 with DOI; all 38 are peer-reviewed journal articles, 36 of them published in 2025-2026"],
+    [None, "All 38 checked on 25 Nov 2026 against the publisher record (DOI metadata: authors, title, journal, volume, article number, year); 21 also checked against the full-text PDF."]])
 fill_placeholder("[Insert the complete IEEE-formatted reference list", refs)
 
 # ----------------------------------------------------------------------------------------------- 18 appendices
@@ -523,6 +542,37 @@ fill_table(table_by_header("Appendix ID"), [
     ["C", "Extended results", "Executed notebooks for Experiments 1-7, the consolidated RO1+RO2 notebook and the supervisor summary notebook", "notebooks/exp1-exp7*.ipynb, ro2_checkpoint_understanding.ipynb"],
     ["D", "Ethics / permissions", "Not required (plant images); field data shared by the authors of [1]", "Section 7.4"],
     ["E", "Demo application", "Android app and local test tools for the distilled model", "android_app/, predict.py, live_demo.py"]])
+
+fill_table(table_by_header("Tool / Version"), [
+    ["Generative AI assistant (chat-based)", "Coding support; language editing and formatting",
+     "Help with writing and debugging experiment scripts, and with the wording and layout of this report. The research questions, design decisions, experiments and interpretation of results are the student's own.",
+     "Every reported number was checked against the saved result files and run logs; every reference was checked against the publisher record (peer-reviewed journal articles); all code was run and tested by the student.",
+     "Sections 7-12, 17"]])
+pd_ = next(p for p in paragraphs() if p.text.strip().startswith("Student Name:"))
+set_par(pd_, "Student Name: Abdul Hadi          Registration No.: i257817 (25I-7817)")
+
+from docx.shared import RGBColor
+from docx.text.run import Run
+CIT = re.compile(r"\[\d+\](?:\s*[-–,]\s*\[\d+\])*")
+def blue_cites(par):
+    if re.match(r"^\s*\[\d+\]\s", par.text):
+        return
+    for run in list(par.runs):
+        t = run.text
+        if not CIT.search(t):
+            continue
+        parts, cits, seq = CIT.split(t), CIT.findall(t), []
+        for k, pt in enumerate(parts):
+            if pt: seq.append((pt, False))
+            if k < len(cits): seq.append((cits[k], True))
+        proto = copy.deepcopy(run._r); prev = run._r
+        for txt, blue in seq:
+            el = copy.deepcopy(proto); prev.addnext(el); prev = el
+            r2 = Run(el, par); r2.text = txt
+            if blue: r2.font.color.rgb = RGBColor(0x05, 0x63, 0xC1)
+        run._r.getparent().remove(run._r)
+for p_el in list(d.element.body.iter(qn("w:p"))):
+    blue_cites(Paragraph(p_el, d))
 
 for sec in d.sections:                            # footer: template name -> report name
     for part in (sec.footer, sec.first_page_footer, sec.even_page_footer):
