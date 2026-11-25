@@ -107,6 +107,20 @@ for citrus fruit disease classification.
   (student validation 95.6 % vs control 92.7 %, test 84.9 % vs 84.1 %). How the epoch is chosen changes the conclusion.
 - Notebook: `notebooks/exp6_ro2_cv_confirmation.ipynb`.
 
+## 24 to 25 Nov 2026: Experiment 7 (RO3): field versus public data
+
+- Change: the first test of domain shift. Only the classes in both datasets (blackspot, canker, healthy; field 154, public
+  1,165 photos). Models trained on public only, field only, or both; with and without distillation. No public photo is a
+  near-copy of a field photo. Main checkpoint fixed in advance: best validation loss.
+- Result (`results/ro2_kd/v9_ro3_domain/field_comparisons.csv`):
+  - **Very large domain gap:** trained on public photos, 38.0 % on field photos (chance 33 %); trained on field photos,
+    91.6 %. The other way round, field-trained models reach 34.4 % on public photos. The public-trained model calls most
+    field blackspot photos "healthy".
+  - Distillation does **not** bridge the gap (-1.3 points, interval includes 0).
+  - Adding the public photos does **not** improve field accuracy (+1.6, interval includes 0) or field Canker (-2.9).
+  - One model trained on both datasets works on both (93.2 % field, 94.8 % public).
+- Notebook: `notebooks/exp7_ro3_field_vs_public.ipynb`.
+
 ---
 
 ## Summary: base paper versus this work so far
@@ -117,4 +131,5 @@ for citrus fruit disease classification.
 | Evaluation | one split, best validation epoch | leak-free split, held-out test, several seeds, 10 random splits, paired intervals, decision rules fixed before each run |
 | Model | AgriVision-L5 trained on labels | same AgriVision-L5 (same size and speed) taught by three teachers |
 | Field gain from distillation | – | +3.67 points (10 of 10 splits); soft labels alone +5.33; confirmed +4.41 with cross-validation (best-validation-loss rule only) |
+| Cross-dataset (RO3) | reports 94.70 % on the public set as a second dataset | public and field photos are not interchangeable: 38 % field accuracy from public training, 34 % the other way |
 | Limits found | – | Canker improvement not yet shown; public set 1,722 of 2,014 images with 22 % near-duplicate test images; latency only on a lab CPU |

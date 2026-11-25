@@ -75,9 +75,11 @@ The APK and the `.tflite` file are not in the repository (model weights stay loc
 | `notebooks/exp3_ro2_weighted_fusion.ipynb` | Experiment 3: equal versus validation-weighted versus per-image teacher weights |
 | `notebooks/exp4_ro2_repeated_splits.ipynb` | Experiment 4: control versus 3-teacher student over 10 random field splits |
 | `notebooks/exp5_ro2_loss_ablation.ipynb` | Experiment 5: which loss term helps (soft labels only, features only) over the same 10 field splits |
+| `notebooks/exp6_ro2_cv_confirmation.ipynb` | Experiment 6: confirmation with repeated 5-fold cross-validation, new seeds, every photo tested |
+| `notebooks/exp7_ro3_field_vs_public.ipynb` | Experiment 7 (RO3): models trained on public, field or both, tested on both domains |
 
 Every notebook starts with a results summary and has a short note before each cell. The training scripts are
-`notebooks/ro2_run.py` (Experiment 1) and `notebooks/ro2_run_v4.py` to `ro2_run_v7.py` (Experiments 2 to 5).
+`notebooks/ro2_run.py` (Experiment 1) and `notebooks/ro2_run_v4.py` to `ro2_run_v8.py` (Experiments 2 to 6) and `notebooks/ro3_run_v9.py` (Experiment 7).
 
 ## Results and logs
 
