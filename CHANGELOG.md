@@ -121,6 +121,21 @@ for citrus fruit disease classification.
   - One model trained on both datasets works on both (93.2 % field, 94.8 % public).
 - Notebook: `notebooks/exp7_ro3_field_vs_public.ipynb`.
 
+## 25 Nov 2026: Experiment 8 (small-model baselines); Thesis 1 final report and presentation
+
+- **Experiment 8:** MobileNetV3-Small and EfficientNet-B0 trained on the same cross-validation folds as Experiment 6
+  (`results/ro2_kd/v10_small_baselines/accuracy_by_model.csv`). Accuracy per photo: EfficientNet-B0 91.35 %,
+  MobileNetV3-Small 90.81 %, distilled AgriVision-L5 88.83 %, AgriVision-L5 without teachers 84.41 %. The distilled model
+  is 2.0 to 2.5 points lower (rule "as good as" fixed before the run: not met) but 4.5x / 20x smaller and 2x / 4x faster
+  on the lab CPU (0.79 / 3.59 / 15.47 MB; 49 / 101 / 211 ms).
+- **Thesis 1 final report and presentation** (`docs/`), filled from the department templates, with the design choices
+  and their references, a side-by-side comparison with the base paper, the metrics that improved and the fairness
+  controls. The presentation includes charts and diagrams (`docs/deck_figures/`, made by `logs/make_deck_figures.py`).
+- **Literature check:** no published work re-evaluates AgriVision-L5, distils several teachers into it for citrus
+  fruit, or tests field versus public citrus photos. The closest work (ensemble distillation for tomato leaves; a
+  controlled distillation study on leaf benchmarks; single-teacher distillation including orange fruit) is now
+  reviewed. 38 references, all journal articles with DOI, 36 from 2025-2026.
+
 ---
 
 ## Summary: base paper versus this work so far

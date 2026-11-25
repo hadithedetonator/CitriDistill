@@ -15,3 +15,6 @@ __pycache__/
 *.apk
 *.tflite
 dist/
+
+# Reference PDFs (publisher copies; kept local)
+literature/

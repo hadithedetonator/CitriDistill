@@ -1,0 +1,5 @@
+model,runs per photo,accuracy %,recall blackspot,recall canker,recall dieback,recall healthy
+EfficientNetB0,6-6,91.35,95.1,90.1,95.2,80.6
+MobileNetV3Small,6-6,90.81,94.5,95.2,80.1,82.6
+AgriVision-L5 distilled,6-6,88.83,93.2,87.7,88.2,81.9
+AgriVision-L5 (labels only),6-6,84.41,88.3,84.8,83.9,74.3
