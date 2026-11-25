@@ -1,0 +1,1035 @@
+=== START 2026-11-24 10:09:25 ===
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit public_only (public_only): train 815 (augmented 1630), val 175, field test 154, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795496971.680949 1457434 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17927 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795496979.550382 1457655 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.971  [2.5 min]
+  InceptionV3: field test acc=0.4416  public test acc=0.9543
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 10:12:32.142846: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:12:32.239217: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:12:36.063821: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:12:36.160613: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:12:36.256807: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:12:40.117770: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:12:40.214680: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:12:42.763501: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:12:42.860266: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.954  [1.6 min]
+WARNING:tensorflow:5 out of the last 58 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x779994397920> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 10:14:08.865475: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:08.961954: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:15.036325: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:15.133417: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:15.230016: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: field test acc=0.3896  public test acc=0.9600
+2026-11-24 10:14:30.674686: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:30.819253: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:31.412987: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:31.603795: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:45.990102: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:46.134787: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:46.749514: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:14:46.940579: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:15:33.357162: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:15:33.501791: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:15:34.123135: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:15:34.314023: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.966  [3.5 min]
+WARNING:tensorflow:5 out of the last 58 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x779a28ab3a60> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 10:17:52.961318: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:17:53.111737: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:17:54.109084: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:17:54.308085: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:18:05.149784: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:18:05.302045: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:18:06.435752: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 10:18:06.636958: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=0.5909  public test acc=0.9657
+  [public_only control ] seed=11 | best_val_loss: ep127 field=0.383 public=0.954 best_val_acc: ep133 field=0.364 public=0.937 [11.6 min]
+  [public_only control ] seed=23 | best_val_loss: ep146 field=0.377 public=0.949 best_val_acc: ep129 field=0.442 public=0.931 [11.5 min]
+  [public_only kd_only ] seed=11 | best_val_loss: ep103 field=0.364 public=0.960 best_val_acc: ep103 field=0.364 public=0.960 [11.8 min]
+  [public_only kd_only ] seed=23 | best_val_loss: ep120 field=0.370 public=0.954 best_val_acc: ep81 field=0.325 public=0.954 [11.8 min]
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:641: RuntimeWarning: Mean of empty slice
+  means = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(axis=1)
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:642: RuntimeWarning: Mean of empty slice
+  return float(d.mean()), float(np.percentile(means, 50 * (1 - conf))), float(np.percentile(means, 50 * (1 + conf)))
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:719: RuntimeWarning: Mean of empty slice
+  return {"a_acc": 100 * a[mask].mean(), "b_acc": 100 * b[mask].mean(), "gain": m, "ci_low": lo, "ci_high": hi, "images": int(mask.sum())}
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc public_only control 93.43  0.4     2
+ best_val_acc public_only kd_only 95.71  0.4     2
+best_val_loss public_only control 95.14  0.4     2
+best_val_loss public_only kd_only 95.71  0.4     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': True, 'Q3 adding public data helps field Canker': True, 'Q4 distillation helps when mixed': True}
+DONE
+unit public_only process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit field_f0 (field_only): train 100 (augmented 900), val 23, field test 31, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795500309.002603 1548174 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17866 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795500316.690194 1548354 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.8 min]
+  InceptionV3: field test acc=1.0000  public test acc=0.4571
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 11:07:23.013974: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:07:23.110625: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:07:25.715223: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:07:25.811698: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:07:29.516288: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:07:29.612885: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.913  [0.9 min]
+2026-11-24 11:08:16.013056: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:16.110175: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:19.470364: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:19.567305: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 32 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x709b983db240> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 11:08:21.972614: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:22.069532: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x709bd4e52d40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.9677  public test acc=0.5714
+2026-11-24 11:08:36.287347: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:36.426778: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:36.846551: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:37.030901: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:43.172443: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:43.320843: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:44.366927: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:08:44.563268: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:09:22.955285: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:09:23.094565: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:09:23.515085: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:09:23.698553: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [1.8 min]
+2026-11-24 11:10:21.252532: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:10:21.404879: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:10:22.527747: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:10:22.730514: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:10:37.555008: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:10:37.699588: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:10:38.317653: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:10:38.508683: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=1.0000  public test acc=0.6057
+  [field_f0 control ] seed=11 | best_val_loss: ep143 field=0.935 public=0.217 best_val_acc: ep66 field=0.774 public=0.211 [6.4 min]
+  [field_f0 control ] seed=23 | best_val_loss: ep102 field=0.774 public=0.343 best_val_acc: ep81 field=0.806 public=0.331 [6.4 min]
+  [field_f0 kd_only ] seed=11 | best_val_loss: ep146 field=0.871 public=0.337 best_val_acc: ep53 field=0.839 public=0.343 [6.5 min]
+  [field_f0 kd_only ] seed=23 | best_val_loss: ep109 field=0.935 public=0.383 best_val_acc: ep99 field=0.935 public=0.457 [6.5 min]
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:641: RuntimeWarning: Mean of empty slice
+  means = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(axis=1)
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:642: RuntimeWarning: Mean of empty slice
+  return float(d.mean()), float(np.percentile(means, 50 * (1 - conf))), float(np.percentile(means, 50 * (1 + conf)))
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:719: RuntimeWarning: Mean of empty slice
+  return {"a_acc": 100 * a[mask].mean(), "b_acc": 100 * b[mask].mean(), "gain": m, "ci_low": lo, "ci_high": hi, "images": int(mask.sum())}
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all      31 85.48 29.03 56.45   38.71    72.58        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      13 92.31 57.69 34.62    7.69    61.54        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                           extra: field-only, soft labels minus control    all      31 90.32 85.48  4.84   -3.23    12.90       False
+best_val_loss                           extra: field-only, soft labels minus control canker      13 88.46 92.31 -3.85  -15.38     7.69       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 27.14 8.49     2
+ best_val_acc  field_only kd_only 40.00 8.08     2
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 28.00 8.89     2
+best_val_loss  field_only kd_only 36.00 3.23     2
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': True, 'Q3 adding public data helps field Canker': True, 'Q4 distillation helps when mixed': True}
+DONE
+unit field_f0 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit field_f1 (field_only): train 100 (augmented 900), val 23, field test 31, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795502212.781951 1631973 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17867 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795502220.394585 1632153 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.870  [1.5 min]
+  InceptionV3: field test acc=0.9677  public test acc=0.3943
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 11:38:51.963380: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:38:52.059816: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:38:54.569748: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:38:54.665734: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:38:58.472357: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:38:58.568911: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.870  [0.9 min]
+2026-11-24 11:39:45.136252: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:39:45.233137: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:39:48.536698: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:39:48.633742: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 32 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x756e6c7db240> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 11:39:51.031146: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:39:51.127875: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x756ea4e4ad40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.8387  public test acc=0.5771
+2026-11-24 11:39:58.901059: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:39:59.042254: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:39:59.462252: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:39:59.646505: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:40:12.255021: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:40:12.403416: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:40:13.465264: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:40:13.661771: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:40:50.993133: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:40:51.132124: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:40:51.552050: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:40:51.735598: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.3 min]
+2026-11-24 11:42:20.366859: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:42:20.519557: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:42:21.666382: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:42:21.868359: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:42:36.182900: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:42:36.328105: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:42:36.946347: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 11:42:37.137969: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=1.0000  public test acc=0.6457
+  [field_f1 control ] seed=11 | best_val_loss: ep138 field=0.935 public=0.377 best_val_acc: ep138 field=0.935 public=0.377 [6.4 min]
+  [field_f1 control ] seed=23 | best_val_loss: ep128 field=0.935 public=0.291 best_val_acc: ep149 field=0.903 public=0.211 [6.3 min]
+  [field_f1 kd_only ] seed=11 | best_val_loss: ep119 field=0.903 public=0.297 best_val_acc: ep50 field=0.871 public=0.360 [6.5 min]
+  [field_f1 kd_only ] seed=23 | best_val_loss: ep138 field=0.935 public=0.429 best_val_acc: ep89 field=0.968 public=0.349 [6.5 min]
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:641: RuntimeWarning: Mean of empty slice
+  means = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(axis=1)
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:642: RuntimeWarning: Mean of empty slice
+  return float(d.mean()), float(np.percentile(means, 50 * (1 - conf))), float(np.percentile(means, 50 * (1 + conf)))
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:719: RuntimeWarning: Mean of empty slice
+  return {"a_acc": 100 * a[mask].mean(), "b_acc": 100 * b[mask].mean(), "gain": m, "ci_low": lo, "ci_high": hi, "images": int(mask.sum())}
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all      62 89.52 32.26 57.26   44.35    69.35        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      27 96.30 53.70 42.59   24.07    61.11        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                           extra: field-only, soft labels minus control    all      62 91.13 89.52  1.61   -4.84     7.26       False
+best_val_loss                           extra: field-only, soft labels minus control canker      27 88.89 96.30 -7.41  -18.52     1.85       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 28.29 8.46     4
+ best_val_acc  field_only kd_only 37.71 5.38     4
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 30.71 6.96     4
+best_val_loss  field_only kd_only 36.14 5.68     4
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': True, 'Q3 adding public data helps field Canker': True, 'Q4 distillation helps when mixed': True}
+DONE
+unit field_f1 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit field_f2 (field_only): train 100 (augmented 900), val 23, field test 31, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795504127.124725 1715948 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17870 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795504134.788684 1716129 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.957  [1.8 min]
+  InceptionV3: field test acc=0.9355  public test acc=0.3657
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 12:10:59.898313: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:10:59.994797: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:11:03.029521: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:11:03.125526: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:11:06.426600: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:11:06.522916: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.957  [0.9 min]
+2026-11-24 12:11:52.394178: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:11:52.491052: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:11:55.860239: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:11:55.957181: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 32 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71b75eef7240> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 12:11:58.340009: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:11:58.436712: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71b7e4e66d40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.8710  public test acc=0.5829
+2026-11-24 12:12:11.569685: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:11.709281: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:12.128807: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:12.312655: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:19.589507: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:19.738131: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:20.785817: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:20.982123: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:52.564547: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:52.703732: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:53.123766: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:12:53.307281: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.1 min]
+2026-11-24 12:14:13.272653: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:14:13.425275: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:14:14.567432: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:14:14.769661: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:14:29.342101: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:14:29.487199: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:14:30.108371: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:14:30.300438: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=0.9677  public test acc=0.6286
+  [field_f2 control ] seed=11 | best_val_loss: ep139 field=0.968 public=0.429 best_val_acc: ep139 field=0.968 public=0.429 [6.4 min]
+  [field_f2 control ] seed=23 | best_val_loss: ep127 field=0.935 public=0.400 best_val_acc: ep57 field=0.871 public=0.440 [6.3 min]
+  [field_f2 kd_only ] seed=11 | best_val_loss: ep108 field=0.935 public=0.257 best_val_acc: ep81 field=0.903 public=0.440 [6.5 min]
+  [field_f2 kd_only ] seed=23 | best_val_loss: ep102 field=0.903 public=0.291 best_val_acc: ep50 field=0.871 public=0.417 [6.5 min]
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:641: RuntimeWarning: Mean of empty slice
+  means = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(axis=1)
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:642: RuntimeWarning: Mean of empty slice
+  return float(d.mean()), float(np.percentile(means, 50 * (1 - conf))), float(np.percentile(means, 50 * (1 + conf)))
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:719: RuntimeWarning: Mean of empty slice
+  return {"a_acc": 100 * a[mask].mean(), "b_acc": 100 * b[mask].mean(), "gain": m, "ci_low": lo, "ci_high": hi, "images": int(mask.sum())}
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all      93 91.40 36.02 55.38   45.16    65.59        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      41 96.34 63.41 32.93   19.51    47.56        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                           extra: field-only, soft labels minus control    all      93 91.40 91.40  0.00   -4.30     4.30       False
+best_val_loss                           extra: field-only, soft labels minus control canker      41 89.02 96.34 -7.32  -14.63     0.00       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean   std  size
+ best_val_acc  field_only control 33.33 10.21     6
+ best_val_acc  field_only kd_only 39.43  4.99     6
+ best_val_acc public_only control 93.43  0.40     2
+ best_val_acc public_only kd_only 95.71  0.40     2
+best_val_loss  field_only control 34.29  7.78     6
+best_val_loss  field_only kd_only 33.24  6.39     6
+best_val_loss public_only control 95.14  0.40     2
+best_val_loss public_only kd_only 95.71  0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': True, 'Q3 adding public data helps field Canker': True, 'Q4 distillation helps when mixed': True}
+DONE
+unit field_f2 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit field_f3 (field_only): train 100 (augmented 900), val 23, field test 31, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795506041.967762 1802013 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17914 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795506049.619700 1802192 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.8 min]
+  InceptionV3: field test acc=0.9032  public test acc=0.4857
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 12:42:54.536966: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:42:54.633224: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:42:57.573701: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:42:57.670314: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:43:01.038780: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:43:01.135137: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.913  [0.9 min]
+2026-11-24 12:43:47.002410: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:43:47.098943: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:43:50.761694: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:43:50.860312: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 32 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7ba69013b240> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 12:43:53.438605: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:43:53.537275: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:43:53.635515: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7ba6c0e96d40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.7419  public test acc=0.6000
+2026-11-24 12:44:08.504003: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:08.649548: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:09.082539: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:09.266172: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:15.176887: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:15.325042: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:16.249475: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:16.445532: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:51.011594: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:51.150626: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:51.571137: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:44:51.754496: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.4 min]
+2026-11-24 12:46:31.501766: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:46:31.654532: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:46:32.952120: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:46:33.155860: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:46:47.548071: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:46:47.693288: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:46:48.312077: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 12:46:48.503875: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=0.8710  public test acc=0.7314
+  [field_f3 control ] seed=11 | best_val_loss: ep79 field=0.903 public=0.343 best_val_acc: ep30 field=0.774 public=0.263 [6.4 min]
+  [field_f3 control ] seed=23 | best_val_loss: ep114 field=0.839 public=0.371 best_val_acc: ep79 field=0.871 public=0.223 [6.4 min]
+  [field_f3 kd_only ] seed=11 | best_val_loss: ep130 field=0.935 public=0.343 best_val_acc: ep130 field=0.935 public=0.343 [6.5 min]
+  [field_f3 kd_only ] seed=23 | best_val_loss: ep77 field=0.903 public=0.526 best_val_acc: ep79 field=0.903 public=0.280 [6.5 min]
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:641: RuntimeWarning: Mean of empty slice
+  means = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(axis=1)
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:642: RuntimeWarning: Mean of empty slice
+  return float(d.mean()), float(np.percentile(means, 50 * (1 - conf))), float(np.percentile(means, 50 * (1 + conf)))
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:719: RuntimeWarning: Mean of empty slice
+  return {"a_acc": 100 * a[mask].mean(), "b_acc": 100 * b[mask].mean(), "gain": m, "ci_low": lo, "ci_high": hi, "images": int(mask.sum())}
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all     124 90.32 35.89 54.44   45.56    63.31        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      55 97.27 65.45 31.82   20.00    43.64        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                           extra: field-only, soft labels minus control    all     124 91.53 90.32  1.21   -2.42     4.44       False
+best_val_loss                           extra: field-only, soft labels minus control canker      55 91.82 97.27 -5.45  -10.91    -0.91       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 31.07 9.65     8
+ best_val_acc  field_only kd_only 37.36 5.95     8
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 34.64 6.65     8
+best_val_loss  field_only kd_only 35.79 8.68     8
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': True, 'Q3 adding public data helps field Canker': True, 'Q4 distillation helps when mixed': True}
+DONE
+unit field_f3 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit field_f4 (field_only): train 101 (augmented 909), val 23, field test 30, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795507980.911331 1888846 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17843 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795507988.564009 1889040 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.957  [1.8 min]
+  InceptionV3: field test acc=0.9667  public test acc=0.4229
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 13:15:14.800796: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:15:14.897129: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:15:18.043491: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:15:18.139879: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:15:21.585086: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:15:21.681557: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.913  [0.9 min]
+2026-11-24 13:16:07.440185: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:07.536790: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:10.924464: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:11.021333: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 32 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7b7b6472b240> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 13:16:13.414037: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:13.510588: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 38 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7b7bb0e9ed40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.9333  public test acc=0.5486
+2026-11-24 13:16:28.920856: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:29.064629: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:29.655697: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:29.845250: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:36.551701: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:36.700189: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:37.747849: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:16:37.944588: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:17:12.505810: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:17:12.649809: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:17:13.224241: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:17:13.414168: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [2.6 min]
+2026-11-24 13:18:58.876575: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:18:59.028955: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:19:00.127869: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:19:00.329235: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:19:14.906063: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:19:15.051285: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:19:15.688978: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:19:15.881141: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=0.9667  public test acc=0.7200
+  [field_f4 control ] seed=11 | best_val_loss: ep147 field=1.000 public=0.234 best_val_acc: ep111 field=0.933 public=0.240 [6.6 min]
+  [field_f4 control ] seed=23 | best_val_loss: ep123 field=0.933 public=0.434 best_val_acc: ep40 field=0.933 public=0.291 [6.5 min]
+  [field_f4 kd_only ] seed=11 | best_val_loss: ep150 field=0.967 public=0.343 best_val_acc: ep137 field=0.967 public=0.263 [6.7 min]
+  [field_f4 kd_only ] seed=23 | best_val_loss: ep147 field=0.933 public=0.394 best_val_acc: ep67 field=0.967 public=0.474 [6.6 min]
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:641: RuntimeWarning: Mean of empty slice
+  means = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(axis=1)
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:642: RuntimeWarning: Mean of empty slice
+  return float(d.mean()), float(np.percentile(means, 50 * (1 - conf))), float(np.percentile(means, 50 * (1 + conf)))
+/home/i257817/citri_env/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:719: RuntimeWarning: Mean of empty slice
+  return {"a_acc": 100 * a[mask].mean(), "b_acc": 100 * b[mask].mean(), "gain": m, "ci_low": lo, "ci_high": hi, "images": int(mask.sum())}
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all     154 91.56 37.99 53.57   45.78    61.36        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      69 96.38 68.12 28.26   18.12    38.41        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                           extra: field-only, soft labels minus control    all     154 92.21 91.56  0.65   -2.60     3.57       False
+best_val_loss                           extra: field-only, soft labels minus control canker      69 92.75 96.38 -3.62   -8.70     0.72       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 30.17 8.80    10
+ best_val_acc  field_only kd_only 37.26 7.24    10
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 34.40 7.54    10
+best_val_loss  field_only kd_only 36.00 7.76    10
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': True, 'Q3 adding public data helps field Canker': True, 'Q4 distillation helps when mixed': True}
+DONE
+unit field_f4 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit mixed_f0 (mixed): train 915 (augmented 2530), val 23, field test 31, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795509960.030085 1973551 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17842 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795509967.686115 1973743 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=1.000  [3.1 min]
+  InceptionV3: field test acc=0.9355  public test acc=0.9600
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 13:49:36.604623: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:49:36.700776: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:49:40.822458: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:49:40.918618: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:49:44.312479: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:49:44.408869: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=1.000  [2.0 min]
+2026-11-24 13:51:34.333179: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:51:34.429446: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:51:37.740452: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:51:37.836771: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 83 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x791cd5efd620> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 13:51:40.240890: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:51:40.337253: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 89 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x791d8952ad40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.9032  public test acc=0.9543
+2026-11-24 13:51:54.622643: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:51:54.760990: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:51:55.133152: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:51:55.315296: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:52:04.902894: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:52:05.051298: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:52:05.968805: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:52:06.166023: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:53:09.452120: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:53:09.590674: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:53:09.963639: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:53:10.146476: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.957  [3.8 min]
+2026-11-24 13:55:38.834916: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:55:38.987794: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:55:40.245047: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:55:40.448675: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:55:54.747652: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:55:54.893196: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:55:55.513190: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 13:55:55.704931: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=0.9677  public test acc=0.9543
+  [mixed_f0 control ] seed=11 | best_val_loss: ep129 field=0.903 public=0.949 best_val_acc: ep29 field=0.774 public=0.880 [17.4 min]
+  [mixed_f0 control ] seed=23 | best_val_loss: ep129 field=0.903 public=0.926 best_val_acc: ep76 field=0.839 public=0.903 [17.3 min]
+  [mixed_f0 kd_only ] seed=11 | best_val_loss: ep132 field=0.968 public=0.954 best_val_acc: ep132 field=0.968 public=0.954 [17.8 min]
+  [mixed_f0 kd_only ] seed=23 | best_val_loss: ep116 field=0.968 public=0.966 best_val_acc: ep93 field=1.000 public=0.960 [17.8 min]
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all     154 91.56 37.99 53.57   45.78    61.36        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      69 96.38 68.12 28.26   18.12    38.41        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control)    all      31 90.32 85.48  4.84   -4.84    14.52       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control) canker      13 88.46 92.31 -3.85  -15.38     7.69       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control    all      31 96.77 90.32  6.45    0.00    14.52       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control canker      13 96.15 88.46  7.69    0.00    19.23       False
+best_val_loss                      extra: distilled mixed minus distilled field-only    all      31 96.77 90.32  6.45   -1.61    16.13       False
+best_val_loss                      extra: distilled mixed minus distilled field-only canker      13 96.15 88.46  7.69    0.00    23.08       False
+best_val_loss                           extra: field-only, soft labels minus control    all     154 92.21 91.56  0.65   -2.60     3.57       False
+best_val_loss                           extra: field-only, soft labels minus control canker      69 92.75 96.38 -3.62   -8.70     0.72       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 30.17 8.80    10
+ best_val_acc  field_only kd_only 37.26 7.24    10
+ best_val_acc       mixed control 89.14 1.62     2
+ best_val_acc       mixed kd_only 95.71 0.40     2
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 34.40 7.54    10
+best_val_loss  field_only kd_only 36.00 7.76    10
+best_val_loss       mixed control 93.71 1.62     2
+best_val_loss       mixed kd_only 96.00 0.81     2
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': False, 'Q3 adding public data helps field Canker': False, 'Q4 distillation helps when mixed': False}
+DONE
+unit mixed_f0 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit mixed_f1 (mixed): train 915 (augmented 2530), val 23, field test 31, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795514804.478258 2062932 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17842 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795514812.264249 2063106 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.957  [3.1 min]
+  InceptionV3: field test acc=1.0000  public test acc=0.9486
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 15:10:20.809506: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:10:20.905891: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:10:24.057030: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:10:24.153155: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:10:28.758609: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:10:28.855028: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.826  [1.4 min]
+2026-11-24 15:11:44.403737: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:11:44.500163: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:11:47.876399: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:11:47.972860: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 83 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x788ea0efdf80> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 15:11:50.362896: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:11:50.459261: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 89 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x788ea0c02d40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.8387  public test acc=0.8971
+2026-11-24 15:12:04.640808: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:12:04.778916: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:12:05.150294: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:12:05.332142: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:12:15.032172: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:12:15.180576: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:12:16.095803: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:12:16.292608: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:13:11.978174: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:13:12.116736: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:13:12.489839: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:13:12.672638: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.870  [3.4 min]
+2026-11-24 15:15:27.484560: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:15:27.637614: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:15:28.764867: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:15:28.967401: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:15:43.873089: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:15:44.018412: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:15:44.637297: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 15:15:44.829481: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=0.9032  public test acc=0.9486
+  [mixed_f1 control ] seed=11 | best_val_loss: ep52 field=0.871 public=0.926 best_val_acc: ep52 field=0.871 public=0.926 [17.4 min]
+  [mixed_f1 control ] seed=23 | best_val_loss: ep130 field=0.968 public=0.971 best_val_acc: ep18 field=0.710 public=0.891 [17.3 min]
+  [mixed_f1 kd_only ] seed=11 | best_val_loss: ep148 field=0.871 public=0.954 best_val_acc: ep68 field=0.871 public=0.949 [17.8 min]
+  [mixed_f1 kd_only ] seed=23 | best_val_loss: ep86 field=0.903 public=0.960 best_val_acc: ep39 field=0.806 public=0.886 [17.8 min]
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all     154 91.56 37.99 53.57   45.78    61.36        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      69 96.38 68.12 28.26   18.12    38.41        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control)    all      62 91.13 89.52  1.61   -4.84     7.26       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control) canker      27 88.89 96.30 -7.41  -18.52     1.85       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control    all      62 92.74 91.13  1.61   -4.03     7.26       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control canker      27 88.89 88.89  0.00   -9.26     9.26       False
+best_val_loss                      extra: distilled mixed minus distilled field-only    all      62 92.74 91.13  1.61   -3.23     7.26       False
+best_val_loss                      extra: distilled mixed minus distilled field-only canker      27 88.89 88.89  0.00   -7.41     9.26       False
+best_val_loss                           extra: field-only, soft labels minus control    all     154 92.21 91.56  0.65   -2.60     3.57       False
+best_val_loss                           extra: field-only, soft labels minus control canker      69 92.75 96.38 -3.62   -8.70     0.72       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 30.17 8.80    10
+ best_val_acc  field_only kd_only 37.26 7.24    10
+ best_val_acc       mixed control 90.00 1.95     4
+ best_val_acc       mixed kd_only 93.71 3.46     4
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 34.40 7.54    10
+best_val_loss  field_only kd_only 36.00 7.76    10
+best_val_loss       mixed control 94.29 2.19     4
+best_val_loss       mixed kd_only 95.86 0.55     4
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': False, 'Q3 adding public data helps field Canker': False, 'Q4 distillation helps when mixed': False}
+DONE
+unit mixed_f1 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit mixed_f2 (mixed): train 915 (augmented 2530), val 23, field test 31, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795519590.961502 2151198 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17843 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795519598.542607 2151402 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.957  [2.8 min]
+  InceptionV3: field test acc=0.9032  public test acc=0.9486
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 16:29:48.968049: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:29:49.064424: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:29:52.880711: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:29:52.976837: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:29:56.817447: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:29:56.914091: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=1.000  [2.0 min]
+2026-11-24 16:31:46.172813: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:31:46.269296: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:31:49.633468: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:31:49.730093: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 83 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x772226d5d620> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 16:31:52.109367: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:31:52.205700: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 89 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x772244ea6d40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.8710  public test acc=0.9486
+2026-11-24 16:32:08.287754: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:32:08.425706: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:32:08.797416: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:32:08.979478: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:32:16.863011: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:32:17.011932: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:32:18.063002: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:32:18.259813: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:33:14.806306: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:33:14.944841: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:33:15.317324: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:33:15.499893: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [4.8 min]
+2026-11-24 16:36:54.160861: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:36:54.313891: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:36:55.543109: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:36:55.745384: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:37:10.155397: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:37:10.300961: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:37:10.921828: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 16:37:11.114103: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=0.9355  public test acc=0.9657
+  [mixed_f2 control ] seed=11 | best_val_loss: ep144 field=0.935 public=0.931 best_val_acc: ep57 field=0.871 public=0.960 [17.4 min]
+  [mixed_f2 control ] seed=23 | best_val_loss: ep149 field=0.935 public=0.954 best_val_acc: ep48 field=0.871 public=0.886 [17.4 min]
+  [mixed_f2 kd_only ] seed=11 | best_val_loss: ep141 field=1.000 public=0.960 best_val_acc: ep57 field=0.903 public=0.937 [17.8 min]
+  [mixed_f2 kd_only ] seed=23 | best_val_loss: ep76 field=0.935 public=0.960 best_val_acc: ep49 field=0.935 public=0.943 [17.8 min]
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all     154 91.56 37.99 53.57   45.78    61.36        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      69 96.38 68.12 28.26   18.12    38.41        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control)    all      93 91.94 91.40  0.54   -4.84     5.38       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control) canker      41 90.24 96.34 -6.10  -14.63     1.22       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control    all      93 94.09 91.94  2.15   -2.15     6.45       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control canker      41 92.68 90.24  2.44   -4.88     9.76       False
+best_val_loss                      extra: distilled mixed minus distilled field-only    all      93 94.09 91.40  2.69   -1.61     7.53       False
+best_val_loss                      extra: distilled mixed minus distilled field-only canker      41 92.68 89.02  3.66   -3.66    12.20       False
+best_val_loss                           extra: field-only, soft labels minus control    all     154 92.21 91.56  0.65   -2.60     3.57       False
+best_val_loss                           extra: field-only, soft labels minus control canker      69 92.75 96.38 -3.62   -8.70     0.72       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 30.17 8.80    10
+ best_val_acc  field_only kd_only 37.26 7.24    10
+ best_val_acc       mixed control 90.76 3.03     6
+ best_val_acc       mixed kd_only 93.81 2.69     6
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 34.40 7.54    10
+best_val_loss  field_only kd_only 36.00 7.76    10
+best_val_loss       mixed control 94.29 1.84     6
+best_val_loss       mixed kd_only 95.90 0.43     6
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': False, 'Q3 adding public data helps field Canker': False, 'Q4 distillation helps when mixed': False}
+DONE
+unit mixed_f2 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit mixed_f3 (mixed): train 915 (augmented 2530), val 23, field test 31, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795524479.980724 2243918 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17867 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795524487.711731 2244099 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.957  [2.4 min]
+  InceptionV3: field test acc=0.9032  public test acc=0.9486
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 17:50:51.874199: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:50:51.970413: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:50:55.364991: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:50:55.460831: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:50:59.554604: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:50:59.650951: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.870  [1.4 min]
+2026-11-24 17:52:16.249039: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:16.345445: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:19.720460: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:19.816982: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 83 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x71709c4f1f80> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 17:52:22.187872: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:22.284375: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 89 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7171acdf2d40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.8387  public test acc=0.9200
+2026-11-24 17:52:39.259807: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:39.398071: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:39.770199: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:39.952401: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:47.120701: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:47.269095: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:48.185714: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:52:48.382165: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:53:54.604396: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:53:54.742754: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:53:55.114799: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:53:55.296956: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=0.957  [5.5 min]
+2026-11-24 17:58:02.087019: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:58:02.240159: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:58:03.479836: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:58:03.683629: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:58:18.063240: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:58:18.208354: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:58:18.827141: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 17:58:19.019306: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=0.8387  public test acc=0.9657
+  [mixed_f3 control ] seed=11 | best_val_loss: ep109 field=0.935 public=0.960 best_val_acc: ep109 field=0.935 public=0.960 [17.4 min]
+  [mixed_f3 control ] seed=23 | best_val_loss: ep98 field=0.903 public=0.954 best_val_acc: ep48 field=0.677 public=0.914 [17.3 min]
+  [mixed_f3 kd_only ] seed=11 | best_val_loss: ep123 field=0.935 public=0.960 best_val_acc: ep98 field=0.935 public=0.954 [17.8 min]
+  [mixed_f3 kd_only ] seed=23 | best_val_loss: ep109 field=0.935 public=0.954 best_val_acc: ep62 field=0.903 public=0.960 [17.8 min]
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all     154 91.56 37.99 53.57   45.78    61.36        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      69 96.38 68.12 28.26   18.12    38.41        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control)    all     124 91.94 90.32  1.61   -2.82     5.65       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control) canker      55 91.82 97.27 -5.45  -11.82     0.02       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control    all     124 93.95 91.94  2.02   -1.21     5.65       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control canker      55 94.55 91.82  2.73   -2.73     9.09       False
+best_val_loss                      extra: distilled mixed minus distilled field-only    all     124 93.95 91.53  2.42   -0.81     6.05       False
+best_val_loss                      extra: distilled mixed minus distilled field-only canker      55 94.55 91.82  2.73   -2.73     9.09       False
+best_val_loss                           extra: field-only, soft labels minus control    all     154 92.21 91.56  0.65   -2.60     3.57       False
+best_val_loss                           extra: field-only, soft labels minus control canker      69 92.75 96.38 -3.62   -8.70     0.72       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 30.17 8.80    10
+ best_val_acc  field_only kd_only 37.26 7.24    10
+ best_val_acc       mixed control 91.50 3.15     8
+ best_val_acc       mixed kd_only 94.29 2.44     8
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 34.40 7.54    10
+best_val_loss  field_only kd_only 36.00 7.76    10
+best_val_loss       mixed control 94.64 1.70     8
+best_val_loss       mixed kd_only 95.86 0.40     8
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': False, 'Q3 adding public data helps field Canker': False, 'Q4 distillation helps when mixed': False}
+DONE
+unit mixed_f3 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit mixed_f4 (mixed): train 916 (augmented 2539), val 23, field test 30, public test 175; 4 runs to do ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795529348.611380 2332457 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 17868 MB memory:  -> device: 0, name: NVIDIA RTX 4000 Ada Generation, pci bus id: 0000:01:00.0, compute capability: 8.9
+I0000 00:00:1795529356.284067 2332628 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+  InceptionV3: fine-tuned, best val_acc=0.957  [2.7 min]
+  InceptionV3: field test acc=0.9333  public test acc=0.9429
+/home/i257817/Documents/Thesis Implementation/notebooks/ro3_run_v9.py:308: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+2026-11-24 19:12:18.447492: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:12:18.543742: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:12:22.037902: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:12:22.134163: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:12:26.199690: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:12:26.296400: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  MobileNetV2: fine-tuned, best val_acc=0.913  [1.4 min]
+2026-11-24 19:13:42.196331: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:13:42.292785: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:13:45.671055: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:13:45.767682: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:5 out of the last 83 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x761f1d191f80> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+2026-11-24 19:13:48.161479: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:13:48.257746: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+WARNING:tensorflow:6 out of the last 89 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x761f3ceaed40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  MobileNetV2: field test acc=0.8667  public test acc=0.9371
+2026-11-24 19:14:05.693684: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:14:05.836509: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:14:06.388921: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:14:06.577303: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:14:14.997966: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:14:15.146137: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:14:16.073811: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:14:16.269922: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:15:12.962056: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:15:13.105006: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:15:13.640459: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:15:13.829256: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: fine-tuned, best val_acc=1.000  [5.3 min]
+2026-11-24 19:19:19.963874: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:19:20.116251: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:19:21.341662: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:19:21.543721: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:19:36.323097: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:19:36.468383: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:19:37.126034: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+2026-11-24 19:19:37.317794: E external/local_xla/xla/stream_executor/cuda/cuda_timer.cc:86] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  VGG16: field test acc=1.0000  public test acc=0.9600
+  [mixed_f4 control ] seed=11 | best_val_loss: ep127 field=1.000 public=0.949 best_val_acc: ep63 field=0.967 public=0.931 [17.5 min]
+  [mixed_f4 control ] seed=23 | best_val_loss: ep139 field=0.967 public=0.960 best_val_acc: ep78 field=1.000 public=0.937 [17.4 min]
+  [mixed_f4 kd_only ] seed=11 | best_val_loss: ep125 field=0.867 public=0.960 best_val_acc: ep68 field=0.933 public=0.954 [17.9 min]
+  [mixed_f4 kd_only ] seed=23 | best_val_loss: ep143 field=0.933 public=0.960 best_val_acc: ep97 field=0.967 public=0.943 [17.9 min]
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all     154 91.56 37.99 53.57   45.78    61.36        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      69 96.38 68.12 28.26   18.12    38.41        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control)    all     154 93.18 91.56  1.62   -1.95     5.19       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control) canker      69 93.48 96.38 -2.90   -8.70     2.17       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control    all     154 93.18 93.18  0.00   -3.25     3.25       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control canker      69 92.75 93.48 -0.72   -6.52     5.07       False
+best_val_loss                      extra: distilled mixed minus distilled field-only    all     154 93.18 92.21  0.97   -1.95     4.22       False
+best_val_loss                      extra: distilled mixed minus distilled field-only canker      69 92.75 92.75  0.00   -5.07     5.80       False
+best_val_loss                           extra: field-only, soft labels minus control    all     154 92.21 91.56  0.65   -2.60     3.57       False
+best_val_loss                           extra: field-only, soft labels minus control canker      69 92.75 96.38 -3.62   -8.70     0.72       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 30.17 8.80    10
+ best_val_acc  field_only kd_only 37.26 7.24    10
+ best_val_acc       mixed control 91.89 2.90    10
+ best_val_acc       mixed kd_only 94.40 2.19    10
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 34.40 7.54    10
+best_val_loss  field_only kd_only 36.00 7.76    10
+best_val_loss       mixed control 94.80 1.56    10
+best_val_loss       mixed kd_only 95.89 0.36    10
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': False, 'Q3 adding public data helps field Canker': False, 'Q4 distillation helps when mixed': False}
+DONE
+unit mixed_f4 process exit 0
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v9_ro3_domain | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 7 (RO3): shared classes ['blackspot', 'canker', 'healthy']; field 154 photos [61, 69, 24], public 1165 photos [355, 342, 468]
+public split train/val/test 815/175/175; public photos that are near-copies of a field photo: 0 (removed from public training: 0)
+
+=== unit public_only (public_only): train 815 (augmented 1630), val 175, field test 154, public test 175; 0 runs to do ===
+
+=== unit field_f0 (field_only): train 100 (augmented 900), val 23, field test 31, public test 175; 0 runs to do ===
+
+=== unit field_f1 (field_only): train 100 (augmented 900), val 23, field test 31, public test 175; 0 runs to do ===
+
+=== unit field_f2 (field_only): train 100 (augmented 900), val 23, field test 31, public test 175; 0 runs to do ===
+
+=== unit field_f3 (field_only): train 100 (augmented 900), val 23, field test 31, public test 175; 0 runs to do ===
+
+=== unit field_f4 (field_only): train 101 (augmented 909), val 23, field test 30, public test 175; 0 runs to do ===
+
+=== unit mixed_f0 (mixed): train 915 (augmented 2530), val 23, field test 31, public test 175; 0 runs to do ===
+
+=== unit mixed_f1 (mixed): train 915 (augmented 2530), val 23, field test 31, public test 175; 0 runs to do ===
+
+=== unit mixed_f2 (mixed): train 915 (augmented 2530), val 23, field test 31, public test 175; 0 runs to do ===
+
+=== unit mixed_f3 (mixed): train 915 (augmented 2530), val 23, field test 31, public test 175; 0 runs to do ===
+
+=== unit mixed_f4 (mixed): train 916 (augmented 2539), val 23, field test 30, public test 175; 0 runs to do ===
+
+=== field photos, paired per image (best_val_loss, all classes) ===
+   checkpoint                                                               question  class  images     a     b  gain  ci_low  ci_high  ci_above_0
+best_val_loss                  Q1 domain gap: field-only minus public-only (control)    all     154 91.56 37.99 53.57   45.78    61.36        True
+best_val_loss                  Q1 domain gap: field-only minus public-only (control) canker      69 96.38 68.12 28.26   18.12    38.41        True
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control    all     154 36.69 37.99 -1.30   -6.17     3.57       False
+best_val_loss Q2 distillation across domains: public-only, soft labels minus control canker      69 60.87 68.12 -7.25  -15.22     0.72       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control)    all     154 93.18 91.56  1.62   -1.95     5.19       False
+best_val_loss                Q3 adding public data: mixed minus field-only (control) canker      69 93.48 96.38 -2.90   -8.70     2.17       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control    all     154 93.18 93.18  0.00   -3.25     3.25       False
+best_val_loss           Q4 distillation when mixed: mixed, soft labels minus control canker      69 92.75 93.48 -0.72   -6.52     5.07       False
+best_val_loss                      extra: distilled mixed minus distilled field-only    all     154 93.18 92.21  0.97   -1.95     4.22       False
+best_val_loss                      extra: distilled mixed minus distilled field-only canker      69 92.75 92.75  0.00   -5.07     5.80       False
+best_val_loss                           extra: field-only, soft labels minus control    all     154 92.21 91.56  0.65   -2.60     3.57       False
+best_val_loss                           extra: field-only, soft labels minus control canker      69 92.75 96.38 -3.62   -8.70     0.72       False
+
+=== public test accuracy ===
+   checkpoint   condition   setup  mean  std  size
+ best_val_acc  field_only control 30.17 8.80    10
+ best_val_acc  field_only kd_only 37.26 7.24    10
+ best_val_acc       mixed control 91.89 2.90    10
+ best_val_acc       mixed kd_only 94.40 2.19    10
+ best_val_acc public_only control 93.43 0.40     2
+ best_val_acc public_only kd_only 95.71 0.40     2
+best_val_loss  field_only control 34.40 7.54    10
+best_val_loss  field_only kd_only 36.00 7.76    10
+best_val_loss       mixed control 94.80 1.56    10
+best_val_loss       mixed kd_only 95.89 0.36    10
+best_val_loss public_only control 95.14 0.40     2
+best_val_loss public_only kd_only 95.71 0.40     2
+
+=== decision === {'Q1 domain gap exists (field-only better than public-only on field photos)': True, 'Q2 distillation helps across domains (public-only)': False, 'Q3 adding public data helps the field': False, 'Q3 adding public data helps field Canker': False, 'Q4 distillation helps when mixed': False}
+DONE
+EXIT 0

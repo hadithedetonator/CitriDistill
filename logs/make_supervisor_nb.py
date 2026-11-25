@@ -160,11 +160,22 @@ i6["95% CI"] = i6.boot_ci_low.round(2).astype(str) + " to " + i6.boot_ci_high.ro
 i6[["checkpoint", "outcome", "images", "control", "soft_only", "gain", "95% CI", "ci_above_0"]].rename(columns={"soft_only": "soft predictions only", "ci_above_0": "confirmed?"})"""),
      md("With the best-validation-loss rule the gain is confirmed (+4.41 points, higher on 14 of 15 folds). With the best-validation-accuracy rule it is not: with only 27 validation images that rule picks early epochs and over-fits the validation set. Canker is not confirmed."),
 
-     md(r"""## 11. What did not work, and open points
+     md("## 11. RO3: field versus public data (Experiment 7, shared classes blackspot / canker / healthy)"),
+     code(r"""t7 = pd.read_csv(R / "ro2_kd/v9_ro3_domain/public_test_accuracy.csv"); t7 = t7[t7.checkpoint == "best_val_loss"]
+r7 = json.loads((R / "ro2_kd/v9_ro3_domain/runs.json").read_text()); d7 = json.loads((R / "ro2_kd/v9_ro3_domain/design.json").read_text()); y7 = np.array(d7["y_field"])
+rows = []
+for cond, lab in (("public_only", "trained on public"), ("field_only", "trained on field"), ("mixed", "trained on both")):
+    rr = [r for r in r7 if r["condition"] == cond and r["setup"] == "control"]
+    f = 100 * sum(int((np.asarray(r["ckpt"]["best_val_loss"]["field_pred"]) == y7[np.asarray(r["field_idx"])]).sum()) for r in rr) / sum(len(r["field_idx"]) for r in rr)
+    rows.append({"model": lab, "accuracy on field photos %": f, "accuracy on public photos %": t7[(t7.condition == cond) & (t7.setup == "control")]["mean"].iloc[0]})
+pd.DataFrame(rows).set_index("model").round(1)"""),
+     md("A model trained on one dataset fails on the other (chance is 33 %). Distillation does not fix this, and adding the public photos does not improve field accuracy or Canker. One model trained on both works on both."),
+
+     md(r"""## 12. What did not work, and open points
 
 - Giving more weight to the better teacher did **not** help (Experiment 3).
 - Canker improvement is **not yet confirmed**: 11 Canker test images per split are too few, and re-splitting the same 185 photos cannot fix that.
-- Proposed next: the field-versus-public test (RO3) and comparison with other small models.
+- Proposed next: comparison with other small models, and checking why the two datasets differ so much.
 
 Full details: notebooks `exp1` to `exp5` and `CHANGELOG.md` in the repository."""),
      ]

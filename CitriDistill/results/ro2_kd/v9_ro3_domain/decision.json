@@ -1,0 +1,7 @@
+{
+ "Q1 domain gap exists (field-only better than public-only on field photos)": true,
+ "Q2 distillation helps across domains (public-only)": false,
+ "Q3 adding public data helps the field": false,
+ "Q3 adding public data helps field Canker": false,
+ "Q4 distillation helps when mixed": false
+}
