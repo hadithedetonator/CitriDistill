@@ -11,3 +11,7 @@ CitriDistill/models/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+# Android build outputs and the converted model (weights stay local)
+*.apk
+*.tflite
+dist/

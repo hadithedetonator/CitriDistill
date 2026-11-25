@@ -1,0 +1,16 @@
+checkpoint,outcome,images,control,soft_only,gain,boot_ci_low,boot_ci_high,ci_above_0,in_rule,runs_per_image
+best_val_loss,accuracy,185,84.41,88.83,4.41,2.52,6.4,True,True,6-6
+best_val_loss,recall blackspot,61,88.25,93.17,4.92,1.91,7.92,True,False,6-6
+best_val_loss,recall canker,69,84.78,87.68,2.9,-0.0,6.04,False,True,6-6
+best_val_loss,recall dieback,31,83.87,88.17,4.3,0.54,8.6,True,False,6-6
+best_val_loss,recall healthy,24,74.31,81.94,7.64,0.0,13.89,True,False,6-6
+best_val_acc,accuracy,185,84.05,84.86,0.81,-1.26,2.88,False,True,6-6
+best_val_acc,recall blackspot,61,90.44,92.35,1.91,-1.09,4.92,False,False,6-6
+best_val_acc,recall canker,69,83.09,80.92,-2.17,-5.8,1.45,False,True,6-6
+best_val_acc,recall dieback,31,80.65,83.33,2.69,-2.69,7.53,False,False,6-6
+best_val_acc,recall healthy,24,75.0,79.17,4.17,-1.39,9.72,False,False,6-6
+final,accuracy,185,81.8,85.86,4.05,1.89,6.22,True,False,6-6
+final,recall blackspot,61,85.25,92.62,7.38,4.37,10.66,True,False,6-6
+final,recall canker,69,79.95,81.64,1.69,-2.17,5.8,False,False,6-6
+final,recall dieback,31,85.48,88.17,2.69,-2.15,7.53,False,False,6-6
+final,recall healthy,24,73.61,77.78,4.17,-1.39,10.42,False,False,6-6

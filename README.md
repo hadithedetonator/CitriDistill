@@ -40,6 +40,29 @@ model = keras.models.load_model("CitriDistill/models/ro2_kd/v4_same_checkpoint/c
 
 Class order: field data `blackspot, canker, dieback, healthy`; public data `blackspot, canker, greening, healthy`.
 
+## Try the model on this PC
+
+* `predict.py`: accuracy on the 30 held-out field test images (`--evaluate`, add `--baseline` to compare with the five
+  RO1 baseline models), or the prediction for any photo or folder: `~/citri_env/bin/python predict.py photo.jpg`.
+* `live_demo.py`: a small web page (http://localhost:8765) that classifies a webcam stream or a photo.
+  The lab PC has no camera; for a live stream open the page through an SSH tunnel from a laptop
+  (`ssh -L 8765:localhost:8765 <user>@<lab-pc>`). Both run on the CPU.
+* The model only knows the four field classes and always answers one of them; photos from the dataset are only a fair
+  test if they are among the 30 test images (listed by `predict.py --evaluate`).
+
+## Android demo app
+
+`android_app/` is a small Android app (Java, CameraX, TensorFlow Lite) with the distilled model inside. It classifies the
+live camera view or a gallery photo, on the phone and offline. Build steps (Android SDK and JDK 17 in `~/android-toolchain`):
+
+```bash
+~/citri_env/bin/python android_app/convert_model.py      # .keras -> .tflite, checked against Keras on the 30 test images
+cd android_app && JAVA_HOME=~/android-toolchain/jdk ANDROID_HOME=~/android-toolchain/sdk \
+  ~/android-toolchain/gradle-8.7/bin/gradle assembleDebug   # -> app/build/outputs/apk/debug/app-debug.apk
+```
+
+The APK and the `.tflite` file are not in the repository (model weights stay local).
+
 ## Notebooks (executed, with outputs)
 
 | Notebook | Content |

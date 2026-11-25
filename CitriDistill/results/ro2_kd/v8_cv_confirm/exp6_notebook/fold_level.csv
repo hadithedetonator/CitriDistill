@@ -1,0 +1,4 @@
+checkpoint,folds,gain,corrected_ci_low,corrected_ci_high,folds_soft_only_higher
+best_val_loss,15,4.41,0.72,8.1,14
+best_val_acc,15,0.81,-6.78,8.4,8
+final,15,4.05,-6.24,14.35,10
