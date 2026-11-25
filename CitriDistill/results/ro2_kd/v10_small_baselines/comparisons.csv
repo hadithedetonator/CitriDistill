@@ -1,0 +1,7 @@
+comparison,photos,difference,ci_low,ci_high,as good (low > -3),better (low > 0)
+distilled AgriVision-L5 minus AgriVision-L5 (labels only),all photos,4.41,2.52,6.4,True,True
+distilled AgriVision-L5 minus AgriVision-L5 (labels only),canker,2.9,-0.0,6.04,True,False
+distilled AgriVision-L5 minus MobileNetV3Small,all photos,-1.98,-5.68,1.71,False,False
+distilled AgriVision-L5 minus MobileNetV3Small,canker,-7.49,-13.53,-1.45,False,False
+distilled AgriVision-L5 minus EfficientNetB0,all photos,-2.52,-6.4,1.35,False,False
+distilled AgriVision-L5 minus EfficientNetB0,canker,-2.42,-9.42,4.83,False,False

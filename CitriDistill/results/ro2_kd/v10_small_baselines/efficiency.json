@@ -1,0 +1,44 @@
+{
+ "AgriVision-L5 (labels only or distilled; same deployed model)": {
+  "params": 206372,
+  "size_kb": 806.140625,
+  "trainable_kb": 803.390625,
+  "flops": 3146941784,
+  "cpu_ms": 36.4033169898903
+ },
+ "MobileNetV3Small": {
+  "params": 941428,
+  "size_kb": 3677.453125,
+  "trainable_kb": 3630.140625,
+  "flops": 151233836,
+  "cpu_ms": 97.38735349674243
+ },
+ "EfficientNetB0": {
+  "params": 4054695,
+  "size_kb": 15838.65234375,
+  "trainable_kb": 15674.5,
+  "flops": 1045508059,
+  "cpu_ms": 227.45901749294717
+ },
+ "InceptionV3 (teacher)": {
+  "params": 21810980,
+  "size_kb": 85199.140625,
+  "trainable_kb": 85064.640625,
+  "flops": 7724613700,
+  "cpu_ms": 428.83007001364604
+ },
+ "MobileNetV2 (teacher)": {
+  "params": 2263108,
+  "size_kb": 8840.265625,
+  "trainable_kb": 8707.015625,
+  "flops": 800667588,
+  "cpu_ms": 187.21428849676158
+ },
+ "VGG16 (teacher)": {
+  "params": 14716740,
+  "size_kb": 57487.265625,
+  "trainable_kb": 57487.265625,
+  "flops": 40115081220,
+  "cpu_ms": 174.52393998974003
+ }
+}
