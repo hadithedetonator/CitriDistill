@@ -1,0 +1,33 @@
+checkpoint,comparison,class,photos,a,b,gain,ci_low,ci_high,ci_above_0,in_rule
+best_val_loss,R1 domain augmentation,all,154,32.86,38.18,-5.32,-11.04,0.39,False,True
+best_val_loss,R1 domain augmentation,blackspot,61,1.31,1.64,-0.33,-1.64,0.98,False,False
+best_val_loss,R1 domain augmentation,canker,69,44.64,67.83,-23.19,-32.47,-14.2,False,False
+best_val_loss,R1 domain augmentation,healthy,24,79.17,45.83,33.33,20.0,46.67,True,False
+best_val_loss,R2 AdaBN,all,154,25.97,38.18,-12.21,-17.27,-7.4,False,True
+best_val_loss,R2 AdaBN,blackspot,61,3.61,1.64,1.97,-1.31,5.9,False,False
+best_val_loss,R2 AdaBN,canker,69,43.48,67.83,-24.35,-33.33,-15.36,False,False
+best_val_loss,R2 AdaBN,healthy,24,32.5,45.83,-13.33,-24.17,-4.17,False,False
+best_val_loss,R3 domain augmentation + AdaBN,all,154,42.6,38.18,4.42,-1.95,10.78,False,True
+best_val_loss,R3 domain augmentation + AdaBN,blackspot,61,23.93,1.64,22.3,14.75,30.49,True,False
+best_val_loss,R3 domain augmentation + AdaBN,canker,69,49.86,67.83,-17.97,-26.67,-9.57,False,False
+best_val_loss,R3 domain augmentation + AdaBN,healthy,24,69.17,45.83,23.33,10.0,37.5,True,False
+best_val_loss,extra: AdaBN on the domain-augmented model,all,154,42.6,32.86,9.74,3.38,15.97,True,False
+best_val_loss,extra: AdaBN on the domain-augmented model,blackspot,61,23.93,1.31,22.62,15.08,30.82,True,False
+best_val_loss,extra: AdaBN on the domain-augmented model,canker,69,49.86,44.64,5.22,-4.93,15.94,False,False
+best_val_loss,extra: AdaBN on the domain-augmented model,healthy,24,69.17,79.17,-10.0,-20.02,-0.0,False,False
+best_val_acc,R1 domain augmentation,all,154,37.79,39.35,-1.56,-7.27,4.16,False,False
+best_val_acc,R1 domain augmentation,blackspot,61,1.31,1.97,-0.66,-1.97,0.66,False,False
+best_val_acc,R1 domain augmentation,canker,69,60.0,66.96,-6.96,-17.68,3.77,False,False
+best_val_acc,R1 domain augmentation,healthy,24,66.67,55.0,11.67,-5.83,28.33,False,False
+best_val_acc,R2 AdaBN,all,154,27.4,39.35,-11.95,-17.14,-7.01,False,False
+best_val_acc,R2 AdaBN,blackspot,61,5.57,1.97,3.61,0.0,8.2,False,False
+best_val_acc,R2 AdaBN,canker,69,42.61,66.96,-24.35,-33.91,-15.36,False,False
+best_val_acc,R2 AdaBN,healthy,24,39.17,55.0,-15.83,-27.5,-5.83,False,False
+best_val_acc,R3 domain augmentation + AdaBN,all,154,41.82,39.35,2.47,-4.29,8.96,False,False
+best_val_acc,R3 domain augmentation + AdaBN,blackspot,61,19.02,1.97,17.05,9.51,25.57,True,False
+best_val_acc,R3 domain augmentation + AdaBN,canker,69,52.75,66.96,-14.2,-24.93,-3.48,False,False
+best_val_acc,R3 domain augmentation + AdaBN,healthy,24,68.33,55.0,13.33,0.83,26.67,True,False
+best_val_acc,extra: AdaBN on the domain-augmented model,all,154,41.82,37.79,4.03,-2.99,10.65,False,False
+best_val_acc,extra: AdaBN on the domain-augmented model,blackspot,61,19.02,1.31,17.7,10.49,25.9,True,False
+best_val_acc,extra: AdaBN on the domain-augmented model,canker,69,52.75,60.0,-7.25,-19.13,4.93,False,False
+best_val_acc,extra: AdaBN on the domain-augmented model,healthy,24,68.33,66.67,1.67,-10.0,15.0,False,False

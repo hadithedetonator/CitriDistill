@@ -136,6 +136,30 @@ for citrus fruit disease classification.
   controlled distillation study on leaf benchmarks; single-teacher distillation including orange fruit) is now
   reviewed. 38 references, all journal articles with DOI, 36 from 2025-2026.
 
+## 25 to 26 Nov 2026: Thesis 2 week 1, Experiments 9 to 13 (RO2) and Experiment 12 (RO3)
+
+- **Experiments 9-13** (`notebooks/ro2_run_v11.py`, `results/ro2_kd/v11_thesis2_rq2/comparisons_primary.csv`): ideas from
+  recent work tested against the current distilled model on the Experiment 6 folds and seeds (180 runs, every field photo
+  tested 6 times per setup); rules fixed in the script before the run. **No rule was met.**
+  - Reference reproduced: with teachers 88.65 % vs without 84.50 % (+4.14, interval 2.07 to 6.40); Canker recall +4.59
+    (0.97 to 8.45), the first time the Canker interval is above 0 at the main checkpoint (Experiment 6: +2.90, touching 0).
+  - **E9, weight averaging (EMA, SWA):** raises the model without teachers by about 3 points (EMA +2.88, SWA +3.06, both
+    above 0) and does not change the distilled model; with averaged weights the distillation gain is +1.35 / +1.44 and its
+    interval reaches 0 (rule not met). About two thirds of the gain at the best-validation-loss checkpoint can also be
+    obtained without teachers by averaging weights.
+  - **E10, stronger teachers:** five teachers +1.26 (interval includes 0); DINOv2 teacher +0.45, although DINOv2 is the
+    best single teacher (96.2 %).
+  - **E11, DKD loss** (published defaults): -1.53; Canker -4.83 (interval below 0).
+  - **E13, learned teacher weights:** +0.09; the gate puts most weight on VGG16 and almost none on MobileNetV2.
+  - Best setup (five teachers, 89.91 %) vs MobileNetV3-Small 90.81 %: -0.90 (-4.51 to 2.70), "as good as" still not met.
+- **Experiment 12** (`notebooks/ro3_run_v12.py`, `results/ro2_kd/v12_ro3_domain_aug/field_comparisons.csv`): models
+  trained on public photos, tested on the 154 field photos, 5 seeds. **No rule was met.** Control 38.18 %; domain
+  augmentation 32.86 % (-5.32); test-time batch-norm calibration (AdaBN, uses the unlabeled field photos) 25.97 % (-12.21,
+  below 0); both 42.60 % (+4.42, interval includes 0). Predictions move between classes (healthy up, canker down) instead of
+  field symptoms being recognised; public test accuracy rises with domain augmentation (93.94 % to 96.00 %). Light, colour
+  and camera changes do not explain the gap; the cause is not measured.
+- Notebooks: `notebooks/exp9_13_ro2_improvements.ipynb`, `notebooks/exp12_ro3_domain_augmentation.ipynb`.
+
 ---
 
 ## Summary: base paper versus this work so far
