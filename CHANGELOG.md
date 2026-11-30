@@ -160,6 +160,17 @@ for citrus fruit disease classification.
   and camera changes do not explain the gap; the cause is not measured.
 - Notebooks: `notebooks/exp9_13_ro2_improvements.ipynb`, `notebooks/exp12_ro3_domain_augmentation.ipynb`.
 
+## 30 Nov 2026: Experiment 14, RO2 confirmation with weight averaging
+
+- Change: new cross-validation partitions (repetitions 404, 505, 606) and new seeds (31, 47); model without teachers vs with
+  three teachers; both keep EMA and SWA weights (`notebooks/ro2_run_v13.py`, `results/ro2_kd/v13_ro2_confirm/`), 60 runs.
+- Rule fixed before the run (gain above 0 under both EMA and SWA): **not met.** With averaged weights the distillation gain
+  is +0.72 points (EMA, interval -0.72 to 2.25; SWA -0.72 to 2.34). Weight averaging alone raises the model without
+  teachers by +3.78 (EMA, 1.89 to 5.77) and +3.24 (SWA); with EMA it reaches 89.91 %, above the distilled model at the
+  best-validation-loss checkpoint (88.56 %). At that checkpoint distillation gives +2.43 (0.18 to 4.77). Canker not confirmed.
+- Conclusion for RO2: on this field data most of the distillation gain is a training-stability effect that weight averaging
+  also gives, at no cost and without teachers. Notebook: `notebooks/exp14_ro2_confirmation.ipynb`.
+
 ---
 
 ## Summary: base paper versus this work so far

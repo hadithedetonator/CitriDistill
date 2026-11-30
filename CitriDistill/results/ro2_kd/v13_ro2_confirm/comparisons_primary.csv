@@ -1,0 +1,30 @@
+experiment,comparison,checkpoint,outcome,photos,a,b,gain,ci_low,ci_high,ci_above_0,in_rule
+E14,kd3 - control,best_val_loss,accuracy,185,88.56,86.13,2.43,0.18,4.77,True,False
+E14,kd3 - control,best_val_loss,recall blackspot,61,90.16,88.8,1.37,-2.19,4.64,False,False
+E14,kd3 - control,best_val_loss,recall canker,69,88.89,87.44,1.45,-1.93,5.07,False,False
+E14,kd3 - control,best_val_loss,recall dieback,31,89.25,83.87,5.38,0.0,12.37,False,False
+E14,kd3 - control,best_val_loss,recall healthy,24,82.64,78.47,4.17,-4.86,12.5,False,False
+E14,kd3 - control,best_val_acc,accuracy,185,86.58,86.4,0.18,-2.07,2.43,False,False
+E14,kd3 - control,best_val_acc,recall blackspot,61,88.52,88.8,-0.27,-3.83,3.01,False,False
+E14,kd3 - control,best_val_acc,recall canker,69,88.16,86.23,1.93,-1.7,6.04,False,False
+E14,kd3 - control,best_val_acc,recall dieback,31,86.56,87.1,-0.54,-5.38,4.84,False,False
+E14,kd3 - control,best_val_acc,recall healthy,24,77.08,79.86,-2.78,-10.42,3.47,False,False
+E14,kd3 - control,final,accuracy,185,85.23,81.8,3.42,1.17,5.77,True,False
+E14,kd3 - control,final,recall blackspot,61,90.16,85.25,4.92,0.55,9.29,True,False
+E14,kd3 - control,final,recall canker,69,79.23,78.02,1.21,-2.9,5.56,False,False
+E14,kd3 - control,final,recall dieback,31,89.25,85.48,3.76,-0.0,8.6,False,False
+E14,kd3 - control,final,recall healthy,24,84.72,79.17,5.56,2.78,9.03,True,False
+E14,kd3 - control,ema,accuracy,185,90.63,89.91,0.72,-0.72,2.25,False,True
+E14,kd3 - control,ema,recall blackspot,61,94.26,92.62,1.64,0.27,3.28,True,False
+E14,kd3 - control,ema,recall canker,69,91.06,89.86,1.21,-1.69,4.59,False,False
+E14,kd3 - control,ema,recall dieback,31,86.02,88.71,-2.69,-5.91,0.0,False,False
+E14,kd3 - control,ema,recall healthy,24,86.11,84.72,1.39,-1.39,4.86,False,False
+E14,kd3 - control,swa,accuracy,185,90.09,89.37,0.72,-0.72,2.34,False,True
+E14,kd3 - control,swa,recall blackspot,61,93.44,92.9,0.55,-0.82,1.91,False,False
+E14,kd3 - control,swa,recall canker,69,90.82,88.89,1.93,-0.97,5.56,False,False
+E14,kd3 - control,swa,recall dieback,31,86.02,88.71,-2.69,-6.45,0.54,False,False
+E14,kd3 - control,swa,recall healthy,24,84.72,82.64,2.08,0.0,5.56,False,False
+E9-check,control: ema - best_val_loss,ema,accuracy,185,89.91,86.13,3.78,1.89,5.77,True,False
+E9-check,control: swa - best_val_loss,swa,accuracy,185,89.37,86.13,3.24,1.26,5.23,True,False
+E9-check,kd3: ema - best_val_loss,ema,accuracy,185,90.63,88.56,2.07,0.45,3.69,True,False
+E9-check,kd3: swa - best_val_loss,swa,accuracy,185,90.09,88.56,1.53,-0.0,3.06,False,False
