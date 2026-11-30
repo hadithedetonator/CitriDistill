@@ -1,0 +1,5 @@
+checkpoint,setup,public_test_acc_mean,public_test_acc_sd
+best_val_loss,control,93.94,1.43
+best_val_loss,domaug,96.0,0.7
+best_val_acc,control,93.14,1.07
+best_val_acc,domaug,94.63,1.6

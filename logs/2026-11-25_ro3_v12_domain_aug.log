@@ -1,0 +1,44 @@
+##### v12 start 2026-11-26 09:28 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v12_ro3_domain_aug | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+Experiment 12: field 154 photos [61, 69, 24]; public train 815 (near-copies removed: 0), val 175, test 175; setups ['control', 'domaug']; seeds [11, 23, 37, 41, 53]
+  [control] seed=11 | best_val_loss: ep127 field=0.364 field+AdaBN=0.279 public=0.937 [11.5 min]
+  [control] seed=23 | best_val_loss: ep146 field=0.429 field+AdaBN=0.299 public=0.960 [11.4 min]
+  [control] seed=37 | best_val_loss: ep147 field=0.403 field+AdaBN=0.247 public=0.943 [11.4 min]
+  [control] seed=41 | best_val_loss: ep40 field=0.364 field+AdaBN=0.253 public=0.920 [11.4 min]
+  [control] seed=53 | best_val_loss: ep100 field=0.351 field+AdaBN=0.221 public=0.937 [11.4 min]
+  [domaug ] seed=11 | best_val_loss: ep147 field=0.331 field+AdaBN=0.481 public=0.949 [11.4 min]
+  [domaug ] seed=23 | best_val_loss: ep140 field=0.370 field+AdaBN=0.409 public=0.960 [11.4 min]
+  [domaug ] seed=37 | best_val_loss: ep149 field=0.390 field+AdaBN=0.448 public=0.960 [11.4 min]
+  [domaug ] seed=41 | best_val_loss: ep131 field=0.247 field+AdaBN=0.396 public=0.966 [11.4 min]
+  [domaug ] seed=53 | best_val_loss: ep146 field=0.305 field+AdaBN=0.396 public=0.966 [11.4 min]
+
+=== field photos, paired per photo ===
+   checkpoint                                 comparison  class  photos     a     b   gain  ci_low  ci_high  ci_above_0  in_rule
+best_val_loss                     R1 domain augmentation    all     154 32.86 38.18  -5.32  -11.04     0.39       False     True
+best_val_loss                     R1 domain augmentation canker      69 44.64 67.83 -23.19  -32.47   -14.20       False    False
+best_val_loss                                   R2 AdaBN    all     154 25.97 38.18 -12.21  -17.27    -7.40       False     True
+best_val_loss                                   R2 AdaBN canker      69 43.48 67.83 -24.35  -33.33   -15.36       False    False
+best_val_loss             R3 domain augmentation + AdaBN    all     154 42.60 38.18   4.42   -1.95    10.78       False     True
+best_val_loss             R3 domain augmentation + AdaBN canker      69 49.86 67.83 -17.97  -26.67    -9.57       False    False
+best_val_loss extra: AdaBN on the domain-augmented model    all     154 42.60 32.86   9.74    3.38    15.97        True    False
+best_val_loss extra: AdaBN on the domain-augmented model canker      69 49.86 44.64   5.22   -4.93    15.94       False    False
+ best_val_acc                     R1 domain augmentation    all     154 37.79 39.35  -1.56   -7.27     4.16       False    False
+ best_val_acc                     R1 domain augmentation canker      69 60.00 66.96  -6.96  -17.68     3.77       False    False
+ best_val_acc                                   R2 AdaBN    all     154 27.40 39.35 -11.95  -17.14    -7.01       False    False
+ best_val_acc                                   R2 AdaBN canker      69 42.61 66.96 -24.35  -33.91   -15.36       False    False
+ best_val_acc             R3 domain augmentation + AdaBN    all     154 41.82 39.35   2.47   -4.29     8.96       False    False
+ best_val_acc             R3 domain augmentation + AdaBN canker      69 52.75 66.96 -14.20  -24.93    -3.48       False    False
+ best_val_acc extra: AdaBN on the domain-augmented model    all     154 41.82 37.79   4.03   -2.99    10.65       False    False
+ best_val_acc extra: AdaBN on the domain-augmented model canker      69 52.75 60.00  -7.25  -19.13     4.93       False    False
+
+=== public test accuracy ===
+   checkpoint   setup  public_test_acc_mean  public_test_acc_sd
+best_val_loss control                 93.94                1.43
+best_val_loss  domaug                 96.00                0.70
+ best_val_acc control                 93.14                1.07
+ best_val_acc  domaug                 94.63                1.60
+
+=== decision === {'R1 domain augmentation': False, 'R2 AdaBN': False, 'R3 domain augmentation + AdaBN': False}
+DONE
+##### v12 exit 0 2026-11-26 11:25 PM

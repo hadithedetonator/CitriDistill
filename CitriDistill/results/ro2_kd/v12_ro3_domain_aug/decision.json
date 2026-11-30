@@ -1,0 +1,5 @@
+{
+ "R1 domain augmentation": false,
+ "R2 AdaBN": false,
+ "R3 domain augmentation + AdaBN": false
+}
