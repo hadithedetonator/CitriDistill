@@ -1,4 +1,4 @@
-"""Fill templates/Thesis_1_Final_Report_Template.docx -> docs/Thesis1_Final_Report_Abdul_Hadi.docx.
+"""Fill templates/Thesis_1_Final_Report_Template.docx -> docs/Thesis-1-experiments/Thesis1_Final_Report_Abdul_Hadi.docx.
 Every number comes from the result files in CitriDistill/results/ (see the experiment notebooks) or from the
 base paper as recorded in v3_results_extract.txt. Supervisor-only parts, the GenAI declaration and the signatures are
 left for Abdul Hadi / the supervisor. Run with the office tools environment:
@@ -14,7 +14,7 @@ from docx.text.paragraph import Paragraph
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "templates/Thesis_1_Final_Report_Template.docx"
-OUT = ROOT / "docs/Thesis1_Final_Report_Abdul_Hadi.docx"
+OUT = ROOT / "docs/Thesis-1-experiments/Thesis1_Final_Report_Abdul_Hadi.docx"
 R = ROOT / "CitriDistill/results/ro2_kd"
 
 d = docx.Document(SRC)
