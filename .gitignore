@@ -16,5 +16,3 @@ __pycache__/
 *.tflite
 dist/
 
-# Reference PDFs (publisher copies; kept local)
-literature/
