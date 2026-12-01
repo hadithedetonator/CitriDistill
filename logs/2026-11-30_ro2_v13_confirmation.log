@@ -1,0 +1,496 @@
+##### fold r404_f0 start 2026-11-30 09:45 AM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r404_f0']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r404_f0: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3 (trained): test acc=0.9459  canker recall=1.000
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.889  [1.2 min]
+  MobileNetV2 (trained): test acc=0.8919  canker recall=0.846
+  VGG16: fine-tuned, best val_acc=1.000  [2.7 min]
+  VGG16 (trained): test acc=0.9730  canker recall=1.000
+  [r404_f0 control ] seed=31 | best_val_loss=0.892 best_val_acc=0.892 final=0.865 ema=0.838 swa=0.865 [9.0 min]
+  [r404_f0 control ] seed=47 | best_val_loss=0.865 best_val_acc=0.838 final=0.757 ema=0.838 swa=0.838 [8.9 min]
+  [r404_f0 kd3     ] seed=31 | best_val_loss=0.892 best_val_acc=0.811 final=0.811 ema=0.919 swa=0.892 [9.2 min]
+  [r404_f0 kd3     ] seed=47 | best_val_loss=0.865 best_val_acc=0.919 final=0.838 ema=0.919 swa=0.892 [9.1 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy      37 87.84 87.84  0.00   -5.41     5.41       False    False
+       E14                kd3 - control  best_val_acc accuracy      37 86.49 86.49  0.00   -5.41     5.41       False    False
+       E14                kd3 - control         final accuracy      37 82.43 81.08  1.35   -9.46    12.16       False    False
+       E14                kd3 - control           ema accuracy      37 91.89 83.78  8.11    0.00    18.92       False     True
+       E14                kd3 - control           swa accuracy      37 89.19 85.14  4.05    0.00     9.46       False     True
+  E9-check control: ema - best_val_loss           ema accuracy      37 83.78 87.84 -4.05   -9.46     0.00       False    False
+  E9-check control: swa - best_val_loss           swa accuracy      37 85.14 87.84 -2.70   -8.11     2.70       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy      37 91.89 87.84  4.05   -2.70    12.16       False    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy      37 89.19 87.84  1.35   -6.76     9.46       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r404_f0 exit 0 2026-11-30 10:28 AM
+##### fold r404_f1 start 2026-11-30 10:28 AM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r404_f1']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r404_f1: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.9 min]
+  InceptionV3 (trained): test acc=0.9730  canker recall=0.929
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.778  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8919  canker recall=0.857
+  VGG16: fine-tuned, best val_acc=1.000  [2.1 min]
+  VGG16 (trained): test acc=0.9730  canker recall=1.000
+  [r404_f1 control ] seed=31 | best_val_loss=0.865 best_val_acc=0.838 final=0.784 ema=0.865 swa=0.865 [9.1 min]
+  [r404_f1 control ] seed=47 | best_val_loss=0.865 best_val_acc=0.838 final=0.919 ema=0.892 swa=0.892 [8.9 min]
+  [r404_f1 kd3     ] seed=31 | best_val_loss=0.865 best_val_acc=0.946 final=0.892 ema=0.919 swa=0.919 [9.2 min]
+  [r404_f1 kd3     ] seed=47 | best_val_loss=0.865 best_val_acc=0.919 final=0.757 ema=0.946 swa=0.919 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy      74 87.16 87.16  0.00   -4.73     5.41       False    False
+       E14                kd3 - control  best_val_acc accuracy      74 89.86 85.14  4.73   -0.68    10.14       False    False
+       E14                kd3 - control         final accuracy      74 82.43 83.11 -0.68   -7.43     6.08       False    False
+       E14                kd3 - control           ema accuracy      74 92.57 85.81  6.76    2.03    12.84        True     True
+       E14                kd3 - control           swa accuracy      74 90.54 86.49  4.05    0.68     8.11        True     True
+  E9-check control: ema - best_val_loss           ema accuracy      74 85.81 87.16 -1.35   -5.41     2.70       False    False
+  E9-check control: swa - best_val_loss           swa accuracy      74 86.49 87.16 -0.68   -4.73     4.05       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy      74 92.57 87.16  5.41    1.35    10.14        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy      74 90.54 87.16  3.38   -1.35     8.11       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': True, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r404_f1 exit 0 2026-11-30 11:10 AM
+##### fold r404_f2 start 2026-11-30 11:10 AM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r404_f2']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r404_f2: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.5 min]
+  InceptionV3 (trained): test acc=0.8108  canker recall=0.643
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8108  canker recall=0.643
+  VGG16: fine-tuned, best val_acc=1.000  [2.7 min]
+  VGG16 (trained): test acc=0.8919  canker recall=0.786
+  [r404_f2 control ] seed=31 | best_val_loss=0.892 best_val_acc=0.811 final=0.865 ema=0.919 swa=0.892 [9.0 min]
+  [r404_f2 control ] seed=47 | best_val_loss=0.838 best_val_acc=0.865 final=0.811 ema=0.919 swa=0.919 [8.9 min]
+  [r404_f2 kd3     ] seed=31 | best_val_loss=0.919 best_val_acc=0.811 final=0.892 ema=0.919 swa=0.919 [9.2 min]
+  [r404_f2 kd3     ] seed=47 | best_val_loss=0.919 best_val_acc=0.919 final=0.919 ema=0.919 swa=0.919 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     111 88.74 86.94  1.80   -1.80     5.41       False    False
+       E14                kd3 - control  best_val_acc accuracy     111 88.74 84.68  4.05    0.00     8.56       False    False
+       E14                kd3 - control         final accuracy     111 85.14 83.33  1.80   -3.15     6.76       False    False
+       E14                kd3 - control           ema accuracy     111 92.34 87.84  4.50    0.90     8.56        True     True
+       E14                kd3 - control           swa accuracy     111 90.99 87.84  3.15    0.45     6.76        True     True
+  E9-check control: ema - best_val_loss           ema accuracy     111 87.84 86.94  0.90   -2.25     4.50       False    False
+  E9-check control: swa - best_val_loss           swa accuracy     111 87.84 86.94  0.90   -2.70     4.50       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     111 92.34 88.74  3.60    0.90     6.76        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     111 90.99 88.74  2.25   -0.90     5.41       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': True, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r404_f2 exit 0 2026-11-30 11:52 AM
+##### fold r404_f3 start 2026-11-30 11:52 AM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r404_f3']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r404_f3: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.9 min]
+  InceptionV3 (trained): test acc=1.0000  canker recall=1.000
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.9 min]
+  MobileNetV2 (trained): test acc=0.7568  canker recall=0.571
+  VGG16: fine-tuned, best val_acc=0.963  [2.4 min]
+  VGG16 (trained): test acc=1.0000  canker recall=1.000
+  [r404_f3 control ] seed=31 | best_val_loss=1.000 best_val_acc=0.946 final=0.946 ema=0.973 swa=0.946 [9.0 min]
+  [r404_f3 control ] seed=47 | best_val_loss=0.973 best_val_acc=0.973 final=0.784 ema=0.973 swa=0.946 [8.9 min]
+  [r404_f3 kd3     ] seed=31 | best_val_loss=0.973 best_val_acc=0.946 final=0.946 ema=0.973 swa=0.973 [9.2 min]
+  [r404_f3 kd3     ] seed=47 | best_val_loss=0.973 best_val_acc=0.946 final=0.919 ema=0.973 swa=0.973 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     148 90.88 89.86  1.01   -2.03     4.05       False    False
+       E14                kd3 - control  best_val_acc accuracy     148 90.20 87.50  2.70   -0.34     6.08       False    False
+       E14                kd3 - control         final accuracy     148 87.16 84.12  3.04   -1.35     7.43       False    False
+       E14                kd3 - control           ema accuracy     148 93.58 90.20  3.38    0.00     7.09       False     True
+       E14                kd3 - control           swa accuracy     148 92.57 89.53  3.04    0.68     6.08        True     True
+  E9-check control: ema - best_val_loss           ema accuracy     148 90.20 89.86  0.34   -2.70     3.38       False    False
+  E9-check control: swa - best_val_loss           swa accuracy     148 89.53 89.86 -0.34   -3.72     3.04       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     148 93.58 90.88  2.70    0.68     5.07        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     148 92.57 90.88  1.69   -0.68     4.05       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r404_f3 exit 0 2026-11-30 12:35 PM
+##### fold r404_f4 start 2026-11-30 12:35 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r404_f4']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r404_f4: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.9 min]
+  InceptionV3 (trained): test acc=0.9459  canker recall=1.000
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.9 min]
+  MobileNetV2 (trained): test acc=0.7838  canker recall=0.643
+  VGG16: fine-tuned, best val_acc=0.963  [2.1 min]
+  VGG16 (trained): test acc=0.9459  canker recall=1.000
+  [r404_f4 control ] seed=31 | best_val_loss=0.811 best_val_acc=0.838 final=0.838 ema=0.865 swa=0.865 [9.1 min]
+  [r404_f4 control ] seed=47 | best_val_loss=0.838 best_val_acc=0.811 final=0.838 ema=0.892 swa=0.892 [9.0 min]
+  [r404_f4 kd3     ] seed=31 | best_val_loss=0.838 best_val_acc=0.838 final=0.784 ema=0.919 swa=0.892 [9.2 min]
+  [r404_f4 kd3     ] seed=47 | best_val_loss=0.865 best_val_acc=0.865 final=0.865 ema=0.892 swa=0.892 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 89.73 88.38  1.35   -1.62     4.32       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 89.19 86.49  2.70   -0.27     5.95       False    False
+       E14                kd3 - control         final accuracy     185 86.22 84.05  2.16   -1.89     6.22       False    False
+       E14                kd3 - control           ema accuracy     185 92.97 89.73  3.24    0.54     6.22        True     True
+       E14                kd3 - control           swa accuracy     185 91.89 89.19  2.70    0.54     5.14        True     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 89.73 88.38  1.35   -1.08     3.78       False    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 89.19 88.38  0.81   -2.16     3.51       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 92.97 89.73  3.24    0.81     5.95        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 91.89 89.73  2.16   -0.54     4.86       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': True, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r404_f4 exit 0 2026-11-30 01:17 PM
+##### fold r505_f0 start 2026-11-30 01:17 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r505_f0']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r505_f0: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.889  [1.9 min]
+  InceptionV3 (trained): test acc=0.9730  canker recall=0.923
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.815  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8919  canker recall=0.846
+  VGG16: fine-tuned, best val_acc=0.963  [2.3 min]
+  VGG16 (trained): test acc=1.0000  canker recall=1.000
+  [r505_f0 control ] seed=31 | best_val_loss=0.838 best_val_acc=0.838 final=0.730 ema=0.865 swa=0.865 [9.1 min]
+  [r505_f0 control ] seed=47 | best_val_loss=0.838 best_val_acc=0.838 final=0.703 ema=0.892 swa=0.892 [9.0 min]
+  [r505_f0 kd3     ] seed=31 | best_val_loss=0.892 best_val_acc=0.811 final=0.676 ema=0.919 swa=0.919 [9.2 min]
+  [r505_f0 kd3     ] seed=47 | best_val_loss=0.892 best_val_acc=0.892 final=0.730 ema=0.865 swa=0.865 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 89.86 88.38  1.49   -1.35     4.32       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 89.19 86.89  2.30   -0.41     5.14       False    False
+       E14                kd3 - control         final accuracy     185 85.14 83.11  2.03   -1.76     5.95       False    False
+       E14                kd3 - control           ema accuracy     185 93.24 89.86  3.38    0.68     6.35        True     True
+       E14                kd3 - control           swa accuracy     185 92.16 89.32  2.84    0.68     5.41        True     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 89.86 88.38  1.49   -1.08     4.05       False    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 89.32 88.38  0.95   -1.89     3.78       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 93.24 89.86  3.38    1.08     5.95        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 92.16 89.86  2.30    0.00     4.86       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': True, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r505_f0 exit 0 2026-11-30 02:00 PM
+##### fold r505_f1 start 2026-11-30 02:00 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r505_f1']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r505_f1: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.5 min]
+  InceptionV3 (trained): test acc=0.8649  canker recall=0.714
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.926  [1.2 min]
+  MobileNetV2 (trained): test acc=0.9189  canker recall=0.929
+  VGG16: fine-tuned, best val_acc=0.926  [2.4 min]
+  VGG16 (trained): test acc=0.9730  canker recall=1.000
+  [r505_f1 control ] seed=31 | best_val_loss=0.892 best_val_acc=0.919 final=0.865 ema=0.919 swa=0.919 [8.9 min]
+  [r505_f1 control ] seed=47 | best_val_loss=0.892 best_val_acc=0.973 final=0.757 ema=0.946 swa=0.946 [8.9 min]
+  [r505_f1 kd3     ] seed=31 | best_val_loss=0.919 best_val_acc=0.919 final=0.892 ema=0.892 swa=0.892 [9.2 min]
+  [r505_f1 kd3     ] seed=47 | best_val_loss=0.892 best_val_acc=0.919 final=0.892 ema=0.919 swa=0.919 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 90.00 88.24  1.76   -1.08     4.73       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 89.59 87.43  2.16   -0.41     5.00       False    False
+       E14                kd3 - control         final accuracy     185 85.41 82.97  2.43   -1.35     6.35       False    False
+       E14                kd3 - control           ema accuracy     185 93.11 90.41  2.70    0.14     5.41        True     True
+       E14                kd3 - control           swa accuracy     185 92.03 89.73  2.30    0.27     4.59        True     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 90.41 88.24  2.16   -0.14     4.59       False    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 89.73 88.24  1.49   -1.22     4.19       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 93.11 90.00  3.11    0.95     5.54        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 92.03 90.00  2.03   -0.27     4.46       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': True, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r505_f1 exit 0 2026-11-30 02:42 PM
+##### fold r505_f2 start 2026-11-30 02:42 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r505_f2']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r505_f2: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.9 min]
+  InceptionV3 (trained): test acc=0.9189  canker recall=0.929
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8378  canker recall=0.714
+  VGG16: fine-tuned, best val_acc=1.000  [2.0 min]
+  VGG16 (trained): test acc=0.8919  canker recall=0.929
+  [r505_f2 control ] seed=31 | best_val_loss=0.865 best_val_acc=0.892 final=0.865 ema=0.946 swa=0.946 [9.1 min]
+  [r505_f2 control ] seed=47 | best_val_loss=0.865 best_val_acc=0.892 final=0.730 ema=0.946 swa=0.919 [9.0 min]
+  [r505_f2 kd3     ] seed=31 | best_val_loss=0.865 best_val_acc=0.892 final=0.892 ema=0.946 swa=0.919 [9.3 min]
+  [r505_f2 kd3     ] seed=47 | best_val_loss=0.892 best_val_acc=0.865 final=0.892 ema=0.892 swa=0.892 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 90.54 88.24  2.30   -0.68     5.27       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 90.00 88.11  1.89   -0.68     4.59       False    False
+       E14                kd3 - control         final accuracy     185 85.54 82.30  3.24   -0.14     6.76       False    False
+       E14                kd3 - control           ema accuracy     185 92.84 91.35  1.49   -0.54     3.65       False     True
+       E14                kd3 - control           swa accuracy     185 92.03 90.54  1.49   -0.14     3.38       False     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 91.35 88.24  3.11    0.81     5.54        True    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 90.54 88.24  2.30   -0.27     5.00       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 92.84 90.54  2.30    0.41     4.19        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 92.03 90.54  1.49   -0.27     3.24       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r505_f2 exit 0 2026-11-30 03:24 PM
+##### fold r505_f3 start 2026-11-30 03:24 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r505_f3']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r505_f3: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.5 min]
+  InceptionV3 (trained): test acc=0.9459  canker recall=1.000
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8108  canker recall=0.714
+  VGG16: fine-tuned, best val_acc=0.963  [2.0 min]
+  VGG16 (trained): test acc=0.9730  canker recall=1.000
+  [r505_f3 control ] seed=31 | best_val_loss=0.865 best_val_acc=0.865 final=0.892 ema=0.838 swa=0.811 [9.1 min]
+  [r505_f3 control ] seed=47 | best_val_loss=0.865 best_val_acc=0.838 final=0.730 ema=0.838 swa=0.892 [9.0 min]
+  [r505_f3 kd3     ] seed=31 | best_val_loss=0.865 best_val_acc=0.838 final=0.865 ema=0.838 swa=0.838 [9.2 min]
+  [r505_f3 kd3     ] seed=47 | best_val_loss=0.838 best_val_acc=0.838 final=0.838 ema=0.811 swa=0.811 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 89.86 87.70  2.16   -0.54     4.86       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 89.05 87.43  1.62   -0.95     4.32       False    False
+       E14                kd3 - control         final accuracy     185 85.14 81.49  3.65    0.41     7.03        True    False
+       E14                kd3 - control           ema accuracy     185 91.62 90.00  1.62   -0.14     3.65       False     True
+       E14                kd3 - control           swa accuracy     185 90.81 89.59  1.22   -0.54     3.24       False     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 90.00 87.70  2.30   -0.14     4.73       False    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 89.59 87.70  1.89   -0.54     4.46       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 91.62 89.86  1.76    0.00     3.65       False    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 90.81 89.86  0.95   -0.81     2.70       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r505_f3 exit 0 2026-11-30 04:06 PM
+##### fold r505_f4 start 2026-11-30 04:06 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r505_f4']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r505_f4: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3 (trained): test acc=0.9730  canker recall=1.000
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8378  canker recall=0.643
+  VGG16: fine-tuned, best val_acc=1.000  [2.8 min]
+  VGG16 (trained): test acc=0.9459  canker recall=1.000
+  [r505_f4 control ] seed=31 | best_val_loss=0.946 best_val_acc=0.946 final=0.865 ema=0.973 swa=0.919 [9.1 min]
+  [r505_f4 control ] seed=47 | best_val_loss=0.703 best_val_acc=0.892 final=0.946 ema=0.973 swa=0.973 [9.0 min]
+  [r505_f4 kd3     ] seed=31 | best_val_loss=0.919 best_val_acc=0.757 final=0.892 ema=0.973 swa=0.973 [9.2 min]
+  [r505_f4 kd3     ] seed=47 | best_val_loss=0.946 best_val_acc=0.892 final=0.757 ema=0.973 swa=0.973 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 89.46 87.03  2.43   -0.27     5.14       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 87.70 87.70  0.00   -2.43     2.43       False    False
+       E14                kd3 - control         final accuracy     185 84.73 82.43  2.30   -0.54     5.41       False    False
+       E14                kd3 - control           ema accuracy     185 91.62 90.54  1.08   -0.41     2.70       False     True
+       E14                kd3 - control           swa accuracy     185 90.95 90.00  0.95   -0.54     2.57       False     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 90.54 87.03  3.51    1.08     6.08        True    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 90.00 87.03  2.97    0.54     5.54        True    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 91.62 89.46  2.16    0.27     4.05        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 90.95 89.46  1.49   -0.27     3.24       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r505_f4 exit 0 2026-11-30 04:49 PM
+##### fold r606_f0 start 2026-11-30 04:49 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r606_f0']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r606_f0: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3 (trained): test acc=0.9730  canker recall=1.000
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.889  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8108  canker recall=0.462
+  VGG16: fine-tuned, best val_acc=1.000  [2.1 min]
+  VGG16 (trained): test acc=0.8919  canker recall=0.846
+  [r606_f0 control ] seed=31 | best_val_loss=1.000 best_val_acc=1.000 final=0.865 ema=0.973 swa=0.973 [9.1 min]
+  [r606_f0 control ] seed=47 | best_val_loss=0.946 best_val_acc=0.892 final=0.838 ema=0.946 swa=0.919 [9.0 min]
+  [r606_f0 kd3     ] seed=31 | best_val_loss=0.946 best_val_acc=0.973 final=0.946 ema=0.973 swa=0.973 [9.2 min]
+  [r606_f0 kd3     ] seed=47 | best_val_loss=0.973 best_val_acc=0.892 final=0.865 ema=0.946 swa=0.946 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 89.64 87.70  1.94   -0.59     4.55       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 87.79 87.97 -0.18   -2.57     2.25       False    False
+       E14                kd3 - control         final accuracy     185 84.91 82.48  2.43   -0.45     5.41       False    False
+       E14                kd3 - control           ema accuracy     185 91.71 90.63  1.08   -0.45     2.70       False     True
+       E14                kd3 - control           swa accuracy     185 91.04 90.05  0.99   -0.50     2.61       False     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 90.63 87.70  2.93    0.72     5.27        True    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 90.05 87.70  2.34   -0.05     4.73       False    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 91.71 89.64  2.07    0.23     3.92        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 91.04 89.64  1.40   -0.41     3.15       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r606_f0 exit 0 2026-11-30 05:32 PM
+##### fold r606_f1 start 2026-11-30 05:32 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r606_f1']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r606_f1: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.963  [1.9 min]
+  InceptionV3 (trained): test acc=0.9459  canker recall=0.929
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.778  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8378  canker recall=0.714
+  VGG16: fine-tuned, best val_acc=1.000  [2.3 min]
+  VGG16 (trained): test acc=1.0000  canker recall=1.000
+  [r606_f1 control ] seed=31 | best_val_loss=0.730 best_val_acc=0.730 final=0.838 ema=0.865 swa=0.838 [9.1 min]
+  [r606_f1 control ] seed=47 | best_val_loss=0.757 best_val_acc=0.757 final=0.811 ema=0.838 swa=0.838 [9.0 min]
+  [r606_f1 kd3     ] seed=31 | best_val_loss=0.811 best_val_acc=0.892 final=0.811 ema=0.919 swa=0.919 [9.2 min]
+  [r606_f1 kd3     ] seed=47 | best_val_loss=0.865 best_val_acc=0.730 final=0.892 ema=0.892 swa=0.892 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 89.10 86.71  2.39   -0.32     5.14       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 87.39 87.16  0.23   -2.16     2.61       False    False
+       E14                kd3 - control         final accuracy     185 84.95 82.57  2.39   -0.27     5.18       False    False
+       E14                kd3 - control           ema accuracy     185 91.44 90.23  1.22   -0.41     2.93       False     True
+       E14                kd3 - control           swa accuracy     185 90.86 89.64  1.22   -0.27     2.88       False     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 90.23 86.71  3.51    1.22     5.95        True    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 89.64 86.71  2.93    0.54     5.41        True    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 91.44 89.10  2.34    0.54     4.14        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 90.86 89.10  1.76   -0.00     3.47       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r606_f1 exit 0 2026-11-30 06:14 PM
+##### fold r606_f2 start 2026-11-30 06:14 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r606_f2']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r606_f2: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3 (trained): test acc=0.9189  canker recall=1.000
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.852  [0.9 min]
+  MobileNetV2 (trained): test acc=0.9189  canker recall=1.000
+  VGG16: fine-tuned, best val_acc=0.963  [2.4 min]
+  VGG16 (trained): test acc=0.9730  canker recall=1.000
+  [r606_f2 control ] seed=31 | best_val_loss=0.811 best_val_acc=0.811 final=0.703 ema=0.811 swa=0.811 [9.0 min]
+  [r606_f2 control ] seed=47 | best_val_loss=0.730 best_val_acc=0.784 final=0.730 ema=0.784 swa=0.784 [8.9 min]
+  [r606_f2 kd3     ] seed=31 | best_val_loss=0.757 best_val_acc=0.730 final=0.703 ema=0.757 swa=0.757 [9.2 min]
+  [r606_f2 kd3     ] seed=47 | best_val_loss=0.811 best_val_acc=0.757 final=0.811 ema=0.730 swa=0.730 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 88.60 85.86  2.75    0.23     5.41        True    False
+       E14                kd3 - control  best_val_acc accuracy     185 86.62 86.40  0.23   -2.07     2.61       False    False
+       E14                kd3 - control         final accuracy     185 84.37 81.58  2.79    0.27     5.50        True    False
+       E14                kd3 - control           ema accuracy     185 90.54 89.59  0.95   -0.63     2.61       False     True
+       E14                kd3 - control           swa accuracy     185 90.05 89.05  0.99   -0.54     2.70       False     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 89.59 85.86  3.74    1.58     6.04        True    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 89.05 85.86  3.20    0.99     5.54        True    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 90.54 88.60  1.94    0.09     3.74        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 90.05 88.60  1.44   -0.32     3.11       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r606_f2 exit 0 2026-11-30 06:57 PM
+##### fold r606_f3 start 2026-11-30 06:57 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r606_f3']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r606_f3: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=1.000  [1.9 min]
+  InceptionV3 (trained): test acc=0.9189  canker recall=0.929
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.815  [0.9 min]
+  MobileNetV2 (trained): test acc=0.7297  canker recall=0.500
+  VGG16: fine-tuned, best val_acc=1.000  [2.7 min]
+  VGG16 (trained): test acc=0.9459  canker recall=0.929
+  [r606_f3 control ] seed=31 | best_val_loss=0.838 best_val_acc=0.838 final=0.919 ema=1.000 swa=0.973 [9.1 min]
+  [r606_f3 control ] seed=47 | best_val_loss=0.973 best_val_acc=0.946 final=0.622 ema=0.973 swa=1.000 [9.0 min]
+  [r606_f3 kd3     ] seed=31 | best_val_loss=0.946 best_val_acc=0.973 final=0.973 ema=0.973 swa=0.973 [9.2 min]
+  [r606_f3 kd3     ] seed=47 | best_val_loss=0.892 best_val_acc=0.946 final=0.973 ema=0.973 swa=0.973 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 88.29 85.90  2.39   -0.00     4.86       False    False
+       E14                kd3 - control  best_val_acc accuracy     185 86.80 86.17  0.63   -1.76     3.02       False    False
+       E14                kd3 - control         final accuracy     185 84.73 80.86  3.87    1.44     6.44        True    False
+       E14                kd3 - control           ema accuracy     185 90.50 89.73  0.77   -0.77     2.39       False     True
+       E14                kd3 - control           swa accuracy     185 90.00 89.19  0.81   -0.68     2.52       False     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 89.73 85.90  3.83    1.76     5.99        True    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 89.19 85.90  3.29    1.17     5.50        True    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 90.50 88.29  2.21    0.45     3.96        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 90.00 88.29  1.71   -0.00     3.38       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r606_f3 exit 0 2026-11-30 07:40 PM
+##### fold r606_f4 start 2026-11-30 07:40 PM
+TF 2.20.0 | Keras 3.13.2 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+RUN_TAG v13_ro2_confirm | QUICK_RUN False | data /home/i257817/Documents/Thesis Implementation/CitriDistill/data
+v11: folds ['r606_f4']; setups ['control', 'kd3']; seeds [31, 47]; 150 epochs
+
+=== fold r606_f4: train 121 / val 27 / test 37; 4 runs to do ===
+  InceptionV3: fine-tuned, best val_acc=0.926  [1.9 min]
+  InceptionV3 (trained): test acc=0.9730  canker recall=0.929
+  base = ctor(include_top=False, weights=weights if weights is not None else TEACHER_WEIGHTS, input_shape=input_shape)
+  MobileNetV2: fine-tuned, best val_acc=0.815  [0.9 min]
+  MobileNetV2 (trained): test acc=0.8378  canker recall=0.714
+  VGG16: fine-tuned, best val_acc=0.963  [1.8 min]
+  VGG16 (trained): test acc=0.9730  canker recall=0.929
+  [r606_f4 control ] seed=31 | best_val_loss=0.865 best_val_acc=0.865 final=0.838 ema=0.865 swa=0.865 [9.1 min]
+  [r606_f4 control ] seed=47 | best_val_loss=0.784 best_val_acc=0.757 final=0.892 ema=0.811 swa=0.811 [8.9 min]
+  [r606_f4 kd3     ] seed=31 | best_val_loss=0.838 best_val_acc=0.784 final=0.811 ema=0.865 swa=0.865 [9.2 min]
+  [r606_f4 kd3     ] seed=47 | best_val_loss=0.838 best_val_acc=0.757 final=0.838 ema=0.838 swa=0.811 [9.2 min]
+
+=== comparisons (accuracy) ===
+experiment                   comparison    checkpoint  outcome  photos     a     b  gain  ci_low  ci_high  ci_above_0  in_rule
+       E14                kd3 - control best_val_loss accuracy     185 88.56 86.13  2.43    0.18     4.77        True    False
+       E14                kd3 - control  best_val_acc accuracy     185 86.58 86.40  0.18   -2.07     2.43       False    False
+       E14                kd3 - control         final accuracy     185 85.23 81.80  3.42    1.17     5.77        True    False
+       E14                kd3 - control           ema accuracy     185 90.63 89.91  0.72   -0.72     2.25       False     True
+       E14                kd3 - control           swa accuracy     185 90.09 89.37  0.72   -0.72     2.34       False     True
+  E9-check control: ema - best_val_loss           ema accuracy     185 89.91 86.13  3.78    1.89     5.77        True    False
+  E9-check control: swa - best_val_loss           swa accuracy     185 89.37 86.13  3.24    1.26     5.23        True    False
+  E9-check     kd3: ema - best_val_loss           ema accuracy     185 90.63 88.56  2.07    0.45     3.69        True    False
+  E9-check     kd3: swa - best_val_loss           swa accuracy     185 90.09 88.56  1.53   -0.00     3.06       False    False
+
+=== decision === {'primary: accuracy gain above 0 under ema AND swa': False, 'secondary: canker recall gain above 0 under swa': False}
+DONE
+##### fold r606_f4 exit 0 2026-11-30 08:22 PM
+##### ALL FOLDS DONE 2026-11-30 08:22 PM

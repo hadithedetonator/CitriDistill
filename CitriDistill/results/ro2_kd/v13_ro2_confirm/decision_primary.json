@@ -1,0 +1,4 @@
+{
+ "primary: accuracy gain above 0 under ema AND swa": false,
+ "secondary: canker recall gain above 0 under swa": false
+}

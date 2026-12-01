@@ -1,5 +1,5 @@
-"""Fill templates/Thesis_1_Final_Presentation_Template_V1.pptx -> docs/Thesis1_Final_Presentation_Abdul_Hadi.pptx.
-Content is the slide-sized version of docs/Thesis1_Final_Report_Abdul_Hadi.docx (same numbers, same reference numbers).
+"""Fill templates/Thesis_1_Final_Presentation_Template_V1.pptx -> docs/Thesis-1-experiments/Thesis1_Final_Presentation_Abdul_Hadi.pptx.
+Content is the slide-sized version of docs/Thesis-1-experiments/Thesis1_Final_Report_Abdul_Hadi.docx (same numbers, same reference numbers).
 Structure: the instructions slide is removed; three slides are added (design choices with references; comparison with
 the base paper; metrics improved and fairness). Run:
     PPTX_SCRIPTS=<pptx helper scripts folder> ~/office_env/bin/python logs/build_thesis1_deck.py
@@ -11,7 +11,7 @@ from pptx.util import Pt
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "templates/Thesis_1_Final_Presentation_Template_V1.pptx"
-OUT = ROOT / "docs/Thesis1_Final_Presentation_Abdul_Hadi.pptx"
+OUT = ROOT / "docs/Thesis-1-experiments/Thesis1_Final_Presentation_Abdul_Hadi.pptx"
 SK = Path(os.environ["PPTX_SCRIPTS"])   # folder with add_slide.py and clean.py (pptx helper scripts)
 PY = sys.executable
 
@@ -300,7 +300,7 @@ table(S[18], [
     ["WP2: Method / data", "Leak-free protocol; data", "Data verified; split/fold files", "Done"],
     ["WP3: Approach / build", "Teachers, distilled student", "Scripts, models, Android app", "Done (attention pending)"],
     ["WP4: Evaluation / writing", "Experiments, report", "E1-E8, notebooks, this report", "Done for Thesis 1"]])
-callout(S[18], "EVIDENCE", "Private GitHub repository (code, results, notebooks, date-wise CHANGELOG); docs/Thesis1_Final_Report_Abdul_Hadi.docx.")
+callout(S[18], "EVIDENCE", "Private GitHub repository (code, results, notebooks, date-wise CHANGELOG); docs/Thesis-1-experiments/Thesis1_Final_Report_Abdul_Hadi.docx.")
 
 # 19 challenges
 table(S[19], [
