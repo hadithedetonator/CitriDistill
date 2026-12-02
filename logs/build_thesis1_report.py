@@ -200,9 +200,14 @@ fill_placeholder("[Write the updated background", [
 fill_placeholder("[Describe the current motivation", [
     "Farmers and extension workers in citrus areas such as Punjab often have a smartphone but unreliable internet and no immediate access to a plant pathologist; citrus disease detection is an active research topic in Pakistan [11]. A useful diagnostic model must therefore be small, fast and able to run offline on a phone, and it must work on the kind of photos taken in real orchards.",
     "AgriVision-L5 meets the size requirement, but its reported accuracy (92.59%) comes from a small validation set and a single data split [1]. Before improving the model, it is necessary to know how accurate it really is on unseen field photos, which classes it confuses, and whether a larger public dataset can help. This thesis therefore combines (1) a careful re-evaluation of the base model with (2) knowledge distillation to make the same small model more accurate without making it bigger, and (3) a test of whether public data transfers to field photos. Stakeholders are farmers and extension workers (users), developers of agricultural apps (who need small models), and researchers (who need reliable benchmarks)."])
-fill_placeholder("[Insert the running example", [
+last_re = fill_placeholder("[Insert the running example", [
     "**Running example.** A farmer near Abohar photographs a citrus fruit with brown, raised lesions and opens a phone app. The app runs AgriVision-L5 offline. Two things decide whether the answer can be trusted: (a) how accurate the model really is on unseen field photos of this kind, and (b) whether it separates canker from blackspot, whose lesions look alike.",
     "This example is followed through the report. RO1 measures (a) honestly. RO2 tries to improve (a) without making the app bigger or slower. Canker-versus-blackspot confusion is tracked in every experiment (Sections 11.3, 11.5). RO3 asks whether photos from a public dataset can teach the model about field photos like the farmer's. A working Android demo of this scenario was built (Section 9.2, P6); it runs the distilled model on the phone without internet."])
+
+FIGS = ROOT / "docs/deck_figures"
+figure_after(last_re._p, FIGS / "f0_running.png", "Figure 3.1: The running example with real outputs of the distilled AgriVision-L5 "
+             "(Experiment 2 model) on two field test photos it never saw: one canker photo is recognised (98.4%), the other is called "
+             "blackspot (90.5%); a real blackspot photo is shown for comparison.", last_re)
 
 # ----------------------------------------------------------------------------------------------- 4 literature
 fill_placeholder("[Describe the main themes", [
@@ -256,7 +261,7 @@ fill_table(table_by_header("RQ"), [
 # ----------------------------------------------------------------------------------------------- 7 methodology
 last = fill_placeholder("[Describe the selected research methodology", [
     "The research follows a quantitative, experimental design. Each question is answered with controlled experiments in which only one factor changes at a time (for example, with or without teachers), all other settings are fixed, and the decision rule for calling a result an improvement is written down **before** the experiment is run. Every experiment is repeated with several random seeds and, from Experiment 4 on, over several data splits, because a single 30-image test set cannot show small differences (one image = 3.3 points).",
-    "**Why this approach.** Table 7.1 gives each design choice, the reason, and the supporting reference or evidence."])
+    "**Why this approach.** Figure 7.1 places every step of the method against the literature: what is established, what is adopted from earlier work, and what is new in this thesis. Table 7.1 then gives each design choice, the reason, and the supporting reference or evidence."])
 t71 = new_table_after(last._p, "Issue", ["Design choice", "Why it was chosen", "Alternatives considered", "Reference / evidence"], [
     ["Rebuild the base model first, leak-free (RO1)", "A claimed improvement is only meaningful against an honest baseline; the reported 92.59% is a peak validation score", "Compare directly with the published number", "[1], [31], [32]; E1"],
     ["Knowledge distillation to improve accuracy", "It improves a small model without changing its size or speed, which is the deployment constraint", "Bigger model, pruning a bigger model, more data", "[6], [22], [23]"],
@@ -267,6 +272,7 @@ t71 = new_table_after(last._p, "Issue", ["Design choice", "Why it was chosen", "
     ["Standard small models as extra baselines", "Shows where the distilled model stands against off-the-shelf small networks", "None", "[28], [29]; E8"],
     ["Decision rules fixed before each run", "Prevents choosing settings after seeing test results", "Post-hoc choice", "[31], [32]"]])
 cap = paragraph_after(t71._tbl, "Table 7.1: Design choices, reasons and supporting references.", last)
+figure_after(last._p, FIGS / "f2_method.png", "Figure 7.1: The proposed method and its standing in the literature. Top: the six steps; middle: what the literature already establishes (with references); bottom: what is adopted (blue) and what is new in this thesis (gold).", last)
 fill_table(table_by_header("Stage / Step"), [
     ["S1", "Rebuild AgriVision-L5 and reproduce [1] with a leak-free protocol", "RQ1 / RO1", "Rebuilt model, cloud and lab results", "Done (cloud run; lab re-run 18 Nov 2026)", "Done"],
     ["S2", "Fine-tune three teachers; train students with and without teachers on one split (E2, E3)", "RQ2 / RO2", "Teacher scores, student runs", "Done 17-19 Nov 2026 (E2, E3 incl. Exp. 1)", "Done"],
@@ -286,8 +292,9 @@ fill_table(table_by_header("Source ID / Name"), [
     ["D1 Field (primary)", "Citrus fruit photos from Abohar, Punjab, received from the authors of [1]", "185 photos: blackspot 61, canker 69, dieback 31, healthy 24 (no greening)", "Received; exact match with [1]", "Resized to 256×256, split before augmentation, ×9 augmentation of training photos only", "Small; one region; 30 test photos per split"],
     ["D2 Public (secondary)", "GitHub / Kaggle citrus images as used in [1]", "1,722 photos: blackspot 355, canker 342, greening 557, healthy 468 ([1] reports 2,014)", "Public", "Stratified 70/15/15 split, ×2 augmentation of training photos", "298 healthy photos missing; 57 of 259 test photos are near-copies of training photos"],
     ["D3 Shared-class subset (RO3)", "Blackspot, canker, healthy from D1 and D2", "Field 154, public 1,165", "As D1, D2", "Cross-dataset near-copy check: 0 public photos are near-copies of field photos", "Dieback and greening excluded (not in both)"]])
-fill_placeholder("[Describe inclusion / exclusion criteria", [
+last_ds = fill_placeholder("[Describe inclusion / exclusion criteria", [
     "Image counts were checked against [1] after unpacking (field counts match exactly). Files are sorted before splitting so the split is identical in every run. The field split uses the base paper's per-class counts (128 / 27 / 30 photos); the public split is stratified 70/15/15. The split is always made **before** augmentation, and augmentation (rotation ±40°, shift 20%, shear 0.2, zoom 0.8-1.2, horizontal flip [1]) is applied to training photos only. A perceptual-hash near-duplicate check (dHash, Hamming distance ≤ 4) reports photos that are near-copies of a training photo: field test 2 of 30, public test 57 of 259. No photo was removed or relabelled. Data, models and code versions are recorded in the repository and run logs."])
+figure_after(last_ds._p, FIGS / "f1b_photos.png", "Figure 8.1: Example photos, one per class (the first file of each class). Top: field dataset (D1); bottom: public dataset (D2). The field set has dieback but no greening; the public set has greening but no dieback.", last_ds)
 fill_table(table_by_header("Item"), [
     ["Data collection / acquisition", "Field 185 + public 2,014", "Field 185, public 1,722", "298 public healthy photos not found"],
     ["Preprocessing / cleaning", "Resize, split, augment", "Done; split before augmentation", "None"],

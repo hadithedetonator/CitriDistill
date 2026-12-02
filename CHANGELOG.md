@@ -171,6 +171,14 @@ for citrus fruit disease classification.
 - Conclusion for RO2: on this field data most of the distillation gain is a training-stability effect that weight averaging
   also gives, at no cost and without teachers. Notebook: `notebooks/exp14_ro2_confirmation.ipynb`.
 
+## 2 Dec 2026: Thesis 1 report and presentation revised after supervisor review
+
+- Methodology diagram redrawn to show the standing of each step in the literature (established, adopted, new in this
+  thesis); report Figure 7.1 and presentation slide 11.
+- Dataset example photos, one per class for both datasets; report Figure 8.1 and slide 13.
+- Running example illustrated with real outputs of the distilled model on two field test photos it never saw (one canker
+  photo recognised, one called blackspot); report Figure 3.1 and new slide 5.
+
 ---
 
 ## Summary: base paper versus this work so far

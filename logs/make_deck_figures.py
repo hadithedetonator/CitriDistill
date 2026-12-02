@@ -43,37 +43,98 @@ axs[0].set_xlabel("Split: 128 train / 27 val / 30 test", fontsize=11)
 axs[1].set_xlabel("Split: 1,205 train / 258 val / 259 test", fontsize=11)
 save(fig, "f1_datasets.png")
 
-# ---------------------------------------------------------------- 1b example photos (first file of each class, sorted)
-pics = [("primary", "blackspot", "Blackspot"), ("primary", "canker", "Canker"), ("primary", "dieback", "Dieback"),
-        ("primary", "healthy", "Healthy"), ("secondary", "greening", "Greening (public)")]
-fig, axs = plt.subplots(1, 5, figsize=(10, 2.4))
-for ax, (src, cls, name) in zip(axs, pics):
+# ---------------------------------------------------------------- 1b example photos: both datasets, first file of each class
+def square(path, n=300):
+    im = Image.open(path).convert("RGB"); s_ = min(im.size)
+    return im.crop(((im.width - s_) // 2, (im.height - s_) // 2, (im.width + s_) // 2, (im.height + s_) // 2)).resize((n, n))
+
+
+def first_photo(src, cls):
     d = ROOT / "CitriDistill/data" / src / cls
-    f = sorted(x for x in d.iterdir() if x.suffix.lower() in {".jpg", ".jpeg", ".png"})[0]
-    im = Image.open(f).convert("RGB"); s = min(im.size)
-    im = im.crop(((im.width - s) // 2, (im.height - s) // 2, (im.width + s) // 2, (im.height + s) // 2)).resize((300, 300))
-    ax.imshow(im); ax.set_title(name, fontsize=13, fontweight="bold"); ax.axis("off")
+    return sorted(x for x in d.iterdir() if x.suffix.lower() in {".jpg", ".jpeg", ".png"})[0]
+
+
+rows_ = [("Field photos (Abohar orchards, from the authors of [1])", "primary", ["blackspot", "canker", "dieback", "healthy"], GREEN),
+         ("Public photos (GitHub / Kaggle)", "secondary", ["blackspot", "canker", "greening", "healthy"], BLUE)]
+fig, axs = plt.subplots(2, 4, figsize=(10, 5.4))
+for r, (title, src, classes, col) in enumerate(rows_):
+    for c, cls in enumerate(classes):
+        ax = axs[r, c]; ax.imshow(square(first_photo(src, cls))); ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_edgecolor(col); sp.set_linewidth(4)
+        ax.set_title(cls.capitalize(), fontsize=13, fontweight="bold", color=col)
+    axs[r, 0].set_ylabel(title.split(" (")[0], fontsize=12, fontweight="bold", color=col)
+fig.text(0.5, 0.005, "Each dataset has four classes: the field set has dieback but no greening; the public set has greening but no dieback.",
+         ha="center", fontsize=10.5)
+plt.tight_layout(rect=(0, 0.03, 1, 1))
 save(fig, "f1b_photos.png")
 
-# ---------------------------------------------------------------- 2 method diagram
-fig, ax = plt.subplots(figsize=(10, 4.4)); ax.set_xlim(0, 100); ax.set_ylim(0, 44); ax.axis("off")
-def box(x, y, w, h, title, sub, col):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.5,rounding_size=1.5", fc=col, ec="none"))
-    ax.text(x + w / 2, y + h * 0.70, title, ha="center", va="center", color="white", fontsize=10.5, fontweight="bold")
-    ax.text(x + w / 2, y + h * 0.32, sub, ha="center", va="center", color="white", fontsize=9)
-def arrow(x1, y1, x2, y2):
-    ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", lw=2.4, color=NAVY))
-W, H = 21, 14
-box(1, 27, W, H, "1. Photos", "field and public", GREY)
-box(26, 27, W, H, "2. Split first", "train / validation /\ntest kept apart", NAVY)
-box(51, 27, W, H, "3. Augment", "rotate, flip, zoom:\ntraining photos only", NAVY)
-box(76, 27, W, H, "4. Three teachers", "InceptionV3,\nMobileNetV2, VGG16", ORANGE)
-box(76, 3, W, H, "5. Soft labels", "teachers' probabilities\nfor every class", ORANGE)
-box(44, 3, 28, H, "6. Student: AgriVision-L5", "learns from labels + soft labels\n206,372 parameters, 0.8 MB", BLUE)
-box(13, 3, 27, H, "7. Phone / PC app", "teachers removed:\nsame size and speed as [1]", GREEN)
-for x in (22.5, 47.5, 72.5):
-    arrow(x, 34, x + 3, 34)
-arrow(86.5, 26.5, 86.5, 17.6); arrow(75.5, 10, 72.6, 10); arrow(43.5, 10, 40.6, 10)
+# ---------------------------------------------------------------- 0 running example (real outputs of the distilled model)
+MODEL_NOTE = "distilled AgriVision-L5 (Experiment 2 model), field test photos it never saw"
+ex = [("canker11.jpg", "canker", {"blackspot": 0.1, "canker": 98.4, "dieback": 1.4, "healthy": 0.1}, True),
+      ("canker41.jpg", "canker", {"blackspot": 90.5, "canker": 5.2, "dieback": 2.0, "healthy": 2.3}, False)]
+fig = plt.figure(figsize=(10, 5.6))
+gs = fig.add_gridspec(2, 4, width_ratios=[1.0, 0.75, 1.35, 1.0], hspace=0.45, wspace=0.55)
+for r, (fname, true, probs, ok) in enumerate(ex):
+    ax = fig.add_subplot(gs[r, 0]); ax.imshow(square(ROOT / "CitriDistill/data/primary/canker" / fname)); ax.set_xticks([]); ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_edgecolor("#333333"); sp.set_linewidth(6)
+    ax.set_title(f"Farmer's photo {r + 1}\n(true: {true})", fontsize=11, fontweight="bold")
+    axa = fig.add_subplot(gs[r, 1]); axa.axis("off")
+    axa.annotate("", (1.0, 0.5), (0.0, 0.5), xycoords="axes fraction", arrowprops=dict(arrowstyle="-|>", lw=3, color=NAVY))
+    axb = fig.add_subplot(gs[r, 2]); names = list(probs); vals = [probs[k] for k in names]
+    cols = [(GREEN if ok else RED) if v == max(vals) else GREY for v in vals]
+    bb = axb.barh(names[::-1], vals[::-1], color=cols[::-1]); axb.set_xlim(0, 115); axb.set_xticks([])
+    for b, v in zip(bb, vals[::-1]):
+        axb.text(v + 2, b.get_y() + b.get_height() / 2, f"{v:.1f}%", va="center", fontsize=10)
+    for sp in ("top", "right", "bottom"):
+        axb.spines[sp].set_visible(False)
+    axb.set_title(("Correct: canker" if ok else "Wrong: called blackspot"), fontsize=12, fontweight="bold", color=GREEN if ok else RED)
+fig.text(0.355, 0.955, "phone app: AgriVision-L5\n(0.8 MB, works offline)", ha="center", va="center", fontsize=10, color=NAVY, fontweight="bold")
+ax = fig.add_subplot(gs[:, 3]); ax.imshow(square(first_photo("primary", "blackspot"))); ax.set_xticks([]); ax.set_yticks([])
+for sp in ax.spines.values():
+    sp.set_edgecolor(BLUE); sp.set_linewidth(6)
+ax.set_title("A real blackspot photo\nfor comparison", fontsize=11, fontweight="bold", color=BLUE)
+ax.set_xlabel("(b) canker and blackspot\nlesions look alike", fontsize=11, color=NAVY)
+fig.text(0.5, 0.01, "Real outputs of the " + MODEL_NOTE + ".  (a) Is the answer right on real field photos?  (b) Does it separate canker from blackspot?",
+         ha="center", fontsize=9.5)
+save(fig, "f0_running.png")
+
+# ---------------------------------------------------------------- 2 methodology with its standing in the literature
+fig, ax = plt.subplots(figsize=(10, 5.9)); ax.set_xlim(0, 100); ax.set_ylim(0, 59); ax.axis("off")
+GOLD, LGREY = "#BF8F00", "#E7E6E6"
+cols6 = [
+    ("1. Data", "field 185 + public\n1,722 photos",
+     "Citrus field + public\nsets [1]; very high\naccuracy on curated\nsets [2], [3]", "Field vs public\ntransfer\ntested (RO3)", True),
+    ("2. Leak-free\nsplit", "split first, augment\ntraining photos only",
+     "Leakage inflates\naccuracy [31], [32];\n[1] augments in an\nunclear order", "Base model\nre-tested\nleak-free (RO1)", True),
+    ("3. Three\nteachers", "InceptionV3,\nMobileNetV2, VGG16",
+     "Pretrained CNNs\nstrong on fruit and\nleaf images [12],\n[24]-[27]", "Adopted as is,\nfine-tuned on\nevery split", False),
+    ("4. Distillation", "soft labels of the\nteachers (T = 4)",
+     "Soft labels [22], [23];\nseveral teachers\n[19]-[21], [36];\ncitrus: 1 teacher\n[16], [18], [38]", "Several\nteachers into a\nsub-1 MB citrus-\nfruit model (RO2)", True),
+    ("5. Student", "AgriVision-L5\n206,372 parameters",
+     "AgriVision-L5,\n0.8 MB [1]", "Same size and\nspeed on the\nphone", False),
+    ("6. Fair\nevaluation", "repeated splits, CV,\npaired 95 % intervals",
+     "Small test sets need\nintervals [33]-[35];\ncontrolled protocol\n[37]; small-model\nbaselines [28], [29]", "Per-photo paired\ntests; rules fixed\nbefore each run", True),
+]
+W, X0 = 15.2, 1.0
+for k, (title, sub, lit, new, is_new) in enumerate(cols6):
+    x = X0 + k * (W + 1.4)
+    ax.add_patch(FancyBboxPatch((x, 44), W, 12, boxstyle="round,pad=0.4,rounding_size=1.2", fc=NAVY, ec="none"))
+    ax.text(x + W / 2, 52.4, title, ha="center", va="center", color="white", fontsize=9, fontweight="bold", linespacing=1.0)
+    ax.text(x + W / 2, 47.2, sub, ha="center", va="center", color="white", fontsize=7.2)
+    if k < 5:
+        ax.annotate("", (x + W + 1.3, 50), (x + W + 0.15, 50), arrowprops=dict(arrowstyle="-|>", lw=2, color=NAVY))
+    ax.add_patch(FancyBboxPatch((x, 19.5), W, 21.5, boxstyle="round,pad=0.4,rounding_size=1.2", fc=LGREY, ec="none"))
+    ax.text(x + W / 2, 30.2, lit, ha="center", va="center", color="#262626", fontsize=7.4)
+    ax.add_patch(FancyBboxPatch((x, 3), W, 13.5, boxstyle="round,pad=0.4,rounding_size=1.2", fc=GOLD if is_new else BLUE, ec="none"))
+    ax.text(x + W / 2, 9.7, new, ha="center", va="center", color="white", fontsize=7.4, fontweight="bold")
+ax.text(-1.5, 30.2, "In the\nliterature", ha="right", va="center", fontsize=9, fontweight="bold", color="#595959")
+ax.text(-1.5, 9.7, "This\nthesis", ha="right", va="center", fontsize=9, fontweight="bold", color=GOLD)
+for xx, c_, lab in [(4, LGREY, "established in the literature"), (40, BLUE, "adopted from the literature"), (72, GOLD, "new in this thesis")]:
+    ax.add_patch(FancyBboxPatch((xx, -3.6), 2.4, 2.2, boxstyle="round,pad=0.1", fc=c_, ec="none"))
+    ax.text(xx + 3.3, -2.5, lab, va="center", fontsize=8.5)
+ax.set_ylim(-5, 59); ax.set_xlim(-9, 100)
 save(fig, "f2_method.png")
 
 # ---------------------------------------------------------------- 3 base paper vs honest test
