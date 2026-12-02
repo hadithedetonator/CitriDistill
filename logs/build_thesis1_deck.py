@@ -22,7 +22,7 @@ run = lambda *a: subprocess.run([PY, *map(str, a)], check=True, capture_output=T
 run(SK / "add_slide.py", u, "slide9.xml", "--after", "slide9.xml")      # -> design choices with references
 run(SK / "add_slide.py", u, "slide14.xml", "--after", "slide14.xml")    # -> comparison with the base paper
 run(SK / "add_slide.py", u, "slide14.xml", "--after", "slide24.xml")    # -> metrics improved and fairness
-for _ in range(6):                                                        # -> six visual slides (moved into place later)
+for _ in range(7):                                                        # -> seven visual slides (moved into place later)
     run(SK / "add_slide.py", u, "slide14.xml")
 pres_xml = u / "ppt/presentation.xml"
 s = pres_xml.read_text(); s = s.replace('<p:sldId id="257" r:id="rId3"/>', "")   # drop the instructions slide
@@ -144,9 +144,9 @@ table(S[3], [
     ["Panel", "Focus is on one disease, not all types", "Scope: five citrus labels, two datasets", "Report Sec. 3, 8; Addressed"],
     ["Panel", "Too many repeated statements", "Each result reported once (Sec. 11)", "Whole report; Addressed"],
     ["Panel", "Explain the gap in simple words", "Plain summary, gaps G1-G3 with evidence", "Report Sec. 5; Addressed"],
-    ["Panel", "Refine the proposed methodology", "Protocol fixed and run; choices with references", "Slide 9; report Sec. 7; Addressed"],
-    ["Panel", "Explore existing techniques further", "Tested: weighting, loss ablation, domain test, small models", "Slides 16-22; Addressed"],
-    ["Supervisor (25 Nov 2026)", "Why this approach, base-paper comparison, metrics, fairness", "Four dedicated tables", "Slides 9, 21, 22; Addressed"]], size=8)
+    ["Panel", "Refine the proposed methodology", "Protocol fixed and run; choices with references", "Slides 10-11; report Sec. 7; Addressed"],
+    ["Panel", "Explore existing techniques further", "Tested: weighting, loss ablation, domain test, small models", "Slides 17-23; Addressed"],
+    ["Supervisor (25 Nov 2026)", "Why this approach, base-paper comparison, metrics, fairness", "Four dedicated tables", "Slides 10, 22, 23; Addressed"]], size=8)
 callout(S[3], "STATUS", "All six panel comments and the four supervisor points are addressed; the last column gives the evidence.")
 
 # 4 background
@@ -182,7 +182,7 @@ table(S[7], [
     ["RQ1: How accurate is AgriVision-L5 when tested properly?", "RO1: rebuild and test leak-free", "Rebuild, leakage test, per-class analysis", "Results E1, notebooks", "Answered"],
     ["RQ2: Do three teachers make the small model better at the same size?", "RO2: distilled student", "Experiments E2-E6, E8", "Results, notebooks, app", "Mostly answered"],
     ["RQ3: Does training on one dataset work on the other?", "RO3: cross-domain test", "Experiment E7", "Results, notebook", "Partially answered"]], size=9)
-callout(S[7], "TRACEABILITY", "RQ1-RO1-C1-E1; RQ2-RO2-C2-E2...E6, E8; RQ3-RO3-C3-E7. Metrics M1-M3 (slide 15).")
+callout(S[7], "TRACEABILITY", "RQ1-RO1-C1-E1; RQ2-RO2-C2-E2...E6, E8; RQ3-RO3-C3-E7. Metrics M1-M3 (slide 16).")
 
 # 8 methodology
 bullets(S[8], ["Controlled experiments: only one factor changes (with or without teachers); everything else is the same.",
@@ -308,7 +308,7 @@ table(S[19], [
     ["Control stopped earlier", "Early stopping for all", "Same 150 epochs for all", "Fair comparison"],
     ["Weighted teacher fusion", "Validation / confidence weights", "No gain → equal weights kept", "Attention to Thesis 2"],
     ["Feature loss term", "Ablation (Exp. 5)", "No gain → soft labels only", "Simpler method"]], size=9)
-callout(S[19], "SUPERVISOR FEEDBACK", "25 Nov 2026: explain choices with references, compare clearly with the base paper, state which metric improved and why it is fair → slides 9, 21, 22.")
+callout(S[19], "SUPERVISOR FEEDBACK", "25 Nov 2026: explain choices with references, compare clearly with the base paper, state which metric improved and why it is fair → slides 10, 22, 23.")
 
 # 20 limitations
 table(S[20], [
@@ -453,13 +453,14 @@ def vslide(sl, title_text, pics, texts):
                 r = par.add_run(); r.text = seg; r.font.size = Pt(size); r.font.bold = (k2 % 2 == 1)
                 r.font.color.rgb = _RGB(0x1F, 0x38, 0x64) if k2 % 2 == 1 else _RGB(0x26, 0x26, 0x26)
 
-N = [S[k] for k in range(25, 31)]
-vslide(N[0], "7c. How the Method Works", [("f2_method.png", 0.4, 1.35, 9.2, 3.55)],
-       [(0.5, 5.0, 9.0, 1.5, ["**How 'better' is judged (simple words):**",
-         "**Accuracy** = % of unseen test photos named correctly.   **Recall** = % of one disease's photos the model finds.",
-         "**Paired gain** = with teachers minus without, same split and seed.   **95% interval** = where the true gain most likely lies; fully above 0 = a real gain."], 11.5)])
-vslide(N[1], "8b. Datasets at a Glance", [("f1b_photos.png", 0.4, 1.3, 9.2, 2.05), ("f1_datasets.png", 0.6, 3.4, 8.8, 2.75)],
-       [(0.5, 6.15, 9.0, 0.4, ["Field photos are few (185) and unbalanced (24 healthy); the public set has greening, the field set has dieback."], 11)])
+N = [S[k] for k in range(25, 32)]
+vslide(N[0], "7c. The Method and Its Standing in the Literature", [("f2_method.png", 0.3, 1.25, 9.4, 4.45)],
+       [(0.5, 5.75, 9.0, 0.9, ["**Judged by:** accuracy (% of unseen test photos named correctly), recall (% of one disease's photos found), and the paired gain "
+                                 "with its 95% interval (fully above 0 = a real gain)."], 10.5)])
+vslide(N[1], "8b. Datasets at a Glance: Example Photos", [("f1b_photos.png", 0.6, 1.2, 8.8, 4.75)],
+       [(0.5, 6.0, 9.0, 0.6, ["**Field:** 185 photos (blackspot 61, canker 69, dieback 31, healthy 24), split 128 / 27 / 30.  "
+                                 "**Public:** 1,722 photos (blackspot 355, canker 342, greening 557, healthy 468), split 1,205 / 258 / 259."], 10.5)])
+vslide(N[6], "3b. The Running Example in Pictures", [("f0_running.png", 0.3, 1.25, 9.4, 5.2)], [])
 vslide(N[2], "12a. What Happened 1: The Base Paper's 92.59%", [("f3_basepaper.png", 0.25, 1.45, 5.5, 4.9)],
        [(5.85, 1.5, 3.85, 4.9, ["**What happened:** we rebuilt the paper's model exactly (206,372 parameters). Measured the paper's way, it reaches 97.0% (5 seeds), so 92.59% is reproduced.",
          "On 30 photos it never saw, the same models score 79.3%.",
@@ -479,8 +480,8 @@ vslide(N[5], "12a. What Happened 4: Field vs Public Photos", [("f6_domain.png", 
          "**Why it matters:** high public-dataset scores do not show field performance. Finding the cause (background, light, camera) is the next RO3 step."], 12)])
 
 # move the visual slides into place and renumber
-lst = p.slides._sldIdLst; ids = list(lst); new = ids[24:30]; base = ids[:24]
-order = base[:9] + [new[0]] + [base[9]] + [new[1]] + base[10:14] + new[2:6] + base[14:]
+lst = p.slides._sldIdLst; ids = list(lst); new = ids[24:31]; base = ids[:24]
+order = base[:4] + [new[6]] + base[4:9] + [new[0]] + [base[9]] + [new[1]] + base[10:14] + new[2:6] + base[14:]
 for el in ids: lst.remove(el)
 for el in order: lst.append(el)
 for i, sl in enumerate(p.slides, start=1):
